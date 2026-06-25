@@ -1,8 +1,6 @@
 {
   "buildCommand": "",
   "outputDirectory": ".",
-  "public": true,
-  "regions": ["sfo1"],
   "headers": [
     {
       "source": "/(.*)",
