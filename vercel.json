@@ -1,9 +1,7 @@
 {
-  "name": "lab360portfolio",
   "buildCommand": "",
   "outputDirectory": ".",
   "public": true,
-  "env": [],
   "regions": ["sfo1"],
   "headers": [
     {
