@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAB 360° — Heleno Carneiro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #121212;
+      --bg2: #0d0d0d;
+      --surf: #1A1A1A;
+      --surf2: #202020;
+      --bdr: #262626;
+      --bdr2: #333333;
+      --ink: #FAF8F5;
+      --ink2: rgba(250,248,245,.55);
+      --ink3: rgba(250,248,245,.30);
+      --cyan: #06F7E8;
+      --accent: #E8E6E1;
+      --sans: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+      --max: 1320px;
+      --r: 6px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(18,18,18,.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--bdr);
+    }
+
+    .nav-brand {
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: .4px;
+      transition: color .2s;
+    }
+    .nav-brand:hover { color: var(--cyan); }
+
+    .nav-middle {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+
+    .nav-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-link:hover,
+    .nav-link.active { color: var(--cyan); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lang-selector {
+      display: flex;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--ink3);
+      cursor: pointer;
+      transition: color .2s;
+      padding: 4px 0;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active { color: var(--cyan); border-bottom: 1px solid var(--cyan); }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--bdr);
+      margin: 0;
+    }
+
+    /* HERO */
+    .hero-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 100px 48px 80px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+
+    .hero-name {
+      font-family: var(--sans);
+      font-size: clamp(80px, 11vw, 160px);
+      font-weight: 700;
+      line-height: .92;
+      letter-spacing: -2px;
+      color: var(--ink);
+      margin-bottom: 48px;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--ink2);
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink2);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      border: 1px solid var(--bdr2);
+      padding: 6px 14px;
+      border-radius: 3px;
+    }
+
+    /* SECTION SCAFFOLD */
+    .section {
+      padding: 100px 48px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      margin-bottom: 60px;
+    }
+
+    .section-num {
+      font-family: var(--sans);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-top: -8px;
+      flex-shrink: 0;
+      width: 60px;
+    }
+
+    .section-title {
+      font-family: var(--sans);
+      font-size: clamp(38px, 4.5vw, 64px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -.5px;
+    }
+
+    .section-intro {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink2);
+      max-width: 680px;
+      line-height: 1.8;
+      margin-bottom: 60px;
+    }
+
+    .subsection-label {
+      font-family: var(--sans);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 60px;
+      margin-bottom: 36px;
+      letter-spacing: -.2px;
+    }
+
+    .subsection-label::before {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .row-label {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--bdr);
+    }
+
+    /* TOOL BADGE */
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(6,247,232,.08);
+      border: 1px solid rgba(6,247,232,.2);
+      border-radius: 4px;
+      padding: 5px 11px;
+      flex-shrink: 0;
+    }
+
+    /* CLIP CARDS */
+    .clip-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .clip-card {
+      background: var(--surf);
+      border: 1px solid var(--bdr);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: border-color .25s;
+    }
+    .clip-card:hover { border-color: var(--accent); }
+
+    .clip-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--bdr);
+    }
+
+    .clip-num {
+      font-family: var(--sans);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 60px;
+    }
+
+    .clip-label {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -.1px;
+      margin-bottom: 8px;
+    }
+
+    .clip-body {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+    }
+
+    .clip-video-col {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .clip-video-col video {
+      width: 100%;
+      height: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .clip-details-col {
+      padding: 28px 32px;
+      border-left: 1px solid var(--bdr);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ACCORDION */
+    details.accord { border-radius: 4px; }
+
+    details.accord > summary {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--ink2);
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      transition: color .2s;
+      padding: 12px 0;
+    }
+    details.accord > summary::-webkit-details-marker { display: none; }
+    details.accord > summary::before {
+      content: '▶';
+      font-size: 7px;
+      display: inline-block;
+      transition: transform .25s ease;
+    }
+    details.accord[open] > summary::before { transform: rotate(90deg); }
+    details.accord[open] > summary { color: var(--cyan); }
+    details.accord > summary:hover { color: var(--cyan); }
+
+    .accord-inner {
+      padding: 0 0 4px;
+    }
+
+    .prompt-block {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.8;
+      color: var(--ink2);
+      background: var(--surf2);
+      border: 1px solid var(--bdr2);
+      border-radius: 5px;
+      padding: 18px 22px;
+    }
+
+    .scene-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+    }
+
+    .scene-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+      color: var(--ink2);
+      background: var(--surf2);
+      border: 1px solid var(--bdr2);
+      border-radius: 3px;
+      padding: 4px 9px;
+    }
+
+    .decisions-head {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .decisions-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .decisions-list li {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.6;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .decisions-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 4px;
+      height: 4px;
+      background: var(--cyan);
+      border-radius: 50%;
+    }
+
+    .decisions-list li strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* VIDEO GRID */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .video-card {
+      background: var(--surf);
+      border: 1px solid var(--bdr);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: border-color .25s;
+    }
+    .video-card:hover { border-color: var(--accent); }
+
+    .video-card-player {
+      background: #000;
+      width: 100%;
+      aspect-ratio: 16/9;
+      min-height: 320px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .video-card-player video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-card-info {
+      padding: 18px 22px;
+    }
+
+    .video-card-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .video-card-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: var(--ink3);
+    }
+
+    /* FEATURED VIDEO */
+    .featured-wrap {
+      background: var(--surf);
+      border: 1px solid var(--bdr);
+      border-radius: var(--r);
+      overflow: hidden;
+      margin-bottom: 28px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .featured-wrap video {
+      width: 100%;
+      display: block;
+      max-height: 600px;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .featured-wrap:hover .play-btn { opacity: 1; }
+
+    .featured-desc {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink2);
+      line-height: 1.75;
+      max-width: 660px;
+    }
+
+    /* DESIGN GRID */
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      margin-bottom: 3px;
+    }
+
+    .img-card {
+      background: var(--surf);
+      border: 1px solid var(--bdr);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: border-color .25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-card:hover { border-color: var(--accent); }
+
+    .logos-grid .img-card {
+      aspect-ratio: 1;
+      min-height: 200px;
+    }
+
+    .logos-grid .img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 20px;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+
+    .logos-grid .img-card img:hover {
+      opacity: 0.9;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
+    }
+
+    .promo-grid .img-card {
+      aspect-ratio: auto;
+      min-height: 200px;
+    }
+
+    .promo-grid .img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+
+    .promo-grid .img-card img:hover {
+      opacity: 0.9;
+    }
+
+    .book-card {
+      max-width: 360px;
+    }
+
+    .book-card img {
+      width: 100%;
+      display: block;
+    }
+
+    /* DECKS GALLERY */
+    .decks-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bdr2) transparent;
+    }
+    .decks-scroll::-webkit-scrollbar { height: 3px; }
+    .decks-scroll::-webkit-scrollbar-thumb { background: var(--bdr2); border-radius: 4px; }
+
+    .deck-card {
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      width: 320px;
+      background: var(--surf);
+      border: 1px solid var(--bdr);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: border-color .25s;
+    }
+    .deck-card:hover { border-color: var(--accent); }
+
+    .deck-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .deck-card-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .13em;
+      color: var(--ink3);
+      padding: 12px 16px;
+    }
+
+    /* WORKFLOW */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      position: relative;
+      padding-top: 48px;
+    }
+
+    .workflow-grid::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent), rgba(224,165,110,.2) 80%, transparent);
+      pointer-events: none;
+    }
+
+    .wf-step {
+      position: relative;
+      padding: 0 20px 0 0;
+    }
+
+    .wf-dot {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .wf-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .wf-desc {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.65;
+    }
+
+    /* TOOLS */
+    .tools-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+    }
+
+    .tool-col {
+      background: var(--surf);
+      border: 1px solid var(--bdr);
+      border-radius: var(--r);
+      padding: 32px;
+    }
+
+    .tool-col-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--bdr);
+    }
+
+    .tool-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tool-item-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .tool-item-desc {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 80px 48px;
+      border-top: 1px solid var(--bdr);
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-line {
+      font-family: var(--sans);
+      font-size: clamp(24px, 3vw, 40px);
+      font-weight: 500;
+      color: var(--ink2);
+      margin-bottom: 20px;
+      letter-spacing: -.2px;
+    }
+
+    .footer-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--ink3);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+      .tools-cols { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 1000px) {
+      .clip-body { grid-template-columns: 1fr; }
+      .clip-video-col { min-height: 280px; }
+      .video-grid { grid-template-columns: 1fr; }
+      .workflow-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 0; }
+      .workflow-grid::before { display: none; }
+      .wf-dot { position: static; margin-bottom: 16px; }
+      .tools-cols { grid-template-columns: 1fr; }
+      .logos-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-middle { display: none; }
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,.92);
+      padding: 48px;
+      overflow: auto;
+      animation: fadeIn .2s ease;
+    }
+
+    .lightbox.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+
+    /* PLAY BUTTON OVERLAY */
+    .play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .play-btn svg {
+      width: 52px;
+      height: 52px;
+      background: rgba(0,0,0,.55);
+      border-radius: 50%;
+      padding: 14px;
+      box-sizing: border-box;
+      fill: var(--accent);
+      backdrop-filter: blur(4px);
+    }
+
+    .clip-video-col:hover .play-btn,
+    .video-card-player:hover .play-btn {
+      opacity: 1;
+    }
+
+    /* VIDEO LIGHTBOX */
+    .video-lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1001;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,.98);
+      animation: fadeIn .2s ease;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-lightbox.active {
+      display: flex;
+    }
+
+    .video-lightbox video {
+      width: 90%;
+      max-height: 82vh;
+      max-width: 1200px;
+      object-fit: contain;
+    }
+
+    .video-lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 10px 20px;
+      background: rgba(255,255,255,.06);
+      border-radius: 8px;
+    }
+
+    .sound-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 6px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .1em;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sound-btn:hover {
+      background: rgba(255,255,255,.08);
+      border-color: var(--accent);
+    }
+
+    .video-lightbox-hint {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.3);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-wrap, .section { padding-left: 24px; padding-right: 24px; }
+      .nav { padding: 0 24px; }
+      .hero-row { flex-direction: column; align-items: flex-start; }
+      .hero-tags { align-items: flex-start; }
+      .promo-grid { grid-template-columns: 1fr; }
+      .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+      .lightbox { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a href="#hero" class="nav-brand">LAB 360°</a>
+    <div class="nav-middle">
+      <a href="#ai-video" class="nav-link" data-i18n="nav_ai">AI Video</a>
+      <a href="#video-editing" class="nav-link" data-i18n="nav_edit">Editing</a>
+      <a href="#landing-pages" class="nav-link" data-i18n="nav_lp">Landing Pages</a>
+      <a href="#design" class="nav-link" data-i18n="nav_design">Design</a>
+      <a href="#decks" class="nav-link" data-i18n="nav_decks">Decks</a>
+      <a href="#workflow" class="nav-link" data-i18n="nav_wf">Workflow</a>
+      <a href="#tools" class="nav-link" data-i18n="nav_tools">Tools</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector">
+        <button class="lang-btn active" data-lang="pt">PT</button>
+        <span style="opacity:.3;">·</span>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <span style="opacity:.3;">·</span>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-wrap">
+      <p class="hero-eyebrow" data-i18n="hero_eyebrow">Design · Marca · Presença Digital</p>
+      <h1 class="hero-name">LAB 360°<br><span data-i18n="hero_name">Heleno Carneiro</span></h1>
+      <div class="hero-row">
+        <p class="hero-desc" data-i18n="hero_desc">Produção de conteúdo cinematográfico com IA — desde o prompt engineering até a entrega final. Criação de landing pages, design de marca e identidade visual completa.</p>
+        <div class="hero-tags">
+          <span class="hero-tag" data-i18n="tag_ai">AI Video Production</span>
+          <span class="hero-tag" data-i18n="tag_edit">Video Editing</span>
+          <span class="hero-tag" data-i18n="tag_design">Brand Design</span>
+          <span class="hero-tag" data-i18n="tag_strategy">Digital Strategy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="ai-video">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <div>
+          <h2 class="section-title" data-i18n="sec1_title">AI Video Production</h2>
+        </div>
+      </div>
+
+      <p class="section-intro" data-i18n="sec1_intro">Campanha completa de vídeo para marca de skincare luxury, produzida inteiramente com ferramentas de IA. Quatro clipes cobrindo o arco narrativo completo: hero product, detalhe de ingrediente, aplicação e resultado lifestyle.</p>
+
+      <div class="row-label" data-i18n="sec1_label">The Campaign Structure</div>
+
+      <div class="clip-cards">
+        <article class="clip-card">
+          <div class="clip-meta">
+            <span class="clip-num">01</span>
+            <div class="clip-meta-text">
+              <h3 class="clip-label" data-i18n="clip1_title">Hero Shot — Product</h3>
+              <span class="tool-badge">Kling 3.0</span>
+            </div>
+          </div>
+          <div class="clip-body">
+            <div class="clip-video-col">
+              <video autoplay muted loop playsinline>
+                <source src="AI%20CREATOR/kling_20260623_VIDEO_A_sleek_fr_1963_0.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="clip-details-col">
+              <details class="accord">
+                <summary data-i18n="accord_prompt">Prompt Used</summary>
+                <div class="accord-inner">
+                  <div class="prompt-block">"A sleek frosted glass skincare serum bottle with a gold dropper cap, placed on a white marble surface with subtle grey veining, soft warm golden light from the upper left casting gentle shadows, slow cinematic push-in camera movement toward the bottle, tiny water droplets on the glass surface, wispy steam rising softly in the blurred background, shallow depth of field, bokeh background, ultra HD, photorealistic, luxury beauty commercial style, no text, no logo, no watermark, clean product shot"</div>
+                </div>
+              </details>
+              <div>
+                <p class="decisions-head" data-i18n="decisions_head">Prompting Decisions</p>
+                <ul class="decisions-list">
+                  <li><strong data-i18n="dec1_1">Frosted glass + gold dropper cap:</strong> <span data-i18n="dec1_1_desc">especificar a forma do produto previne gerações genéricas ou distorcidas</span></li>
+                  <li><strong data-i18n="dec1_2">Subtle grey veining:</strong> <span data-i18n="dec1_2_desc">controla o padrão do mármore, mantém elegância sem ruído visual</span></li>
+                  <li><strong data-i18n="dec1_3">Slow cinematic push-in:</strong> <span data-i18n="dec1_3_desc">movimento intencional que cria tensão e antecipação, padrão em anúncios de luxo</span></li>
+                  <li><strong data-i18n="dec1_4">Shallow depth of field + bokeh:</strong> <span data-i18n="dec1_4_desc">sinaliza qualidade cinemática, separa produto do fundo</span></li>
+                  <li><strong data-i18n="dec1_5">Negative prompting:</strong> <span data-i18n="dec1_5_desc">previne artefatos comuns de IA</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="clip-card">
+          <div class="clip-meta">
+            <span class="clip-num">02</span>
+            <div class="clip-meta-text">
+              <h3 class="clip-label" data-i18n="clip2_title">Ingredient Detail — The Drop</h3>
+              <span class="tool-badge">Runway Gen-4 Turbo · Scene Builder</span>
+            </div>
+          </div>
+          <div class="clip-body">
+            <div class="clip-video-col">
+              <video autoplay muted loop playsinline>
+                <source src="AI%20CREATOR/Gen-4%20Turbo%20-%20Extreme%20slow%20motion%20close-up%2C%20camera%20slowly%20pushing%20in%20toward%20the%20golden%20droplet%2C%20hand.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="clip-details-col">
+              <details class="accord">
+                <summary data-i18n="accord_scenes">Scene Builder Selections</summary>
+                <div class="accord-inner">
+                  <div class="scene-tags">
+                    <span class="scene-tag">High-End Macro Photography</span>
+                    <span class="scene-tag">Mid-Drip Careful Catch</span>
+                    <span class="scene-tag">Marble Texture Warm Backlight</span>
+                    <span class="scene-tag">Near-Profile Bokeh Background</span>
+                  </div>
+                </div>
+              </details>
+              <details class="accord">
+                <summary data-i18n="accord_animation">Animation Prompt</summary>
+                <div class="accord-inner">
+                  <div class="prompt-block">"Extreme slow motion close-up, camera slowly pushing in toward the golden droplet, hand rotating imperceptibly to catch warm backlight, droplet surface catching specular highlights, background bokeh breathing softly, smooth cinematic motion, no shake, luxury beauty commercial, editorial quality"</div>
+                </div>
+              </details>
+              <div>
+                <p class="decisions-head" data-i18n="decisions_head">Prompting Decisions</p>
+                <ul class="decisions-list">
+                  <li><strong data-i18n="dec2_1">Mid-Drip Careful Catch:</strong> <span data-i18n="dec2_1_desc">gota caindo é o visual clássico de anúncios de skincare — comunica pureza e concentração</span></li>
+                  <li><strong data-i18n="dec2_2">Specular highlights:</strong> <span data-i18n="dec2_2_desc">instrui o modelo a animar luz sobre a superfície da gota</span></li>
+                  <li><strong data-i18n="dec2_3">Bokeh breathing softly:</strong> <span data-i18n="dec2_3_desc">cria movimento sutil no fundo sem distração</span></li>
+                  <li><strong data-i18n="dec2_4">Hand rotating to catch light:</strong> <span data-i18n="dec2_4_desc">faz a gota dourada brilhar de diferentes ângulos, sinaliza preciosidade do produto</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="clip-card">
+          <div class="clip-meta">
+            <span class="clip-num">03</span>
+            <div class="clip-meta-text">
+              <h3 class="clip-label" data-i18n="clip3_title">Application — Absorption</h3>
+              <span class="tool-badge">Runway Gen-4 Turbo · Scene Builder</span>
+            </div>
+          </div>
+          <div class="clip-body">
+            <div class="clip-video-col">
+              <video autoplay muted loop playsinline>
+                <source src="AI%20CREATOR/Gen-4%20Turbo%20-%20Extreme%20slow%20motion%2C%20fingertip%20gently%20pressing%20and%20releasing%20against%20glowing%20skin%2C%20ser.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="clip-details-col">
+              <details class="accord">
+                <summary data-i18n="accord_scenes">Scene Builder Selections</summary>
+                <div class="accord-inner">
+                  <div class="scene-tags">
+                    <span class="scene-tag">High-End Macro Photography</span>
+                    <span class="scene-tag">Gentle Fingertip Press</span>
+                    <span class="scene-tag">Marble Texture Warm Backlight</span>
+                    <span class="scene-tag">Near-Profile Bokeh Background</span>
+                  </div>
+                </div>
+              </details>
+              <details class="accord">
+                <summary data-i18n="accord_animation">Animation Prompt</summary>
+                <div class="accord-inner">
+                  <div class="prompt-block">"Extreme slow motion, fingertip gently pressing and releasing against glowing skin, serum absorbing slowly into the skin surface, warm golden light shifting softly across the cheekbone, camera holding steady with imperceptible slow push-in, cinematic luxury beauty commercial, no shake, editorial quality"</div>
+                </div>
+              </details>
+              <div>
+                <p class="decisions-head" data-i18n="decisions_head">Prompting Decisions</p>
+                <ul class="decisions-list">
+                  <li><strong data-i18n="dec3_1">Serum absorbing into skin:</strong> <span data-i18n="dec3_1_desc">mostra a eficácia do produto visualmente, gatilho de conversão chave em anúncios de skincare</span></li>
+                  <li><strong data-i18n="dec3_2">Imperceptible push-in:</strong> <span data-i18n="dec3_2_desc">mantém o espectador focado no detalhe da textura da pele</span></li>
+                  <li><strong data-i18n="dec3_3">Warm golden light shifting:</strong> <span data-i18n="dec3_3_desc">cria movimento natural na cena sem requerer movimento de personagem</span></li>
+                  <li><strong data-i18n="dec3_4">Gentle Fingertip Press frame:</strong> <span data-i18n="dec3_4_desc">Scene Builder pré-carrega a posição ideal da mão para o movimento de absorção</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="clip-card">
+          <div class="clip-meta">
+            <span class="clip-num">04</span>
+            <div class="clip-meta-text">
+              <h3 class="clip-label" data-i18n="clip4_title">Lifestyle — The Result</h3>
+              <span class="tool-badge">Runway Gen-4 Turbo · Scene Builder</span>
+            </div>
+          </div>
+          <div class="clip-body">
+            <div class="clip-video-col">
+              <video autoplay muted loop playsinline>
+                <source src="AI%20CREATOR/Gen-4%20Turbo%20-%20Woman%20slowly%20turning%20her%20face%20toward%20the%20window%20light%2C%20soft%20smile%20emerging%2C%20golden%20mor.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="clip-details-col">
+              <details class="accord">
+                <summary data-i18n="accord_scenes">Scene Builder Selections</summary>
+                <div class="accord-inner">
+                  <div class="scene-tags">
+                    <span class="scene-tag">Soft Focus Luminescent Haze</span>
+                    <span class="scene-tag">Contemplative Palm Display</span>
+                    <span class="scene-tag">Veined Marble Slab Edge-Lit</span>
+                    <span class="scene-tag">Gentle Arc Around Profile</span>
+                  </div>
+                </div>
+              </details>
+              <details class="accord">
+                <summary data-i18n="accord_animation">Animation Prompt</summary>
+                <div class="accord-inner">
+                  <div class="prompt-block">"Woman slowly turning her face toward the window light, soft smile emerging, golden morning light glowing across her skin, hand lowering gently away from face, slow cinematic motion, no liquid, no dripping, luxury lifestyle beauty commercial, editorial quality"</div>
+                </div>
+              </details>
+              <div>
+                <p class="decisions-head" data-i18n="decisions_head">Prompting Decisions</p>
+                <ul class="decisions-list">
+                  <li><strong data-i18n="dec4_1">No liquid, no dripping:</strong> <span data-i18n="dec4_1_desc">negative prompting redireciona movimento para longe de artefatos indesejados</span></li>
+                  <li><strong data-i18n="dec4_2">Hand lowering away from face:</strong> <span data-i18n="dec4_2_desc">cria arco natural e gracioso de movimento</span></li>
+                  <li><strong data-i18n="dec4_3">Golden morning light:</strong> <span data-i18n="dec4_3_desc">reforça a narrativa de resultado luminoso — isso é o que o produto entrega</span></li>
+                  <li><strong data-i18n="dec4_4">Soft smile emerging:</strong> <span data-i18n="dec4_4_desc">payoff emocional do arco completo do anúncio, comunica confiança e satisfação</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="video-editing">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <div>
+          <h2 class="section-title" data-i18n="sec2_title">Video Editing & Production</h2>
+        </div>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline>
+              <source src="VIDEO%20CREATOR/Propaganda_BebidaFIT.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-title" data-i18n="video1_title">Bebida FIT — Brand Campaign</p>
+            <p class="video-card-sub">DaVinci Resolve</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline>
+              <source src="VIDEO%20CREATOR/Propaganda_Cabananamata.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-title" data-i18n="video2_title">Cabana na Mata — Destination Ad</p>
+            <p class="video-card-sub">DaVinci Resolve</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline>
+              <source src="VIDEO%20CREATOR/Propaganda_Novacole%C3%A7%C3%A3o.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-title" data-i18n="video3_title">Nova Coleção — Fashion Launch</p>
+            <p class="video-card-sub">Filmora</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="landing-pages">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <div>
+          <h2 class="section-title" data-i18n="sec3_title">Landing Pages</h2>
+        </div>
+      </div>
+      <div class="featured-wrap">
+        <video autoplay muted loop playsinline>
+          <source src="LANDING%20PAGES/LANDINGSPAGES_produzidas.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="featured-desc" data-i18n="sec3_desc">Landing pages de alta conversão projetadas e codificadas do zero com HTML/CSS — sistema de design editorial dark, layouts responsivos, interações animadas suaves. Construídas para entrega ao cliente usando uma abordagem estruturada e baseada em componentes.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="design">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <div>
+          <h2 class="section-title" data-i18n="sec4_title">Design & Brand Identity</h2>
+        </div>
+      </div>
+
+      <h3 class="subsection-label" data-label="LOGOS &amp; MARCAS" data-i18n="subsec_logos">Identidade Visual</h3>
+      <div class="logos-grid">
+        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%201.png" alt="Logo 1" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%202.png" alt="Logo 2" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%203.png" alt="Logo 3" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%204%20.png" alt="Logo 4" loading="lazy"></div>
+      </div>
+
+      <h3 class="subsection-label" data-label="DIVULGAÇÃO &amp; PEÇAS" data-i18n="subsec_promo">Peças de Divulgação</h3>
+      <div class="promo-grid">
+        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O.png" alt="Promo 1" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%202.png" alt="Promo 2" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%203.png" alt="Promo 3" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%204.png" alt="Promo 4" loading="lazy"></div>
+      </div>
+
+      <h3 class="subsection-label" data-label="EDITORIAL" data-i18n="subsec_editorial">Trabalho Editorial</h3>
+      <div class="img-card book-card">
+        <img src="DESIGN/CAPA%20DE%20LIVRO.png" alt="Book Cover" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="decks">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <div>
+          <h2 class="section-title" data-i18n="sec5_title">Pitch Decks & Presentations</h2>
+        </div>
+      </div>
+      <div class="decks-scroll">
+        <div class="deck-card"><img src="PECKDECKS/1.jpg" alt="Slide 1" loading="lazy"><p class="deck-card-num">01</p></div>
+        <div class="deck-card"><img src="PECKDECKS/2.jpg" alt="Slide 2" loading="lazy"><p class="deck-card-num">02</p></div>
+        <div class="deck-card"><img src="PECKDECKS/3.jpg" alt="Slide 3" loading="lazy"><p class="deck-card-num">03</p></div>
+        <div class="deck-card"><img src="PECKDECKS/4.jpg" alt="Slide 4" loading="lazy"><p class="deck-card-num">04</p></div>
+        <div class="deck-card"><img src="PECKDECKS/5.jpg" alt="Slide 5" loading="lazy"><p class="deck-card-num">05</p></div>
+        <div class="deck-card"><img src="PECKDECKS/6.jpg" alt="Slide 6" loading="lazy"><p class="deck-card-num">06</p></div>
+        <div class="deck-card"><img src="PECKDECKS/7.jpg" alt="Slide 7" loading="lazy"><p class="deck-card-num">07</p></div>
+        <div class="deck-card"><img src="PECKDECKS/8.jpg" alt="Slide 8" loading="lazy"><p class="deck-card-num">08</p></div>
+        <div class="deck-card"><img src="PECKDECKS/9.jpg" alt="Slide 9" loading="lazy"><p class="deck-card-num">09</p></div>
+        <div class="deck-card"><img src="PECKDECKS/10.jpg" alt="Slide 10" loading="lazy"><p class="deck-card-num">10</p></div>
+        <div class="deck-card"><img src="PECKDECKS/11.jpg" alt="Slide 11" loading="lazy"><p class="deck-card-num">11</p></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="workflow">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <div>
+          <h2 class="section-title" data-i18n="sec6_title">From Brief to Delivery</h2>
+        </div>
+      </div>
+      <div class="workflow-grid">
+        <div class="wf-step">
+          <div class="wf-dot">1</div>
+          <p class="wf-title" data-i18n="wf1_title">Brief Analysis</p>
+          <p class="wf-desc" data-i18n="wf1_desc">Identificar o arco narrativo necessário: produto, ingrediente, aplicação, resultado. Mapear cada momento a um tipo de clipe antes de abrir qualquer ferramenta.</p>
+        </div>
+
+        <div class="wf-step">
+          <div class="wf-dot">2</div>
+          <p class="wf-title" data-i18n="wf2_title">Tool Selection</p>
+          <p class="wf-desc" data-i18n="wf2_desc">Combinar tipo de clipe com força da ferramenta: Kling para hero shots (consistência de objeto superior), Runway para pele e lifestyle (renderização humana superior).</p>
+        </div>
+
+        <div class="wf-step">
+          <div class="wf-dot">3</div>
+          <p class="wf-title" data-i18n="wf3_title">Frame Generation</p>
+          <p class="wf-desc" data-i18n="wf3_desc">Gerar o quadro estático ideal primeiro. Controlar estilo, assunto, ambiente e composição independentemente antes de animar.</p>
+        </div>
+
+        <div class="wf-step">
+          <div class="wf-dot">4</div>
+          <p class="wf-title" data-i18n="wf4_title">Prompt Engineering</p>
+          <p class="wf-desc" data-i18n="wf4_desc">Camadas de prompts: assunto + movimento de câmera + comportamento de iluminação + negative prompting. Cada elemento serve um propósito específico e deliberado.</p>
+        </div>
+
+        <div class="wf-step">
+          <div class="wf-dot">5</div>
+          <p class="wf-title" data-i18n="wf5_title">Animation</p>
+          <p class="wf-desc" data-i18n="wf5_desc">Animar a partir do quadro gerado. Separar instruções de câmera das instruções de personagem para output mais limpo e controlado.</p>
+        </div>
+
+        <div class="wf-step">
+          <div class="wf-dot">6</div>
+          <p class="wf-title" data-i18n="wf6_title">Quality Review</p>
+          <p class="wf-desc" data-i18n="wf6_desc">Identificar qual camada do prompt falhou — assunto, câmera, iluminação ou negative — e ajustar especificamente. Nunca reescrever o prompt inteiro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="tools">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <div>
+          <h2 class="section-title" data-i18n="sec7_title">Tools & Capabilities</h2>
+        </div>
+      </div>
+      <div class="tools-cols">
+        <div class="tool-col">
+          <p class="tool-col-label" data-i18n="tools_ai">AI Generation</p>
+          <ul class="tool-items">
+            <li>
+              <p class="tool-item-name">Kling 3.0</p>
+              <p class="tool-item-desc" data-i18n="tool_kling">Hero shots de produtos, consistência de objetos, geração de áudio nativa</p>
+            </li>
+            <li>
+              <p class="tool-item-name">Runway Gen-4 Turbo</p>
+              <p class="tool-item-desc" data-i18n="tool_runway">Renderização humana, image-to-video, controle de movimento complexo</p>
+            </li>
+            <li>
+              <p class="tool-item-name">Runway Scene Builder</p>
+              <p class="tool-item-desc" data-i18n="tool_scenes">Controle de frame, efeitos cinemáticos, composição de estilo/assunto/ambiente</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tool-col">
+          <p class="tool-col-label" data-i18n="tools_edit">Video Editing</p>
+          <ul class="tool-items">
+            <li>
+              <p class="tool-item-name">DaVinci Resolve</p>
+              <p class="tool-item-desc" data-i18n="tool_davinci">Edição primária, color grading, mixagem de áudio</p>
+            </li>
+            <li>
+              <p class="tool-item-name">Filmora</p>
+              <p class="tool-item-desc" data-i18n="tool_filmora">Formatos de redes sociais, exportações rápidas</p>
+            </li>
+            <li>
+              <p class="tool-item-name">CapCut</p>
+              <p class="tool-item-desc" data-i18n="tool_capcut">Iteração rápida, formatos móveis, conteúdo vertical</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tool-col">
+          <p class="tool-col-label" data-i18n="tools_web">Web & Design</p>
+          <ul class="tool-items">
+            <li>
+              <p class="tool-item-name">HTML / CSS</p>
+              <p class="tool-item-desc" data-i18n="tool_html">Landing pages, portfólios interativos, sistemas de design editorial</p>
+            </li>
+            <li>
+              <p class="tool-item-name">Canva</p>
+              <p class="tool-item-desc" data-i18n="tool_canva">Gráficos de redes sociais, decks pitch, assets de marca</p>
+            </li>
+            <li>
+              <p class="tool-item-name">Google Studio</p>
+              <p class="tool-item-desc">Design de anúncios, layouts responsivos, brand asset management</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tool-col">
+          <p class="tool-col-label">Produção de Áudio</p>
+          <ul class="tool-items">
+            <li>
+              <p class="tool-item-name">Ableton Live</p>
+              <p class="tool-item-desc">Produção musical, sound design, sincronização com vídeo</p>
+            </li>
+            <li>
+              <p class="tool-item-name">FL Studio</p>
+              <p class="tool-item-desc">Beat making, composição, mixing e mastering</p>
+            </li>
+            <li>
+              <p class="tool-item-name">DaVinci Resolve Audio</p>
+              <p class="tool-item-desc">Pós-produção de áudio, sincronização com vídeo</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tool-col">
+          <p class="tool-col-label">Workflow & Produtividade</p>
+          <ul class="tool-items">
+            <li>
+              <p class="tool-item-name">Claude Code</p>
+              <p class="tool-item-desc">Development, debugging, automação de código</p>
+            </li>
+            <li>
+              <p class="tool-item-name">Claude (AI)</p>
+              <p class="tool-item-desc">Copywriting, pesquisa, prompt engineering, ideação</p>
+            </li>
+            <li>
+              <p class="tool-item-name">ClickUp</p>
+              <p class="tool-item-desc">Project management, task tracking, timeline colaborativo</p>
+            </li>
+            <li>
+              <p class="tool-item-name">Notion</p>
+              <p class="tool-item-desc">Documentação, wikis, databases, organização de produção</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-line" data-i18n="footer_line">Disponível para projetos freelance e contratação em tempo integral.</p>
+      <p class="footer-meta" data-i18n="footer_meta">Portfólio LAB 360° · Heleno Carneiro · Junho 2026</p>
+    </div>
+  </footer>
+
+  <!-- VIDEO LIGHTBOX -->
+  <div class="video-lightbox" id="videoLightbox">
+    <video muted playsinline></video>
+    <div class="video-lightbox-bar">
+      <button class="sound-btn" id="soundBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        SOM OFF
+      </button>
+      <span class="video-lightbox-hint">Clique fora para fechar</span>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <img class="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    // Dicionário i18n trilíngue
+    const i18n = {
+      pt: {
+        // Nav
+        nav_ai: 'AI Video',
+        nav_edit: 'Edição',
+        nav_lp: 'Landing Pages',
+        nav_design: 'Design',
+        nav_decks: 'Decks',
+        nav_wf: 'Workflow',
+        nav_tools: 'Ferramentas',
+        // Hero
+        hero_eyebrow: 'Design · Marca · Presença Digital',
+        hero_name: 'Heleno Carneiro',
+        hero_desc: 'Produção de conteúdo cinematográfico com IA — desde o prompt engineering até a entrega final. Criação de landing pages, design de marca e identidade visual completa.',
+        tag_ai: 'AI Video Production',
+        tag_edit: 'Video Editing',
+        tag_design: 'Brand Design',
+        tag_strategy: 'Digital Strategy',
+        // Sections
+        sec1_title: 'AI Video Production',
+        sec1_intro: 'Campanha completa de vídeo para marca de skincare luxury, produzida inteiramente com ferramentas de IA. Quatro clipes cobrindo o arco narrativo completo: hero product, detalhe de ingrediente, aplicação e resultado lifestyle.',
+        sec1_label: 'A Estrutura da Campanha',
+        sec2_title: 'Video Editing & Production',
+        sec3_title: 'Landing Pages',
+        sec3_desc: 'Landing pages de alta conversão projetadas e codificadas do zero com HTML/CSS — sistema de design editorial dark, layouts responsivos, interações animadas suaves. Construídas para entrega ao cliente usando uma abordagem estruturada e baseada em componentes.',
+        sec4_title: 'Design & Brand Identity',
+        sec5_title: 'Pitch Decks & Presentations',
+        sec6_title: 'From Brief to Delivery',
+        sec7_title: 'Tools & Capabilities',
+        // Clips
+        clip1_title: 'Hero Shot — Product',
+        clip2_title: 'Ingredient Detail — The Drop',
+        clip3_title: 'Application — Absorption',
+        clip4_title: 'Lifestyle — The Result',
+        // Accordion
+        accord_prompt: 'Prompt Usado',
+        accord_scenes: 'Scene Builder Selections',
+        accord_animation: 'Animation Prompt',
+        decisions_head: 'Prompting Decisions',
+        // Decisions
+        dec1_1: 'Frosted glass + gold dropper cap:',
+        dec1_1_desc: 'especificar a forma do produto previne gerações genéricas ou distorcidas',
+        dec1_2: 'Subtle grey veining:',
+        dec1_2_desc: 'controla o padrão do mármore, mantém elegância sem ruído visual',
+        dec1_3: 'Slow cinematic push-in:',
+        dec1_3_desc: 'movimento intencional que cria tensão e antecipação, padrão em anúncios de luxo',
+        dec1_4: 'Shallow depth of field + bokeh:',
+        dec1_4_desc: 'sinaliza qualidade cinemática, separa produto do fundo',
+        dec1_5: 'Negative prompting:',
+        dec1_5_desc: 'previne artefatos comuns de IA',
+        dec2_1: 'Mid-Drip Careful Catch:',
+        dec2_1_desc: 'gota caindo é o visual clássico de anúncios de skincare — comunica pureza e concentração',
+        dec2_2: 'Specular highlights:',
+        dec2_2_desc: 'instrui o modelo a animar luz sobre a superfície da gota',
+        dec2_3: 'Bokeh breathing softly:',
+        dec2_3_desc: 'cria movimento sutil no fundo sem distração',
+        dec2_4: 'Hand rotating to catch light:',
+        dec2_4_desc: 'faz a gota dourada brilhar de diferentes ângulos, sinaliza preciosidade do produto',
+        dec3_1: 'Serum absorbing into skin:',
+        dec3_1_desc: 'mostra a eficácia do produto visualmente, gatilho de conversão chave em anúncios de skincare',
+        dec3_2: 'Imperceptible push-in:',
+        dec3_2_desc: 'mantém o espectador focado no detalhe da textura da pele',
+        dec3_3: 'Warm golden light shifting:',
+        dec3_3_desc: 'cria movimento natural na cena sem requerer movimento de personagem',
+        dec3_4: 'Gentle Fingertip Press frame:',
+        dec3_4_desc: 'Scene Builder pré-carrega a posição ideal da mão para o movimento de absorção',
+        dec4_1: 'No liquid, no dripping:',
+        dec4_1_desc: 'negative prompting redireciona movimento para longe de artefatos indesejados',
+        dec4_2: 'Hand lowering away from face:',
+        dec4_2_desc: 'cria arco natural e gracioso de movimento',
+        dec4_3: 'Golden morning light:',
+        dec4_3_desc: 'reforça a narrativa de resultado luminoso — isso é o que o produto entrega',
+        dec4_4: 'Soft smile emerging:',
+        dec4_4_desc: 'payoff emocional do arco completo do anúncio, comunica confiança e satisfação',
+        // Videos
+        video1_title: 'Bebida FIT — Brand Campaign',
+        video2_title: 'Cabana na Mata — Destination Ad',
+        video3_title: 'Nova Coleção — Fashion Launch',
+        // Design subsections
+        subsec_logos: 'Identidade Visual',
+        subsec_promo: 'Peças de Divulgação',
+        subsec_editorial: 'Trabalho Editorial',
+        // Workflow
+        wf1_title: 'Brief Analysis',
+        wf1_desc: 'Identificar o arco narrativo necessário: produto, ingrediente, aplicação, resultado. Mapear cada momento a um tipo de clipe antes de abrir qualquer ferramenta.',
+        wf2_title: 'Tool Selection',
+        wf2_desc: 'Combinar tipo de clipe com força da ferramenta: Kling para hero shots (consistência de objeto superior), Runway para pele e lifestyle (renderização humana superior).',
+        wf3_title: 'Frame Generation',
+        wf3_desc: 'Gerar o quadro estático ideal primeiro. Controlar estilo, assunto, ambiente e composição independentemente antes de animar.',
+        wf4_title: 'Prompt Engineering',
+        wf4_desc: 'Camadas de prompts: assunto + movimento de câmera + comportamento de iluminação + negative prompting. Cada elemento serve um propósito específico e deliberado.',
+        wf5_title: 'Animation',
+        wf5_desc: 'Animar a partir do quadro gerado. Separar instruções de câmera das instruções de personagem para output mais limpo e controlado.',
+        wf6_title: 'Quality Review',
+        wf6_desc: 'Identificar qual camada do prompt falhou — assunto, câmera, iluminação ou negative — e ajustar especificamente. Nunca reescrever o prompt inteiro.',
+        // Tools
+        tools_ai: 'AI Generation',
+        tools_edit: 'Video Editing',
+        tools_web: 'Web & Design',
+        tool_kling: 'Hero shots de produtos, consistência de objetos, geração de áudio nativa',
+        tool_runway: 'Renderização humana, image-to-video, controle de movimento complexo',
+        tool_scenes: 'Controle de frame, efeitos cinemáticos, composição de estilo/assunto/ambiente',
+        tool_davinci: 'Edição primária, color grading, mixagem de áudio',
+        tool_filmora: 'Formatos de redes sociais, exportações rápidas',
+        tool_capcut: 'Iteração rápida, formatos móveis, conteúdo vertical',
+        tool_html: 'Landing pages, portfólios interativos, sistemas de design editorial',
+        tool_canva: 'Gráficos de redes sociais, decks pitch, assets de marca',
+        tool_brand: 'Design de logo, identidade visual, material promocional',
+        // Footer
+        footer_line: 'Disponível para projetos freelance e contratação em tempo integral.',
+        footer_meta: 'Portfólio LAB 360° · Heleno Carneiro · Junho 2026'
+      },
+      en: {
+        nav_ai: 'AI Video',
+        nav_edit: 'Editing',
+        nav_lp: 'Landing Pages',
+        nav_design: 'Design',
+        nav_decks: 'Decks',
+        nav_wf: 'Workflow',
+        nav_tools: 'Tools',
+        hero_eyebrow: 'Design · Brand · Digital Presence',
+        hero_name: 'Heleno Carneiro',
+        hero_desc: 'Cinematic content production with AI — from prompt engineering to final delivery. Landing page creation, brand design, and complete visual identity.',
+        tag_ai: 'AI Video Production',
+        tag_edit: 'Video Editing',
+        tag_design: 'Brand Design',
+        tag_strategy: 'Digital Strategy',
+        sec1_title: 'AI Video Production',
+        sec1_intro: 'Complete video campaign for a luxury skincare brand, produced entirely with AI tools. Four clips covering the full narrative arc: hero product, ingredient detail, application, and lifestyle result.',
+        sec1_label: 'The Campaign Structure',
+        sec2_title: 'Video Editing & Production',
+        sec3_title: 'Landing Pages',
+        sec3_desc: 'High-converting landing pages designed and coded from scratch with HTML/CSS — dark editorial design system, responsive layouts, smooth animated interactions. Built for client delivery using a structured, component-based approach.',
+        sec4_title: 'Design & Brand Identity',
+        sec5_title: 'Pitch Decks & Presentations',
+        sec6_title: 'From Brief to Delivery',
+        sec7_title: 'Tools & Capabilities',
+        clip1_title: 'Hero Shot — Product',
+        clip2_title: 'Ingredient Detail — The Drop',
+        clip3_title: 'Application — Absorption',
+        clip4_title: 'Lifestyle — The Result',
+        accord_prompt: 'Prompt Used',
+        accord_scenes: 'Scene Builder Selections',
+        accord_animation: 'Animation Prompt',
+        decisions_head: 'Prompting Decisions',
+        dec1_1: 'Frosted glass + gold dropper cap:',
+        dec1_1_desc: 'specifying the product form prevents generic or distorted generations',
+        dec1_2: 'Subtle grey veining:',
+        dec1_2_desc: 'controls the marble pattern, maintains elegance without visual noise',
+        dec1_3: 'Slow cinematic push-in:',
+        dec1_3_desc: 'intentional movement that builds tension and anticipation, standard in luxury ads',
+        dec1_4: 'Shallow depth of field + bokeh:',
+        dec1_4_desc: 'signals cinematic quality, separates product from background',
+        dec1_5: 'Negative prompting:',
+        dec1_5_desc: 'prevents common AI artifacts',
+        dec2_1: 'Mid-Drip Careful Catch:',
+        dec2_1_desc: 'a falling drop is the classic skincare ad visual — communicates purity and product concentration',
+        dec2_2: 'Specular highlights:',
+        dec2_2_desc: 'instructs the model to animate light across the droplet surface',
+        dec2_3: 'Bokeh breathing softly:',
+        dec2_3_desc: 'creates subtle background movement without distraction',
+        dec2_4: 'Hand rotating to catch light:',
+        dec2_4_desc: 'makes the golden drop shimmer from different angles, signals product preciousness',
+        dec3_1: 'Serum absorbing into skin:',
+        dec3_1_desc: 'shows product efficacy visually, key conversion trigger in skincare ads',
+        dec3_2: 'Imperceptible push-in:',
+        dec3_2_desc: 'keeps viewer focused on the skin texture detail',
+        dec3_3: 'Warm golden light shifting:',
+        dec3_3_desc: 'creates natural movement in the scene without requiring character movement',
+        dec3_4: 'Gentle Fingertip Press frame:',
+        dec3_4_desc: 'Scene Builder pre-loads the ideal hand position for the absorption motion',
+        dec4_1: 'No liquid, no dripping:',
+        dec4_1_desc: 'negative prompting redirects movement away from unwanted artifacts',
+        dec4_2: 'Hand lowering away from face:',
+        dec4_2_desc: 'creates natural, graceful motion arc',
+        dec4_3: 'Golden morning light:',
+        dec4_3_desc: 'reinforces the luminous result narrative — this is what the product delivers',
+        dec4_4: 'Soft smile emerging:',
+        dec4_4_desc: 'emotional payoff for the full ad arc, communicates confidence and satisfaction',
+        video1_title: 'Bebida FIT — Brand Campaign',
+        video2_title: 'Cabana na Mata — Destination Ad',
+        video3_title: 'Nova Coleção — Fashion Launch',
+        subsec_logos: 'Visual Identity',
+        subsec_promo: 'Promotional Pieces',
+        subsec_editorial: 'Editorial Work',
+        wf1_title: 'Brief Analysis',
+        wf1_desc: 'Identify the narrative arc needed: product, ingredient, application, result. Map each beat to a clip type before opening any tool.',
+        wf2_title: 'Tool Selection',
+        wf2_desc: 'Match clip type to tool strength: Kling for hero product shots (superior object consistency), Runway for skin and lifestyle (superior human rendering).',
+        wf3_title: 'Frame Generation',
+        wf3_desc: 'Generate the ideal static frame first. Control style, subject, environment, and composition independently before animating.',
+        wf4_title: 'Prompt Engineering',
+        wf4_desc: 'Layer prompts: subject + camera movement + lighting behavior + negative prompting. Each element serves a specific, deliberate purpose.',
+        wf5_title: 'Animation',
+        wf5_desc: 'Animate from the generated frame. Separate camera instructions from character instructions for cleaner, more controlled output.',
+        wf6_title: 'Quality Review',
+        wf6_desc: 'Identify which prompt layer failed — subject, camera, lighting, or negative — and adjust specifically. Never rewrite the entire prompt.',
+        tools_ai: 'AI Generation',
+        tools_edit: 'Video Editing',
+        tools_web: 'Web & Design',
+        tool_kling: 'Product hero shots, object consistency, native audio generation',
+        tool_runway: 'Human rendering, image-to-video, complex motion control',
+        tool_scenes: 'Frame control, cinematic effects, style/subject/environment layering',
+        tool_davinci: 'Primary editing, color grading, audio mixing',
+        tool_filmora: 'Social media formats, quick exports',
+        tool_capcut: 'Rapid iteration, mobile formats, vertical content',
+        tool_html: 'Landing pages, interactive portfolios, editorial design systems',
+        tool_canva: 'Social media graphics, pitch decks, brand assets',
+        tool_brand: 'Logo design, visual identity, promotional material',
+        footer_line: 'Available for freelance and full-time engagements.',
+        footer_meta: 'LAB 360° Portfolio · Heleno Carneiro · June 2026'
+      },
+      es: {
+        nav_ai: 'Video IA',
+        nav_edit: 'Edición',
+        nav_lp: 'Landing Pages',
+        nav_design: 'Diseño',
+        nav_decks: 'Decks',
+        nav_wf: 'Flujo',
+        nav_tools: 'Herramientas',
+        hero_eyebrow: 'Diseño · Marca · Presencia Digital',
+        hero_name: 'Heleno Carneiro',
+        hero_desc: 'Producción de contenido cinematográfico con IA — desde ingeniería de prompts hasta entrega final. Creación de landing pages, diseño de marca e identidad visual completa.',
+        tag_ai: 'AI Video Production',
+        tag_edit: 'Video Editing',
+        tag_design: 'Brand Design',
+        tag_strategy: 'Digital Strategy',
+        sec1_title: 'AI Video Production',
+        sec1_intro: 'Campaña completa de video para una marca de skincare de lujo, producida completamente con herramientas de IA. Cuatro clips que cubren el arco narrativo completo: hero product, detalle de ingrediente, aplicación y resultado lifestyle.',
+        sec1_label: 'La Estructura de la Campaña',
+        sec2_title: 'Video Editing & Production',
+        sec3_title: 'Landing Pages',
+        sec3_desc: 'Landing pages de alta conversión diseñadas y codificadas desde cero con HTML/CSS — sistema de diseño editorial oscuro, layouts responsivos, interacciones animadas suaves. Construidas para entrega al cliente utilizando un enfoque estructurado y basado en componentes.',
+        sec4_title: 'Diseño e Identidad de Marca',
+        sec5_title: 'Pitch Decks & Presentations',
+        sec6_title: 'From Brief to Delivery',
+        sec7_title: 'Tools & Capabilities',
+        clip1_title: 'Hero Shot — Product',
+        clip2_title: 'Ingredient Detail — The Drop',
+        clip3_title: 'Application — Absorption',
+        clip4_title: 'Lifestyle — The Result',
+        accord_prompt: 'Prompt Utilizado',
+        accord_scenes: 'Scene Builder Selections',
+        accord_animation: 'Animation Prompt',
+        decisions_head: 'Prompting Decisions',
+        dec1_1: 'Frosted glass + gold dropper cap:',
+        dec1_1_desc: 'especificar la forma del producto previene generaciones genéricas o distorsionadas',
+        dec1_2: 'Subtle grey veining:',
+        dec1_2_desc: 'controla el patrón del mármol, mantiene elegancia sin ruido visual',
+        dec1_3: 'Slow cinematic push-in:',
+        dec1_3_desc: 'movimiento intencional que crea tensión y anticipación, estándar en anuncios de lujo',
+        dec1_4: 'Shallow depth of field + bokeh:',
+        dec1_4_desc: 'señala calidad cinemática, separa el producto del fondo',
+        dec1_5: 'Negative prompting:',
+        dec1_5_desc: 'previene artefactos comunes de IA',
+        dec2_1: 'Mid-Drip Careful Catch:',
+        dec2_1_desc: 'una gota que cae es el visual clásico de anuncios de skincare — comunica pureza y concentración',
+        dec2_2: 'Specular highlights:',
+        dec2_2_desc: 'instruye al modelo para animar luz en la superficie de la gota',
+        dec2_3: 'Bokeh breathing softly:',
+        dec2_3_desc: 'crea movimiento sutil en el fondo sin distracción',
+        dec2_4: 'Hand rotating to catch light:',
+        dec2_4_desc: 'hace que la gota dorada brille desde diferentes ángulos, señala preciosidad del producto',
+        dec3_1: 'Serum absorbing into skin:',
+        dec3_1_desc: 'muestra la eficacia del producto visualmente, gatillo de conversión clave en anuncios de skincare',
+        dec3_2: 'Imperceptible push-in:',
+        dec3_2_desc: 'mantiene al espectador enfocado en el detalle de textura de la piel',
+        dec3_3: 'Warm golden light shifting:',
+        dec3_3_desc: 'crea movimiento natural en la escena sin requerir movimiento de personaje',
+        dec3_4: 'Gentle Fingertip Press frame:',
+        dec3_4_desc: 'Scene Builder precarga la posición ideal de la mano para el movimiento de absorción',
+        dec4_1: 'No liquid, no dripping:',
+        dec4_1_desc: 'negative prompting redirige el movimiento lejos de artefactos no deseados',
+        dec4_2: 'Hand lowering away from face:',
+        dec4_2_desc: 'crea un arco de movimiento natural y gracioso',
+        dec4_3: 'Golden morning light:',
+        dec4_3_desc: 'refuerza la narrativa de resultado luminoso — esto es lo que entrega el producto',
+        dec4_4: 'Soft smile emerging:',
+        dec4_4_desc: 'recompensa emocional del arco completo del anuncio, comunica confianza y satisfacción',
+        video1_title: 'Bebida FIT — Brand Campaign',
+        video2_title: 'Cabana na Mata — Destination Ad',
+        video3_title: 'Nova Coleção — Fashion Launch',
+        subsec_logos: 'Identidad Visual',
+        subsec_promo: 'Piezas Promocionales',
+        subsec_editorial: 'Trabajo Editorial',
+        wf1_title: 'Brief Analysis',
+        wf1_desc: 'Identificar el arco narrativo necesario: producto, ingrediente, aplicación, resultado. Mapear cada momento a un tipo de clip antes de abrir cualquier herramienta.',
+        wf2_title: 'Tool Selection',
+        wf2_desc: 'Combinar tipo de clip con fortaleza de herramienta: Kling para hero shots (consistencia de objeto superior), Runway para piel y lifestyle (renderización humana superior).',
+        wf3_title: 'Frame Generation',
+        wf3_desc: 'Generar el fotograma estático ideal primero. Controlar estilo, sujeto, ambiente y composición independientemente antes de animar.',
+        wf4_title: 'Prompt Engineering',
+        wf4_desc: 'Capas de prompts: sujeto + movimiento de cámara + comportamiento de iluminación + negative prompting. Cada elemento sirve un propósito específico y deliberado.',
+        wf5_title: 'Animation',
+        wf5_desc: 'Animar desde el fotograma generado. Separar instrucciones de cámara de instrucciones de personaje para un output más limpio y controlado.',
+        wf6_title: 'Quality Review',
+        wf6_desc: 'Identificar qué capa del prompt falló — sujeto, cámara, iluminación o negative — y ajustar específicamente. Nunca reescribir el prompt completo.',
+        tools_ai: 'AI Generation',
+        tools_edit: 'Video Editing',
+        tools_web: 'Web & Design',
+        tool_kling: 'Hero shots de productos, consistencia de objetos, generación de audio nativa',
+        tool_runway: 'Renderización humana, image-to-video, control de movimiento complejo',
+        tool_scenes: 'Control de frames, efectos cinemáticos, composición de estilo/sujeto/ambiente',
+        tool_davinci: 'Edición primaria, color grading, mezcla de audio',
+        tool_filmora: 'Formatos de redes sociales, exportaciones rápidas',
+        tool_capcut: 'Iteración rápida, formatos móviles, contenido vertical',
+        tool_html: 'Landing pages, portafolios interactivos, sistemas de diseño editorial',
+        tool_canva: 'Gráficos de redes sociales, pitch decks, assets de marca',
+        tool_brand: 'Diseño de logo, identidad visual, material promocional',
+        footer_line: 'Disponible para proyectos freelance y contratación de tiempo completo.',
+        footer_meta: 'Portafolio LAB 360° · Heleno Carneiro · Junio 2026'
+      }
+    };
+
+    // Funções i18n
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          if (el.children.length === 0) {
+            el.textContent = i18n[lang][key];
+          }
+        }
+      });
+
+      // Atualizar botões de idioma
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('data-lang') === lang) {
+          btn.classList.add('active');
+        }
+      });
+
+      localStorage.setItem('lang', lang);
+    }
+
+    // Event listeners para seletor de idioma
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setLang(btn.getAttribute('data-lang'));
+      });
+    });
+
+    // Carregar idioma salvo ou PT como padrão
+    const savedLang = localStorage.getItem('lang') || 'pt';
+    setLang(savedLang);
+
+    // Nav active state
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const match = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+          if (match) match.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-60px 0px -60% 0px', threshold: 0 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Accordion smooth animation
+    document.querySelectorAll('details.accord').forEach(details => {
+      const summary = details.querySelector('summary');
+      const inner = details.querySelector('.accord-inner');
+      if (!inner) return;
+
+      inner.style.overflow = 'hidden';
+      inner.style.transition = 'max-height 0.28s ease, opacity 0.28s ease';
+      inner.style.maxHeight = '0px';
+      inner.style.opacity = '0';
+
+      summary.addEventListener('click', e => {
+        e.preventDefault();
+
+        if (details.open) {
+          inner.style.maxHeight = inner.scrollHeight + 'px';
+          requestAnimationFrame(() => {
+            inner.style.maxHeight = '0px';
+            inner.style.opacity = '0';
+          });
+          setTimeout(() => details.removeAttribute('open'), 280);
+        } else {
+          details.setAttribute('open', '');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              inner.style.maxHeight = inner.scrollHeight + 'px';
+              inner.style.opacity = '1';
+            });
+          });
+        }
+      });
+    });
+
+    // Injetar botão play em cada container de vídeo
+    document.querySelectorAll('.clip-video-col, .video-card-player, .featured-wrap').forEach(col => {
+      const btn = document.createElement('div');
+      btn.className = 'play-btn';
+      btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+      col.appendChild(btn);
+    });
+
+    // Todos os bg videos: clips + editing + landing pages
+    const bgVideos = [...document.querySelectorAll('.clip-video-col video, .video-card-player video, .featured-wrap video')];
+
+    function startBgVideo(v) {
+      v.muted = true;
+      v.loop = true;
+      const p = v.play();
+      if (p) p.catch(() => {});
+    }
+
+    // Disparar play quando o vídeo tiver dados suficientes para reproduzir
+    bgVideos.forEach(v => {
+      v.muted = true;
+      v.loop = true;
+      if (v.readyState >= 2) {
+        startBgVideo(v);
+      } else {
+        v.addEventListener('loadeddata', () => startBgVideo(v), { once: true });
+      }
+    });
+
+    // Retry contínuo: a cada interação, retomar vídeos pausados
+    document.addEventListener('pointerdown', () => {
+      bgVideos.forEach(v => { if (v.paused) startBgVideo(v); });
+    }, { capture: true });
+
+    // IntersectionObserver: só pausar depois que o vídeo já está no DOM e carregado
+    // Delay para não cancelar a promise de play() que o HTML autoplay gera
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const v = entry.target;
+        if (entry.isIntersecting) {
+          if (v.paused) startBgVideo(v);
+        } else {
+          // Só pausa se já está realmente rodando
+          if (!v.paused) v.pause();
+        }
+      });
+    }, { threshold: 0 });
+
+    setTimeout(() => {
+      bgVideos.forEach(v => videoObserver.observe(v));
+    }, 300);
+
+    // Video Lightbox com controle de som
+    const videoLightbox = document.getElementById('videoLightbox');
+    const videoLightboxVideo = videoLightbox.querySelector('video');
+    const soundBtn = document.getElementById('soundBtn');
+    let soundOn = false;
+
+    function updateSoundBtn() {
+      if (soundOn) {
+        soundBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zm2.5-8.1v2.06c2.89.86 5 3.54 5 6.81s-2.11 5.95-5 6.81v2.06c4.01-.91 7-4.49 7-8.87s-2.99-7.96-7-8.87z"/></svg> SOM ON`;
+        videoLightboxVideo.muted = false;
+      } else {
+        soundBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> SOM OFF`;
+        videoLightboxVideo.muted = true;
+      }
+    }
+
+    soundBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      soundOn = !soundOn;
+      updateSoundBtn();
+    });
+
+    function openVideoLightbox(src) {
+      soundOn = false;
+      updateSoundBtn();
+      videoLightboxVideo.src = src;
+      videoLightboxVideo.muted = true;
+      videoLightbox.classList.add('active');
+      videoLightboxVideo.play();
+    }
+
+    document.querySelectorAll('.clip-video-col, .video-card-player, .featured-wrap').forEach(col => {
+      col.addEventListener('click', () => {
+        const video = col.querySelector('video');
+        openVideoLightbox(video.querySelector('source').src);
+      });
+    });
+
+    videoLightbox.addEventListener('click', e => {
+      if (e.target === videoLightbox) {
+        videoLightboxVideo.pause();
+        videoLightboxVideo.src = '';
+        videoLightbox.classList.remove('active');
+      }
+    });
+
+    // Lightbox para imagens de design
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('.lightbox-img');
+
+    document.querySelectorAll('.promo-grid img, .logos-grid img, .book-card img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('active');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+  </script>
+
+</body>
+</html>
