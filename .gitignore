@@ -39,3 +39,13 @@ lerna-debug.log*
 *.jpg
 *.jpeg
 console-*.txt
+.vercel
+
+# Project folders (large media files)
+AI CREATOR/
+DESIGN/
+LANDING PAGES/
+PECKDECKS/
+VIDEO CREATOR/
+vault/
+.playwright-mcp/
