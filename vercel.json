@@ -1,0 +1,19 @@
+{
+  "name": "lab360portfolio",
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "public": true,
+  "env": [],
+  "regions": ["sfo1"],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=3600"
+        }
+      ]
+    }
+  ]
+}
