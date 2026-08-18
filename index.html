@@ -926,6 +926,15 @@
       .workflow-grid { grid-template-columns: repeat(2, 1fr); }
       .lightbox { padding: 24px; }
     }
+    /* PRINT / PDF EXPORT */
+    @media print {
+      .nav { display: none; }
+      .lightbox, .video-lightbox { display: none !important; }
+      .clip-card, .video-card, .img-card, .promo-grid .img-card, section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
@@ -936,6 +945,7 @@
       <a href="#ai-video" class="nav-link" data-i18n="nav_ai">AI Video</a>
       <a href="#video-editing" class="nav-link" data-i18n="nav_edit">Editing</a>
       <a href="#landing-pages" class="nav-link" data-i18n="nav_lp">Landing Pages</a>
+      <a href="#sites" class="nav-link" data-i18n="nav_sites">Sites</a>
       <a href="#design" class="nav-link" data-i18n="nav_design">Design</a>
       <a href="#decks" class="nav-link" data-i18n="nav_decks">Decks</a>
       <a href="#workflow" class="nav-link" data-i18n="nav_wf">Workflow</a>
@@ -1203,6 +1213,18 @@
             <p class="video-card-sub">Filmora</p>
           </div>
         </div>
+
+        <div class="video-card">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline>
+              <source src="VIDEO%20CREATOR/Casamento_MarcaEnlace/Casamento_MarcaEnlace.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-title" data-i18n="video4_title">Marca Enlace — Wedding Film</p>
+            <p class="video-card-sub">DaVinci Resolve</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1219,7 +1241,7 @@
       </div>
       <div class="featured-wrap">
         <video autoplay muted loop playsinline>
-          <source src="LANDING%20PAGES/LANDINGSPAGES_produzidas.mp4" type="video/mp4">
+          <source src="LANDING%20PAGES/Landingpages-1.mp4" type="video/mp4">
         </video>
       </div>
       <p class="featured-desc" data-i18n="sec3_desc">Landing pages de alta conversão projetadas e codificadas do zero com HTML/CSS — sistema de design editorial dark, layouts responsivos, interações animadas suaves. Construídas para entrega ao cliente usando uma abordagem estruturada e baseada em componentes.</p>
@@ -1228,10 +1250,29 @@
 
   <hr class="divider">
 
-  <section id="design">
+  <section id="sites">
     <div class="section">
       <div class="section-header">
         <span class="section-num">04</span>
+        <div>
+          <h2 class="section-title" data-i18n="sec_sites_title">Sites</h2>
+        </div>
+      </div>
+      <div class="featured-wrap">
+        <video autoplay muted loop playsinline>
+          <source src="SITES/casa-da-mata.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="featured-desc" data-i18n="sec_sites_desc">Casa da Mata — site institucional projetado e codificado do zero, com identidade visual própria e experiência responsiva pensada para apresentar a marca ao cliente final.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="design">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
         <div>
           <h2 class="section-title" data-i18n="sec4_title">Design & Brand Identity</h2>
         </div>
@@ -1243,6 +1284,7 @@
         <div class="img-card"><img src="DESIGN/LOGO%20MARCA%202.png" alt="Logo 2" loading="lazy"></div>
         <div class="img-card"><img src="DESIGN/LOGO%20MARCA%203.png" alt="Logo 3" loading="lazy"></div>
         <div class="img-card"><img src="DESIGN/LOGO%20MARCA%204%20.png" alt="Logo 4" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%205.png" alt="Logo 5" loading="lazy"></div>
       </div>
 
       <h3 class="subsection-label" data-label="DIVULGAÇÃO &amp; PEÇAS" data-i18n="subsec_promo">Peças de Divulgação</h3>
@@ -1251,6 +1293,10 @@
         <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%202.png" alt="Promo 2" loading="lazy"></div>
         <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%203.png" alt="Promo 3" loading="lazy"></div>
         <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%204.png" alt="Promo 4" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%205.png" alt="Promo 5" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%206.png" alt="Promo 6" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%207.png" alt="Promo 7" loading="lazy"></div>
+        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%208.jpeg" alt="Promo 8" loading="lazy"></div>
       </div>
 
       <h3 class="subsection-label" data-label="EDITORIAL" data-i18n="subsec_editorial">Trabalho Editorial</h3>
@@ -1265,7 +1311,7 @@
   <section id="decks">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">05</span>
+        <span class="section-num">06</span>
         <div>
           <h2 class="section-title" data-i18n="sec5_title">Pitch Decks & Presentations</h2>
         </div>
@@ -1291,7 +1337,7 @@
   <section id="workflow">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">06</span>
+        <span class="section-num">07</span>
         <div>
           <h2 class="section-title" data-i18n="sec6_title">From Brief to Delivery</h2>
         </div>
@@ -1341,7 +1387,7 @@
   <section id="tools">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">07</span>
+        <span class="section-num">08</span>
         <div>
           <h2 class="section-title" data-i18n="sec7_title">Tools & Capabilities</h2>
         </div>
@@ -1476,6 +1522,7 @@
         nav_ai: 'AI Video',
         nav_edit: 'Edição',
         nav_lp: 'Landing Pages',
+        nav_sites: 'Sites',
         nav_design: 'Design',
         nav_decks: 'Decks',
         nav_wf: 'Workflow',
@@ -1495,6 +1542,8 @@
         sec2_title: 'Video Editing & Production',
         sec3_title: 'Landing Pages',
         sec3_desc: 'Landing pages de alta conversão projetadas e codificadas do zero com HTML/CSS — sistema de design editorial dark, layouts responsivos, interações animadas suaves. Construídas para entrega ao cliente usando uma abordagem estruturada e baseada em componentes.',
+        sec_sites_title: 'Sites',
+        sec_sites_desc: 'Casa da Mata — site institucional projetado e codificado do zero, com identidade visual própria e experiência responsiva pensada para apresentar a marca ao cliente final.',
         sec4_title: 'Design & Brand Identity',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
@@ -1548,6 +1597,7 @@
         video1_title: 'Bebida FIT — Brand Campaign',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
+        video4_title: 'Marca Enlace — Wedding Film',
         // Design subsections
         subsec_logos: 'Identidade Visual',
         subsec_promo: 'Peças de Divulgação',
@@ -1586,6 +1636,7 @@
         nav_ai: 'AI Video',
         nav_edit: 'Editing',
         nav_lp: 'Landing Pages',
+        nav_sites: 'Sites',
         nav_design: 'Design',
         nav_decks: 'Decks',
         nav_wf: 'Workflow',
@@ -1603,6 +1654,8 @@
         sec2_title: 'Video Editing & Production',
         sec3_title: 'Landing Pages',
         sec3_desc: 'High-converting landing pages designed and coded from scratch with HTML/CSS — dark editorial design system, responsive layouts, smooth animated interactions. Built for client delivery using a structured, component-based approach.',
+        sec_sites_title: 'Sites',
+        sec_sites_desc: 'Casa da Mata — institutional site designed and coded from scratch, with its own visual identity and a responsive experience built to present the brand to the end client.',
         sec4_title: 'Design & Brand Identity',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
@@ -1652,6 +1705,7 @@
         video1_title: 'Bebida FIT — Brand Campaign',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
+        video4_title: 'Marca Enlace — Wedding Film',
         subsec_logos: 'Visual Identity',
         subsec_promo: 'Promotional Pieces',
         subsec_editorial: 'Editorial Work',
@@ -1686,6 +1740,7 @@
         nav_ai: 'Video IA',
         nav_edit: 'Edición',
         nav_lp: 'Landing Pages',
+        nav_sites: 'Sitios',
         nav_design: 'Diseño',
         nav_decks: 'Decks',
         nav_wf: 'Flujo',
@@ -1703,6 +1758,8 @@
         sec2_title: 'Video Editing & Production',
         sec3_title: 'Landing Pages',
         sec3_desc: 'Landing pages de alta conversión diseñadas y codificadas desde cero con HTML/CSS — sistema de diseño editorial oscuro, layouts responsivos, interacciones animadas suaves. Construidas para entrega al cliente utilizando un enfoque estructurado y basado en componentes.',
+        sec_sites_title: 'Sitios',
+        sec_sites_desc: 'Casa da Mata — sitio institucional diseñado y codificado desde cero, con identidad visual propia y una experiencia responsiva pensada para presentar la marca al cliente final.',
         sec4_title: 'Diseño e Identidad de Marca',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
@@ -1752,6 +1809,7 @@
         video1_title: 'Bebida FIT — Brand Campaign',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
+        video4_title: 'Marca Enlace — Wedding Film',
         subsec_logos: 'Identidad Visual',
         subsec_promo: 'Piezas Promocionales',
         subsec_editorial: 'Trabajo Editorial',
