@@ -56,6 +56,8 @@ PECKDECKS/**/.DS_Store
 # VIDEO CREATOR/
 vault/
 .playwright-mcp/
-LANDING PAGES/
 SITES/*.mov
 VIDEO CREATOR/Casamento_MarcaEnlace/Timeline 1.mov
+
+# Uncompressed master, not served by the site (LANDING PAGES/Landingpages-1.mp4 is the web copy)
+LANDING PAGES/Landingpages-1-master.mp4
