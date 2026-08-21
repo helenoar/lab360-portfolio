@@ -606,6 +606,28 @@
       display: block;
     }
 
+    /* DESIGN MOSAIC — grouped by dominant palette, same neutral frame for every piece
+       (no per-image color invented), caption always separate from the artwork. */
+    .mosaic {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: 150px;
+      gap: 3px;
+      margin-bottom: 56px;
+    }
+    .mosaic-item { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+    .mosaic-item .img-card { flex: 1; min-height: 0; }
+    .mosaic-item .img-card img { width: 100%; height: 100%; object-fit: contain; padding: 14px; cursor: pointer; transition: opacity .2s; }
+    .mosaic-item .img-card img:hover { opacity: .9; }
+    .mosaic-cap {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink2);
+    }
+
     /* DECKS GALLERY */
     .decks-scroll {
       display: flex;
@@ -788,6 +810,8 @@
       .wf-dot { position: static; margin-bottom: 16px; }
       .tools-cols { grid-template-columns: 1fr; }
       .logos-grid { grid-template-columns: repeat(2, 1fr); }
+      .mosaic { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 130px; }
+      .mosaic-item { grid-column: auto !important; grid-row: span 2 !important; }
       .nav-middle { display: none; }
     }
 
@@ -923,6 +947,9 @@
       .hero-row { flex-direction: column; align-items: flex-start; }
       .hero-tags { align-items: flex-start; }
       .promo-grid { grid-template-columns: 1fr; }
+      .mosaic { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .mosaic-item { grid-column: auto !important; grid-row: auto !important; }
+      .mosaic-item .img-card { min-height: 300px; }
       .workflow-grid { grid-template-columns: repeat(2, 1fr); }
       .lightbox { padding: 24px; }
     }
@@ -942,7 +969,6 @@
   <nav class="nav" id="nav">
     <a href="#hero" class="nav-brand">LAB 360°</a>
     <div class="nav-middle">
-      <a href="#ai-video" class="nav-link" data-i18n="nav_ai">AI Video</a>
       <a href="#video-editing" class="nav-link" data-i18n="nav_edit">Editing</a>
       <a href="#landing-pages" class="nav-link" data-i18n="nav_lp">Landing Pages</a>
       <a href="#sites" class="nav-link" data-i18n="nav_sites">Sites</a>
@@ -969,7 +995,6 @@
       <div class="hero-row">
         <p class="hero-desc" data-i18n="hero_desc">Produção de conteúdo cinematográfico com IA — desde o prompt engineering até a entrega final. Criação de landing pages, design de marca e identidade visual completa.</p>
         <div class="hero-tags">
-          <span class="hero-tag" data-i18n="tag_ai">AI Video Production</span>
           <span class="hero-tag" data-i18n="tag_edit">Video Editing</span>
           <span class="hero-tag" data-i18n="tag_design">Brand Design</span>
           <span class="hero-tag" data-i18n="tag_strategy">Digital Strategy</span>
@@ -980,199 +1005,10 @@
 
   <hr class="divider">
 
-  <section id="ai-video">
-    <div class="section">
-      <div class="section-header">
-        <span class="section-num">01</span>
-        <div>
-          <h2 class="section-title" data-i18n="sec1_title">AI Video Production</h2>
-        </div>
-      </div>
-
-      <p class="section-intro" data-i18n="sec1_intro">Campanha completa de vídeo para marca de skincare luxury, produzida inteiramente com ferramentas de IA. Quatro clipes cobrindo o arco narrativo completo: hero product, detalhe de ingrediente, aplicação e resultado lifestyle.</p>
-
-      <div class="row-label" data-i18n="sec1_label">The Campaign Structure</div>
-
-      <div class="clip-cards">
-        <article class="clip-card">
-          <div class="clip-meta">
-            <span class="clip-num">01</span>
-            <div class="clip-meta-text">
-              <h3 class="clip-label" data-i18n="clip1_title">Hero Shot — Product</h3>
-              <span class="tool-badge">Kling 3.0</span>
-            </div>
-          </div>
-          <div class="clip-body">
-            <div class="clip-video-col">
-              <video autoplay muted loop playsinline>
-                <source src="AI%20CREATOR/kling_20260623_VIDEO_A_sleek_fr_1963_0.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="clip-details-col">
-              <details class="accord">
-                <summary data-i18n="accord_prompt">Prompt Used</summary>
-                <div class="accord-inner">
-                  <div class="prompt-block">"A sleek frosted glass skincare serum bottle with a gold dropper cap, placed on a white marble surface with subtle grey veining, soft warm golden light from the upper left casting gentle shadows, slow cinematic push-in camera movement toward the bottle, tiny water droplets on the glass surface, wispy steam rising softly in the blurred background, shallow depth of field, bokeh background, ultra HD, photorealistic, luxury beauty commercial style, no text, no logo, no watermark, clean product shot"</div>
-                </div>
-              </details>
-              <div>
-                <p class="decisions-head" data-i18n="decisions_head">Prompting Decisions</p>
-                <ul class="decisions-list">
-                  <li><strong data-i18n="dec1_1">Frosted glass + gold dropper cap:</strong> <span data-i18n="dec1_1_desc">especificar a forma do produto previne gerações genéricas ou distorcidas</span></li>
-                  <li><strong data-i18n="dec1_2">Subtle grey veining:</strong> <span data-i18n="dec1_2_desc">controla o padrão do mármore, mantém elegância sem ruído visual</span></li>
-                  <li><strong data-i18n="dec1_3">Slow cinematic push-in:</strong> <span data-i18n="dec1_3_desc">movimento intencional que cria tensão e antecipação, padrão em anúncios de luxo</span></li>
-                  <li><strong data-i18n="dec1_4">Shallow depth of field + bokeh:</strong> <span data-i18n="dec1_4_desc">sinaliza qualidade cinemática, separa produto do fundo</span></li>
-                  <li><strong data-i18n="dec1_5">Negative prompting:</strong> <span data-i18n="dec1_5_desc">previne artefatos comuns de IA</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="clip-card">
-          <div class="clip-meta">
-            <span class="clip-num">02</span>
-            <div class="clip-meta-text">
-              <h3 class="clip-label" data-i18n="clip2_title">Ingredient Detail — The Drop</h3>
-              <span class="tool-badge">Runway Gen-4 Turbo · Scene Builder</span>
-            </div>
-          </div>
-          <div class="clip-body">
-            <div class="clip-video-col">
-              <video autoplay muted loop playsinline>
-                <source src="AI%20CREATOR/Gen-4%20Turbo%20-%20Extreme%20slow%20motion%20close-up%2C%20camera%20slowly%20pushing%20in%20toward%20the%20golden%20droplet%2C%20hand.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="clip-details-col">
-              <details class="accord">
-                <summary data-i18n="accord_scenes">Scene Builder Selections</summary>
-                <div class="accord-inner">
-                  <div class="scene-tags">
-                    <span class="scene-tag">High-End Macro Photography</span>
-                    <span class="scene-tag">Mid-Drip Careful Catch</span>
-                    <span class="scene-tag">Marble Texture Warm Backlight</span>
-                    <span class="scene-tag">Near-Profile Bokeh Background</span>
-                  </div>
-                </div>
-              </details>
-              <details class="accord">
-                <summary data-i18n="accord_animation">Animation Prompt</summary>
-                <div class="accord-inner">
-                  <div class="prompt-block">"Extreme slow motion close-up, camera slowly pushing in toward the golden droplet, hand rotating imperceptibly to catch warm backlight, droplet surface catching specular highlights, background bokeh breathing softly, smooth cinematic motion, no shake, luxury beauty commercial, editorial quality"</div>
-                </div>
-              </details>
-              <div>
-                <p class="decisions-head" data-i18n="decisions_head">Prompting Decisions</p>
-                <ul class="decisions-list">
-                  <li><strong data-i18n="dec2_1">Mid-Drip Careful Catch:</strong> <span data-i18n="dec2_1_desc">gota caindo é o visual clássico de anúncios de skincare — comunica pureza e concentração</span></li>
-                  <li><strong data-i18n="dec2_2">Specular highlights:</strong> <span data-i18n="dec2_2_desc">instrui o modelo a animar luz sobre a superfície da gota</span></li>
-                  <li><strong data-i18n="dec2_3">Bokeh breathing softly:</strong> <span data-i18n="dec2_3_desc">cria movimento sutil no fundo sem distração</span></li>
-                  <li><strong data-i18n="dec2_4">Hand rotating to catch light:</strong> <span data-i18n="dec2_4_desc">faz a gota dourada brilhar de diferentes ângulos, sinaliza preciosidade do produto</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="clip-card">
-          <div class="clip-meta">
-            <span class="clip-num">03</span>
-            <div class="clip-meta-text">
-              <h3 class="clip-label" data-i18n="clip3_title">Application — Absorption</h3>
-              <span class="tool-badge">Runway Gen-4 Turbo · Scene Builder</span>
-            </div>
-          </div>
-          <div class="clip-body">
-            <div class="clip-video-col">
-              <video autoplay muted loop playsinline>
-                <source src="AI%20CREATOR/Gen-4%20Turbo%20-%20Extreme%20slow%20motion%2C%20fingertip%20gently%20pressing%20and%20releasing%20against%20glowing%20skin%2C%20ser.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="clip-details-col">
-              <details class="accord">
-                <summary data-i18n="accord_scenes">Scene Builder Selections</summary>
-                <div class="accord-inner">
-                  <div class="scene-tags">
-                    <span class="scene-tag">High-End Macro Photography</span>
-                    <span class="scene-tag">Gentle Fingertip Press</span>
-                    <span class="scene-tag">Marble Texture Warm Backlight</span>
-                    <span class="scene-tag">Near-Profile Bokeh Background</span>
-                  </div>
-                </div>
-              </details>
-              <details class="accord">
-                <summary data-i18n="accord_animation">Animation Prompt</summary>
-                <div class="accord-inner">
-                  <div class="prompt-block">"Extreme slow motion, fingertip gently pressing and releasing against glowing skin, serum absorbing slowly into the skin surface, warm golden light shifting softly across the cheekbone, camera holding steady with imperceptible slow push-in, cinematic luxury beauty commercial, no shake, editorial quality"</div>
-                </div>
-              </details>
-              <div>
-                <p class="decisions-head" data-i18n="decisions_head">Prompting Decisions</p>
-                <ul class="decisions-list">
-                  <li><strong data-i18n="dec3_1">Serum absorbing into skin:</strong> <span data-i18n="dec3_1_desc">mostra a eficácia do produto visualmente, gatilho de conversão chave em anúncios de skincare</span></li>
-                  <li><strong data-i18n="dec3_2">Imperceptible push-in:</strong> <span data-i18n="dec3_2_desc">mantém o espectador focado no detalhe da textura da pele</span></li>
-                  <li><strong data-i18n="dec3_3">Warm golden light shifting:</strong> <span data-i18n="dec3_3_desc">cria movimento natural na cena sem requerer movimento de personagem</span></li>
-                  <li><strong data-i18n="dec3_4">Gentle Fingertip Press frame:</strong> <span data-i18n="dec3_4_desc">Scene Builder pré-carrega a posição ideal da mão para o movimento de absorção</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="clip-card">
-          <div class="clip-meta">
-            <span class="clip-num">04</span>
-            <div class="clip-meta-text">
-              <h3 class="clip-label" data-i18n="clip4_title">Lifestyle — The Result</h3>
-              <span class="tool-badge">Runway Gen-4 Turbo · Scene Builder</span>
-            </div>
-          </div>
-          <div class="clip-body">
-            <div class="clip-video-col">
-              <video autoplay muted loop playsinline>
-                <source src="AI%20CREATOR/Gen-4%20Turbo%20-%20Woman%20slowly%20turning%20her%20face%20toward%20the%20window%20light%2C%20soft%20smile%20emerging%2C%20golden%20mor.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="clip-details-col">
-              <details class="accord">
-                <summary data-i18n="accord_scenes">Scene Builder Selections</summary>
-                <div class="accord-inner">
-                  <div class="scene-tags">
-                    <span class="scene-tag">Soft Focus Luminescent Haze</span>
-                    <span class="scene-tag">Contemplative Palm Display</span>
-                    <span class="scene-tag">Veined Marble Slab Edge-Lit</span>
-                    <span class="scene-tag">Gentle Arc Around Profile</span>
-                  </div>
-                </div>
-              </details>
-              <details class="accord">
-                <summary data-i18n="accord_animation">Animation Prompt</summary>
-                <div class="accord-inner">
-                  <div class="prompt-block">"Woman slowly turning her face toward the window light, soft smile emerging, golden morning light glowing across her skin, hand lowering gently away from face, slow cinematic motion, no liquid, no dripping, luxury lifestyle beauty commercial, editorial quality"</div>
-                </div>
-              </details>
-              <div>
-                <p class="decisions-head" data-i18n="decisions_head">Prompting Decisions</p>
-                <ul class="decisions-list">
-                  <li><strong data-i18n="dec4_1">No liquid, no dripping:</strong> <span data-i18n="dec4_1_desc">negative prompting redireciona movimento para longe de artefatos indesejados</span></li>
-                  <li><strong data-i18n="dec4_2">Hand lowering away from face:</strong> <span data-i18n="dec4_2_desc">cria arco natural e gracioso de movimento</span></li>
-                  <li><strong data-i18n="dec4_3">Golden morning light:</strong> <span data-i18n="dec4_3_desc">reforça a narrativa de resultado luminoso — isso é o que o produto entrega</span></li>
-                  <li><strong data-i18n="dec4_4">Soft smile emerging:</strong> <span data-i18n="dec4_4_desc">payoff emocional do arco completo do anúncio, comunica confiança e satisfação</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
   <section id="video-editing">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">02</span>
+        <span class="section-num">01</span>
         <div>
           <h2 class="section-title" data-i18n="sec2_title">Video Editing & Production</h2>
         </div>
@@ -1234,7 +1070,7 @@
   <section id="landing-pages">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">03</span>
+        <span class="section-num">02</span>
         <div>
           <h2 class="section-title" data-i18n="sec3_title">Landing Pages</h2>
         </div>
@@ -1253,7 +1089,7 @@
   <section id="sites">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">04</span>
+        <span class="section-num">03</span>
         <div>
           <h2 class="section-title" data-i18n="sec_sites_title">Sites</h2>
         </div>
@@ -1272,36 +1108,90 @@
   <section id="design">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">05</span>
+        <span class="section-num">04</span>
         <div>
           <h2 class="section-title" data-i18n="sec4_title">Design & Brand Identity</h2>
         </div>
       </div>
 
       <h3 class="subsection-label" data-label="LOGOS &amp; MARCAS" data-i18n="subsec_logos">Identidade Visual</h3>
-      <div class="logos-grid">
-        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%201.png" alt="Logo 1" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%202.png" alt="Logo 2" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%203.png" alt="Logo 3" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%204%20.png" alt="Logo 4" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/LOGO%20MARCA%205.png" alt="Logo 5" loading="lazy"></div>
+      <div class="mosaic">
+        <div class="mosaic-item" style="grid-column:1/4; grid-row:1/5;">
+          <div class="img-card"><img src="DESIGN/portfolio-design/assets/casa-da-mata-card.png" alt="Casa da Mata — card de divulgação" loading="lazy"></div>
+          <div class="mosaic-cap">Casa da Mata · Aplicação real</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:4/5; grid-row:1/3;">
+          <div class="img-card"><img src="DESIGN/LOGO%20MARCA%201.png" alt="Logo Casa da Mata" loading="lazy"></div>
+          <div class="mosaic-cap">Casa da Mata</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:4/5; grid-row:3/5;">
+          <div class="img-card"><img src="DESIGN/LOGO%20MARCA%202.png" alt="Logo Rizoma" loading="lazy"></div>
+          <div class="mosaic-cap">Rizoma</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:5/6; grid-row:1/3;">
+          <div class="img-card"><img src="DESIGN/LOGO%20MARCA%203.png" alt="Logo Corpo 360°" loading="lazy"></div>
+          <div class="mosaic-cap">Corpo 360°</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:5/6; grid-row:3/5;">
+          <div class="img-card"><img src="DESIGN/LOGO%20MARCA%204%20.png" alt="Logo Quik Cia. de Dança — 26 anos" loading="lazy"></div>
+          <div class="mosaic-cap">Quik Cia. · 26 anos</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:6/7; grid-row:1/5;">
+          <div class="img-card"><img src="DESIGN/LOGO%20MARCA%205.png" alt="Logo En&amp;Ace" loading="lazy"></div>
+          <div class="mosaic-cap">En&amp;Ace</div>
+        </div>
       </div>
 
-      <h3 class="subsection-label" data-label="DIVULGAÇÃO &amp; PEÇAS" data-i18n="subsec_promo">Peças de Divulgação</h3>
-      <div class="promo-grid">
-        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O.png" alt="Promo 1" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%202.png" alt="Promo 2" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%203.png" alt="Promo 3" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%204.png" alt="Promo 4" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%205.png" alt="Promo 5" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%206.png" alt="Promo 6" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%207.png" alt="Promo 7" loading="lazy"></div>
-        <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%208.jpeg" alt="Promo 8" loading="lazy"></div>
+      <h3 class="subsection-label" data-label="DIVULGAÇÃO" data-i18n="subsec_azul">Divulgação — Tons de Azul</h3>
+      <div class="mosaic">
+        <div class="mosaic-item" style="grid-column:1/3; grid-row:1/5;">
+          <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%202.png" alt="Corpo 360° — UFMG" loading="lazy"></div>
+          <div class="mosaic-cap">Corpo 360° · UFMG</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:3/5; grid-row:1/5;">
+          <div class="img-card"><img src="DESIGN/CAPA%20DE%20LIVRO.png" alt="Livro da Vida — Cidinha" loading="lazy"></div>
+          <div class="mosaic-cap">Livro da Vida · Cidinha</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:5/7; grid-row:1/3;">
+          <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O.png" alt="Bienal de Dança de Lyon 2025" loading="lazy"></div>
+          <div class="mosaic-cap">Bienal de Dança de Lyon</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:5/7; grid-row:3/5;">
+          <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%205.png" alt="Encontro de Improvisadores" loading="lazy"></div>
+          <div class="mosaic-cap">Encontro de Improvisadores</div>
+        </div>
       </div>
 
-      <h3 class="subsection-label" data-label="EDITORIAL" data-i18n="subsec_editorial">Trabalho Editorial</h3>
-      <div class="img-card book-card">
-        <img src="DESIGN/CAPA%20DE%20LIVRO.png" alt="Book Cover" loading="lazy">
+      <h3 class="subsection-label" data-label="DIVULGAÇÃO" data-i18n="subsec_terracota">Divulgação — Terracota &amp; Vinho</h3>
+      <div class="mosaic">
+        <div class="mosaic-item" style="grid-column:1/3; grid-row:1/3;">
+          <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%206.png" alt="Quik Cia. de Dança — Concepção" loading="lazy"></div>
+          <div class="mosaic-cap">Quik Cia. de Dança</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:1/3; grid-row:3/5;">
+          <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%207.png" alt="Marise Diniz" loading="lazy"></div>
+          <div class="mosaic-cap">Marise Diniz</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:3/5; grid-row:1/5;">
+          <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%204.png" alt="Heleno Carneiro — Convidado" loading="lazy"></div>
+          <div class="mosaic-cap">Heleno Carneiro · Convidado</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:5/7; grid-row:1/5;">
+          <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%203.png" alt="Corpo 360° — Teatro Universitário" loading="lazy"></div>
+          <div class="mosaic-cap">Corpo 360° · T.U</div>
+        </div>
+      </div>
+
+      <h3 class="subsection-label" data-label="DIVULGAÇÃO" data-i18n="subsec_verde">Divulgação — Verde &amp; Natureza</h3>
+      <div class="mosaic" style="grid-template-rows:1fr;">
+        <div class="mosaic-item" style="grid-column:1/4; grid-row:1/5;">
+          <div class="img-card"><img src="DESIGN/DESIGN%20DIVULGA%C3%87%C3%83O%208.jpeg" alt="Natureza Humana — Recital de Mestrado" loading="lazy"></div>
+          <div class="mosaic-cap">Natureza Humana · Recital de Mestrado</div>
+        </div>
+        <div class="mosaic-item" style="grid-column:4/7; grid-row:1/5;">
+          <div class="img-card"><img src="DESIGN/portfolio-design/assets/quik-mover-consciente.png" alt="Mover Consciente — Encontros para Dançar" loading="lazy"></div>
+          <div class="mosaic-cap">Mover Consciente</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1311,7 +1201,7 @@
   <section id="decks">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">06</span>
+        <span class="section-num">05</span>
         <div>
           <h2 class="section-title" data-i18n="sec5_title">Pitch Decks & Presentations</h2>
         </div>
@@ -1337,7 +1227,7 @@
   <section id="workflow">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">07</span>
+        <span class="section-num">06</span>
         <div>
           <h2 class="section-title" data-i18n="sec6_title">From Brief to Delivery</h2>
         </div>
@@ -1387,7 +1277,7 @@
   <section id="tools">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">08</span>
+        <span class="section-num">07</span>
         <div>
           <h2 class="section-title" data-i18n="sec7_title">Tools & Capabilities</h2>
         </div>
@@ -1519,7 +1409,6 @@
     const i18n = {
       pt: {
         // Nav
-        nav_ai: 'AI Video',
         nav_edit: 'Edição',
         nav_lp: 'Landing Pages',
         nav_sites: 'Sites',
@@ -1531,14 +1420,10 @@
         hero_eyebrow: 'Design · Marca · Presença Digital',
         hero_name: 'Heleno Carneiro',
         hero_desc: 'Produção de conteúdo cinematográfico com IA — desde o prompt engineering até a entrega final. Criação de landing pages, design de marca e identidade visual completa.',
-        tag_ai: 'AI Video Production',
         tag_edit: 'Video Editing',
         tag_design: 'Brand Design',
         tag_strategy: 'Digital Strategy',
         // Sections
-        sec1_title: 'AI Video Production',
-        sec1_intro: 'Campanha completa de vídeo para marca de skincare luxury, produzida inteiramente com ferramentas de IA. Quatro clipes cobrindo o arco narrativo completo: hero product, detalhe de ingrediente, aplicação e resultado lifestyle.',
-        sec1_label: 'A Estrutura da Campanha',
         sec2_title: 'Video Editing & Production',
         sec3_title: 'Landing Pages',
         sec3_desc: 'Landing pages de alta conversão projetadas e codificadas do zero com HTML/CSS — sistema de design editorial dark, layouts responsivos, interações animadas suaves. Construídas para entrega ao cliente usando uma abordagem estruturada e baseada em componentes.',
@@ -1549,50 +1434,8 @@
         sec6_title: 'From Brief to Delivery',
         sec7_title: 'Tools & Capabilities',
         // Clips
-        clip1_title: 'Hero Shot — Product',
-        clip2_title: 'Ingredient Detail — The Drop',
-        clip3_title: 'Application — Absorption',
-        clip4_title: 'Lifestyle — The Result',
         // Accordion
-        accord_prompt: 'Prompt Usado',
-        accord_scenes: 'Scene Builder Selections',
-        accord_animation: 'Animation Prompt',
-        decisions_head: 'Prompting Decisions',
         // Decisions
-        dec1_1: 'Frosted glass + gold dropper cap:',
-        dec1_1_desc: 'especificar a forma do produto previne gerações genéricas ou distorcidas',
-        dec1_2: 'Subtle grey veining:',
-        dec1_2_desc: 'controla o padrão do mármore, mantém elegância sem ruído visual',
-        dec1_3: 'Slow cinematic push-in:',
-        dec1_3_desc: 'movimento intencional que cria tensão e antecipação, padrão em anúncios de luxo',
-        dec1_4: 'Shallow depth of field + bokeh:',
-        dec1_4_desc: 'sinaliza qualidade cinemática, separa produto do fundo',
-        dec1_5: 'Negative prompting:',
-        dec1_5_desc: 'previne artefatos comuns de IA',
-        dec2_1: 'Mid-Drip Careful Catch:',
-        dec2_1_desc: 'gota caindo é o visual clássico de anúncios de skincare — comunica pureza e concentração',
-        dec2_2: 'Specular highlights:',
-        dec2_2_desc: 'instrui o modelo a animar luz sobre a superfície da gota',
-        dec2_3: 'Bokeh breathing softly:',
-        dec2_3_desc: 'cria movimento sutil no fundo sem distração',
-        dec2_4: 'Hand rotating to catch light:',
-        dec2_4_desc: 'faz a gota dourada brilhar de diferentes ângulos, sinaliza preciosidade do produto',
-        dec3_1: 'Serum absorbing into skin:',
-        dec3_1_desc: 'mostra a eficácia do produto visualmente, gatilho de conversão chave em anúncios de skincare',
-        dec3_2: 'Imperceptible push-in:',
-        dec3_2_desc: 'mantém o espectador focado no detalhe da textura da pele',
-        dec3_3: 'Warm golden light shifting:',
-        dec3_3_desc: 'cria movimento natural na cena sem requerer movimento de personagem',
-        dec3_4: 'Gentle Fingertip Press frame:',
-        dec3_4_desc: 'Scene Builder pré-carrega a posição ideal da mão para o movimento de absorção',
-        dec4_1: 'No liquid, no dripping:',
-        dec4_1_desc: 'negative prompting redireciona movimento para longe de artefatos indesejados',
-        dec4_2: 'Hand lowering away from face:',
-        dec4_2_desc: 'cria arco natural e gracioso de movimento',
-        dec4_3: 'Golden morning light:',
-        dec4_3_desc: 'reforça a narrativa de resultado luminoso — isso é o que o produto entrega',
-        dec4_4: 'Soft smile emerging:',
-        dec4_4_desc: 'payoff emocional do arco completo do anúncio, comunica confiança e satisfação',
         // Videos
         video1_title: 'Bebida FIT — Brand Campaign',
         video2_title: 'Cabana na Mata — Destination Ad',
@@ -1600,8 +1443,9 @@
         video4_title: 'Marca Enlace — Wedding Film',
         // Design subsections
         subsec_logos: 'Identidade Visual',
-        subsec_promo: 'Peças de Divulgação',
-        subsec_editorial: 'Trabalho Editorial',
+        subsec_azul: 'Divulgação — Tons de Azul',
+        subsec_terracota: 'Divulgação — Terracota & Vinho',
+        subsec_verde: 'Divulgação — Verde & Natureza',
         // Workflow
         wf1_title: 'Brief Analysis',
         wf1_desc: 'Identificar o arco narrativo necessário: produto, ingrediente, aplicação, resultado. Mapear cada momento a um tipo de clipe antes de abrir qualquer ferramenta.',
@@ -1633,7 +1477,6 @@
         footer_meta: 'Portfólio LAB 360° · Heleno Carneiro · Junho 2026'
       },
       en: {
-        nav_ai: 'AI Video',
         nav_edit: 'Editing',
         nav_lp: 'Landing Pages',
         nav_sites: 'Sites',
@@ -1644,13 +1487,9 @@
         hero_eyebrow: 'Design · Brand · Digital Presence',
         hero_name: 'Heleno Carneiro',
         hero_desc: 'Cinematic content production with AI — from prompt engineering to final delivery. Landing page creation, brand design, and complete visual identity.',
-        tag_ai: 'AI Video Production',
         tag_edit: 'Video Editing',
         tag_design: 'Brand Design',
         tag_strategy: 'Digital Strategy',
-        sec1_title: 'AI Video Production',
-        sec1_intro: 'Complete video campaign for a luxury skincare brand, produced entirely with AI tools. Four clips covering the full narrative arc: hero product, ingredient detail, application, and lifestyle result.',
-        sec1_label: 'The Campaign Structure',
         sec2_title: 'Video Editing & Production',
         sec3_title: 'Landing Pages',
         sec3_desc: 'High-converting landing pages designed and coded from scratch with HTML/CSS — dark editorial design system, responsive layouts, smooth animated interactions. Built for client delivery using a structured, component-based approach.',
@@ -1660,55 +1499,14 @@
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
         sec7_title: 'Tools & Capabilities',
-        clip1_title: 'Hero Shot — Product',
-        clip2_title: 'Ingredient Detail — The Drop',
-        clip3_title: 'Application — Absorption',
-        clip4_title: 'Lifestyle — The Result',
-        accord_prompt: 'Prompt Used',
-        accord_scenes: 'Scene Builder Selections',
-        accord_animation: 'Animation Prompt',
-        decisions_head: 'Prompting Decisions',
-        dec1_1: 'Frosted glass + gold dropper cap:',
-        dec1_1_desc: 'specifying the product form prevents generic or distorted generations',
-        dec1_2: 'Subtle grey veining:',
-        dec1_2_desc: 'controls the marble pattern, maintains elegance without visual noise',
-        dec1_3: 'Slow cinematic push-in:',
-        dec1_3_desc: 'intentional movement that builds tension and anticipation, standard in luxury ads',
-        dec1_4: 'Shallow depth of field + bokeh:',
-        dec1_4_desc: 'signals cinematic quality, separates product from background',
-        dec1_5: 'Negative prompting:',
-        dec1_5_desc: 'prevents common AI artifacts',
-        dec2_1: 'Mid-Drip Careful Catch:',
-        dec2_1_desc: 'a falling drop is the classic skincare ad visual — communicates purity and product concentration',
-        dec2_2: 'Specular highlights:',
-        dec2_2_desc: 'instructs the model to animate light across the droplet surface',
-        dec2_3: 'Bokeh breathing softly:',
-        dec2_3_desc: 'creates subtle background movement without distraction',
-        dec2_4: 'Hand rotating to catch light:',
-        dec2_4_desc: 'makes the golden drop shimmer from different angles, signals product preciousness',
-        dec3_1: 'Serum absorbing into skin:',
-        dec3_1_desc: 'shows product efficacy visually, key conversion trigger in skincare ads',
-        dec3_2: 'Imperceptible push-in:',
-        dec3_2_desc: 'keeps viewer focused on the skin texture detail',
-        dec3_3: 'Warm golden light shifting:',
-        dec3_3_desc: 'creates natural movement in the scene without requiring character movement',
-        dec3_4: 'Gentle Fingertip Press frame:',
-        dec3_4_desc: 'Scene Builder pre-loads the ideal hand position for the absorption motion',
-        dec4_1: 'No liquid, no dripping:',
-        dec4_1_desc: 'negative prompting redirects movement away from unwanted artifacts',
-        dec4_2: 'Hand lowering away from face:',
-        dec4_2_desc: 'creates natural, graceful motion arc',
-        dec4_3: 'Golden morning light:',
-        dec4_3_desc: 'reinforces the luminous result narrative — this is what the product delivers',
-        dec4_4: 'Soft smile emerging:',
-        dec4_4_desc: 'emotional payoff for the full ad arc, communicates confidence and satisfaction',
         video1_title: 'Bebida FIT — Brand Campaign',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
         video4_title: 'Marca Enlace — Wedding Film',
         subsec_logos: 'Visual Identity',
-        subsec_promo: 'Promotional Pieces',
-        subsec_editorial: 'Editorial Work',
+        subsec_azul: 'Promotional — Shades of Blue',
+        subsec_terracota: 'Promotional — Terracotta & Wine',
+        subsec_verde: 'Promotional — Green & Nature',
         wf1_title: 'Brief Analysis',
         wf1_desc: 'Identify the narrative arc needed: product, ingredient, application, result. Map each beat to a clip type before opening any tool.',
         wf2_title: 'Tool Selection',
@@ -1737,7 +1535,6 @@
         footer_meta: 'LAB 360° Portfolio · Heleno Carneiro · June 2026'
       },
       es: {
-        nav_ai: 'Video IA',
         nav_edit: 'Edición',
         nav_lp: 'Landing Pages',
         nav_sites: 'Sitios',
@@ -1748,13 +1545,9 @@
         hero_eyebrow: 'Diseño · Marca · Presencia Digital',
         hero_name: 'Heleno Carneiro',
         hero_desc: 'Producción de contenido cinematográfico con IA — desde ingeniería de prompts hasta entrega final. Creación de landing pages, diseño de marca e identidad visual completa.',
-        tag_ai: 'AI Video Production',
         tag_edit: 'Video Editing',
         tag_design: 'Brand Design',
         tag_strategy: 'Digital Strategy',
-        sec1_title: 'AI Video Production',
-        sec1_intro: 'Campaña completa de video para una marca de skincare de lujo, producida completamente con herramientas de IA. Cuatro clips que cubren el arco narrativo completo: hero product, detalle de ingrediente, aplicación y resultado lifestyle.',
-        sec1_label: 'La Estructura de la Campaña',
         sec2_title: 'Video Editing & Production',
         sec3_title: 'Landing Pages',
         sec3_desc: 'Landing pages de alta conversión diseñadas y codificadas desde cero con HTML/CSS — sistema de diseño editorial oscuro, layouts responsivos, interacciones animadas suaves. Construidas para entrega al cliente utilizando un enfoque estructurado y basado en componentes.',
@@ -1764,55 +1557,14 @@
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
         sec7_title: 'Tools & Capabilities',
-        clip1_title: 'Hero Shot — Product',
-        clip2_title: 'Ingredient Detail — The Drop',
-        clip3_title: 'Application — Absorption',
-        clip4_title: 'Lifestyle — The Result',
-        accord_prompt: 'Prompt Utilizado',
-        accord_scenes: 'Scene Builder Selections',
-        accord_animation: 'Animation Prompt',
-        decisions_head: 'Prompting Decisions',
-        dec1_1: 'Frosted glass + gold dropper cap:',
-        dec1_1_desc: 'especificar la forma del producto previene generaciones genéricas o distorsionadas',
-        dec1_2: 'Subtle grey veining:',
-        dec1_2_desc: 'controla el patrón del mármol, mantiene elegancia sin ruido visual',
-        dec1_3: 'Slow cinematic push-in:',
-        dec1_3_desc: 'movimiento intencional que crea tensión y anticipación, estándar en anuncios de lujo',
-        dec1_4: 'Shallow depth of field + bokeh:',
-        dec1_4_desc: 'señala calidad cinemática, separa el producto del fondo',
-        dec1_5: 'Negative prompting:',
-        dec1_5_desc: 'previene artefactos comunes de IA',
-        dec2_1: 'Mid-Drip Careful Catch:',
-        dec2_1_desc: 'una gota que cae es el visual clásico de anuncios de skincare — comunica pureza y concentración',
-        dec2_2: 'Specular highlights:',
-        dec2_2_desc: 'instruye al modelo para animar luz en la superficie de la gota',
-        dec2_3: 'Bokeh breathing softly:',
-        dec2_3_desc: 'crea movimiento sutil en el fondo sin distracción',
-        dec2_4: 'Hand rotating to catch light:',
-        dec2_4_desc: 'hace que la gota dorada brille desde diferentes ángulos, señala preciosidad del producto',
-        dec3_1: 'Serum absorbing into skin:',
-        dec3_1_desc: 'muestra la eficacia del producto visualmente, gatillo de conversión clave en anuncios de skincare',
-        dec3_2: 'Imperceptible push-in:',
-        dec3_2_desc: 'mantiene al espectador enfocado en el detalle de textura de la piel',
-        dec3_3: 'Warm golden light shifting:',
-        dec3_3_desc: 'crea movimiento natural en la escena sin requerir movimiento de personaje',
-        dec3_4: 'Gentle Fingertip Press frame:',
-        dec3_4_desc: 'Scene Builder precarga la posición ideal de la mano para el movimiento de absorción',
-        dec4_1: 'No liquid, no dripping:',
-        dec4_1_desc: 'negative prompting redirige el movimiento lejos de artefactos no deseados',
-        dec4_2: 'Hand lowering away from face:',
-        dec4_2_desc: 'crea un arco de movimiento natural y gracioso',
-        dec4_3: 'Golden morning light:',
-        dec4_3_desc: 'refuerza la narrativa de resultado luminoso — esto es lo que entrega el producto',
-        dec4_4: 'Soft smile emerging:',
-        dec4_4_desc: 'recompensa emocional del arco completo del anuncio, comunica confianza y satisfacción',
         video1_title: 'Bebida FIT — Brand Campaign',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
         video4_title: 'Marca Enlace — Wedding Film',
         subsec_logos: 'Identidad Visual',
-        subsec_promo: 'Piezas Promocionales',
-        subsec_editorial: 'Trabajo Editorial',
+        subsec_azul: 'Promocional — Tonos de Azul',
+        subsec_terracota: 'Promocional — Terracota & Vino',
+        subsec_verde: 'Promocional — Verde & Naturaleza',
         wf1_title: 'Brief Analysis',
         wf1_desc: 'Identificar el arco narrativo necesario: producto, ingrediente, aplicación, resultado. Mapear cada momento a un tipo de clip antes de abrir cualquier herramienta.',
         wf2_title: 'Tool Selection',
@@ -2028,7 +1780,7 @@
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = lightbox.querySelector('.lightbox-img');
 
-    document.querySelectorAll('.promo-grid img, .logos-grid img, .book-card img').forEach(img => {
+    document.querySelectorAll('#design .img-card img').forEach(img => {
       img.addEventListener('click', () => {
         lightboxImg.src = img.src;
         lightbox.classList.add('active');

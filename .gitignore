@@ -41,6 +41,10 @@ lerna-debug.log*
 console-*.txt
 .vercel
 
+# DESIGN images are real site content (referenced by index.html), not screenshot cruft
+!DESIGN/**
+DESIGN/**/.DS_Store
+
 # Project folders (large media files)
 # AI CREATOR/
 # DESIGN/

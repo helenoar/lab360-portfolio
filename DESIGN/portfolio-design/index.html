@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Portfólio de Design — Heleno Carneiro</title>
+<!--
+  ASSUNÇÕES (Junior pass):
+  - Formato: A4 paisagem, 1 arquivo HTML com 6 "páginas" (divs de 297mm x 210mm), impresso em PDF via Playwright.
+  - Agrupamento por paleta cromática dominante de cada peça (pedido explícito do usuário: "colocar o que combina perto").
+    01 Azul (livro + Corpo360 UFMG + Bienal Lyon + Encontro de Improvisadores)
+    02 Terracota/vinho (Heleno Convidado + Corpo360 TU + Quik Concepção + Marise Diniz)
+    03 Verde (Natureza Humana + Mover Consciente) + citação editorial extraída do próprio cartaz (não inventada)
+    04 Identidade de marca (5 logos + 1 card social que aplica a marca Casa da Mata na prática)
+  - Tratamento de imagem: object-fit CONTAIN (não cover) — são peças finais com texto/datas relevantes nas bordas,
+    cortar seria falha editorial. Moldura NEUTRA e IGUAL para todas as peças (mate branco + filete fino) — sem cor
+    extraída de cada design, pra não confundir "moldura minha" com "cor da peça". Legenda fora da imagem, abaixo
+    da moldura, texto solto sobre o papel — nunca sobreposta à arte.
+  - Tipografia: só Inter (pedido explícito do usuário — "serio e profissional", sem serifa decorativa). O ar
+    editorial vem da hierarquia de peso (800/300) e do grid, não da fonte.
+  - Paleta fria: papel cinza-azulado (não bege), acento grafite-azul (não dourado) — contraste com as peças,
+    que já são quentes (terracota, vinho, azul, verde).
+  - Sem citação inventada — a página Verde/Natureza tem só as 2 peças reais, sem texto de preenchimento.
+  - Sem ícones decorativos, sem gradientes, sem stats inventadas — só as peças, numeração e legendas reais.
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --paper:#e8edf0;
+    --ink:#14181b;
+    --muted:#71818a;
+    --accent:#3f5b6b;
+    --rule: rgba(20,24,27,0.14);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:#3a3a3a; }
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  .page{
+    width:297mm; height:210mm;
+    background:var(--paper);
+    position:relative;
+    overflow:hidden;
+    page-break-after:always;
+    margin:0 auto 6mm auto;
+  }
+  .page:last-child{ page-break-after:auto; }
+
+  .pad{ padding:15mm 16mm 13mm 16mm; height:100%; display:flex; flex-direction:column; }
+
+  /* ---------- HEADER ---------- */
+  .head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:8mm; flex-shrink:0; }
+  .head .num{ font-family:'Inter'; font-size:9.5pt; letter-spacing:0.16em; color:var(--accent); font-weight:700; margin-bottom:3mm; }
+  .head h1{ font-family:'Inter', sans-serif; font-weight:800; font-size:27pt; letter-spacing:-0.02em; line-height:1; text-transform:uppercase; }
+  .head .meta{ font-family:'Inter'; font-size:8.5pt; letter-spacing:0.08em; color:var(--muted); text-align:right; text-transform:uppercase; }
+  .rule{ height:1px; background:var(--rule); margin-bottom:9mm; flex-shrink:0; }
+
+  /* ---------- GRID / TILES ---------- */
+  .grid{ flex:1; display:grid; gap:7mm; min-height:0; }
+  .tile{ display:flex; flex-direction:column; min-height:0; min-width:0; }
+  .frame{
+    flex:1; min-height:0; min-width:0;
+    border:1px solid var(--rule);
+    background:#ffffff;
+    padding:3mm;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .frame img{ width:100%; height:100%; object-fit:contain; display:block; }
+  .capline{
+    margin-top:2.5mm; flex-shrink:0;
+    font-family:'Inter'; font-weight:600; font-size:7.6pt; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--muted);
+  }
+
+  /* ================= PAGE 0 — COVER ================= */
+  .cover{ background:#101317; color:#eef1f2; }
+  .cover .pad{ align-items:center; justify-content:center; text-align:center; position:relative; }
+  .cover .kicker{ font-family:'Inter'; font-size:10.5pt; letter-spacing:0.34em; text-transform:uppercase; color:#7ea3b4; margin-bottom:9mm; }
+  .cover h1{ font-family:'Inter', sans-serif; font-weight:800; font-size:52pt; line-height:1.04; letter-spacing:-0.02em; text-transform:uppercase; }
+  .cover h1 em{ font-style:normal; font-weight:300; color:#8fb4c4; }
+  .cover .sub{ font-family:'Inter'; font-weight:500; font-size:10.5pt; letter-spacing:0.1em; text-transform:uppercase; color:#a7b0b4; margin-top:9mm; }
+  .cover .line{ width:34mm; height:1px; background:rgba(238,241,242,0.24); margin:11mm auto; }
+  .cover .foot{ font-family:'Inter'; font-size:9pt; letter-spacing:0.14em; text-transform:uppercase; color:#83909a; }
+
+  /* ================= PAGE 5 — BACK ================= */
+  .back{ background:#101317; color:#eef1f2; }
+  .back .pad{ align-items:center; justify-content:center; text-align:center; }
+  .back .mark{ font-family:'Inter'; font-weight:700; font-size:15pt; letter-spacing:0.02em; color:#eef1f2; margin-bottom:6mm; }
+  .back .name{ font-family:'Inter'; font-size:10pt; letter-spacing:0.18em; text-transform:uppercase; color:#eef1f2; }
+  .back .role{ font-family:'Inter'; font-size:8.5pt; letter-spacing:0.1em; text-transform:uppercase; color:#83909a; margin-top:3mm; }
+
+</style>
+</head>
+<body>
+
+  <!-- ================= PAGE 0 — CAPA ================= -->
+  <section class="page cover">
+    <div class="pad">
+      <div class="kicker">Seleção de Trabalhos</div>
+      <h1>Portfólio de<br><em>Design Gráfico</em></h1>
+      <div class="sub">Divulgação cultural, identidade de marca &amp; editorial</div>
+      <div class="line"></div>
+      <div class="foot">Heleno Carneiro — LAB 360°</div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 1 — AZUL ================= -->
+  <section class="page">
+    <div class="pad">
+      <div class="head">
+        <div>
+          <div class="num">01 — DIVULGAÇÃO</div>
+          <h1>Tons de Azul</h1>
+        </div>
+        <div class="meta">Cartazes &amp; capa editorial</div>
+      </div>
+      <div class="rule"></div>
+      <div class="grid" style="grid-template-columns:repeat(6,1fr); grid-template-rows:repeat(4,1fr);">
+        <div class="tile" style="grid-column:1/3; grid-row:1/5;">
+          <div class="frame"><img src="assets/corpo360-ufmg.png" alt="Corpo 360° — UFMG"></div>
+          <div class="capline">Corpo 360° · UFMG</div>
+        </div>
+        <div class="tile" style="grid-column:3/5; grid-row:1/5;">
+          <div class="frame"><img src="assets/livro-da-vida-cidinha.png" alt="Livro da Vida — Cidinha"></div>
+          <div class="capline">Livro da Vida · Cidinha</div>
+        </div>
+        <div class="tile" style="grid-column:5/7; grid-row:1/3;">
+          <div class="frame"><img src="assets/bienal-lyon.png" alt="Bienal de Dança de Lyon 2025"></div>
+          <div class="capline">Bienal de Dança de Lyon</div>
+        </div>
+        <div class="tile" style="grid-column:5/7; grid-row:3/5;">
+          <div class="frame"><img src="assets/quik-encontro-improvisadores.png" alt="Encontro de Improvisadores"></div>
+          <div class="capline">Encontro de Improvisadores</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 2 — TERRACOTA ================= -->
+  <section class="page">
+    <div class="pad">
+      <div class="head">
+        <div>
+          <div class="num">02 — DIVULGAÇÃO</div>
+          <h1>Terracota &amp; Vinho</h1>
+        </div>
+        <div class="meta">Cartazes de espetáculo</div>
+      </div>
+      <div class="rule"></div>
+      <div class="grid" style="grid-template-columns:repeat(6,1fr); grid-template-rows:repeat(4,1fr);">
+        <div class="tile" style="grid-column:1/3; grid-row:1/3;">
+          <div class="frame"><img src="assets/quik-concepcao.png" alt="Quik Cia. de Dança — Concepção"></div>
+          <div class="capline">Quik Cia. de Dança</div>
+        </div>
+        <div class="tile" style="grid-column:1/3; grid-row:3/5;">
+          <div class="frame"><img src="assets/marise-diniz.png" alt="Marise Diniz"></div>
+          <div class="capline">Marise Diniz</div>
+        </div>
+        <div class="tile" style="grid-column:3/5; grid-row:1/5;">
+          <div class="frame"><img src="assets/heleno-convidado.png" alt="Heleno Carneiro — Convidado"></div>
+          <div class="capline">Heleno Carneiro · Convidado</div>
+        </div>
+        <div class="tile" style="grid-column:5/7; grid-row:1/5;">
+          <div class="frame"><img src="assets/corpo360-tu.png" alt="Corpo 360° — Teatro Universitário"></div>
+          <div class="capline">Corpo 360° · T.U</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 3 — VERDE ================= -->
+  <section class="page">
+    <div class="pad">
+      <div class="head">
+        <div>
+          <div class="num">03 — DIVULGAÇÃO</div>
+          <h1>Verde &amp; Natureza</h1>
+        </div>
+        <div class="meta">Recital &amp; encontro de dança</div>
+      </div>
+      <div class="rule"></div>
+      <div class="grid" style="grid-template-columns:repeat(2,1fr); grid-template-rows:1fr;">
+        <div class="tile">
+          <div class="frame"><img src="assets/natureza-humana-poster.jpeg" alt="Natureza Humana — Recital de Mestrado"></div>
+          <div class="capline">Natureza Humana · Recital de Mestrado</div>
+        </div>
+        <div class="tile">
+          <div class="frame"><img src="assets/quik-mover-consciente.png" alt="Mover Consciente — Encontros para Dançar"></div>
+          <div class="capline">Mover Consciente</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 4 — IDENTIDADE ================= -->
+  <section class="page">
+    <div class="pad">
+      <div class="head">
+        <div>
+          <div class="num">04 — IDENTIDADE</div>
+          <h1>Marcas &amp; Logotipos</h1>
+        </div>
+        <div class="meta">Identidade visual aplicada</div>
+      </div>
+      <div class="rule"></div>
+      <div class="grid" style="grid-template-columns:repeat(6,1fr); grid-template-rows:repeat(4,1fr);">
+        <div class="tile" style="grid-column:1/4; grid-row:1/5;">
+          <div class="frame"><img src="assets/casa-da-mata-card.png" alt="Casa da Mata — card de divulgação"></div>
+          <div class="capline">Casa da Mata · Aplicação real</div>
+        </div>
+        <div class="tile" style="grid-column:4/5; grid-row:1/3;">
+          <div class="frame"><img src="assets/logo-casa-da-mata.png" alt="Logo Casa da Mata"></div>
+          <div class="capline">Casa da Mata</div>
+        </div>
+        <div class="tile" style="grid-column:4/5; grid-row:3/5;">
+          <div class="frame"><img src="assets/logo-rizoma.png" alt="Logo Rizoma"></div>
+          <div class="capline">Rizoma</div>
+        </div>
+        <div class="tile" style="grid-column:5/6; grid-row:1/3;">
+          <div class="frame"><img src="assets/logo-corpo360.png" alt="Logo Corpo 360°"></div>
+          <div class="capline">Corpo 360°</div>
+        </div>
+        <div class="tile" style="grid-column:5/6; grid-row:3/5;">
+          <div class="frame"><img src="assets/logo-quikcia-26anos.png" alt="Logo Quik Cia. de Dança — 26 anos"></div>
+          <div class="capline">Quik Cia. · 26 anos</div>
+        </div>
+        <div class="tile" style="grid-column:6/7; grid-row:1/5;">
+          <div class="frame"><img src="assets/logo-enace.png" alt="Logo En&Ace"></div>
+          <div class="capline">En&amp;Ace</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 5 — BACK ================= -->
+  <section class="page back">
+    <div class="pad">
+      <div class="mark">Portfólio de Design</div>
+      <div class="name">Heleno Carneiro</div>
+      <div class="role">LAB 360°</div>
+    </div>
+  </section>
+
+</body>
+</html>
