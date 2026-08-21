@@ -1952,7 +1952,7 @@
         const title = header.querySelector('.section-title');
         gsap.timeline({
           defaults: { ease: 'expo.out' },
-          scrollTrigger: { trigger: header, start: 'top 82%' }
+          scrollTrigger: { trigger: header, start: 'top 82%', toggleActions: 'restart reverse restart reverse' }
         })
           .from(num, { opacity: 0, y: 22, duration: .6, ease: 'power2.out' }, 0)
           .from(title, { yPercent: 112, opacity: 0, duration: .9 }, .1);
@@ -1962,18 +1962,18 @@
       document.querySelectorAll('.subsection-label').forEach(label => {
         gsap.from(label, {
           opacity: 0, y: 26, duration: .7, ease: 'power3.out',
-          scrollTrigger: { trigger: label, start: 'top 88%' }
+          scrollTrigger: { trigger: label, start: 'top 88%', toggleActions: 'restart reverse restart reverse' }
         });
       });
 
-      // Grids de cards: cada item entra com leve inclinação 3D, em cascata
+      // Grids de cards: cada item sobe com fade, em cascata — sem inclinar/girar.
       const cardGroups = ['.video-grid', '.logos-grid', '.promo-grid', '.tools-cols', '.clip-cards', '.decks-scroll'];
       cardGroups.forEach(sel => {
         document.querySelectorAll(sel).forEach(group => {
           gsap.from(group.children, {
-            opacity: 0, y: 46, rotateX: -10, transformPerspective: 800, transformOrigin: '50% 100%',
+            opacity: 0, y: 46,
             duration: .8, ease: 'power3.out', stagger: .08,
-            scrollTrigger: { trigger: group, start: 'top 85%' }
+            scrollTrigger: { trigger: group, start: 'top 85%', toggleActions: 'restart reverse restart reverse' }
           });
         });
       });
@@ -1981,9 +1981,9 @@
       // Mosaico de design: mesma lógica, stagger um pouco mais rápido (mais itens por linha)
       document.querySelectorAll('.mosaic').forEach(group => {
         gsap.from(group.children, {
-          opacity: 0, y: 36, rotateX: -8, transformPerspective: 800, transformOrigin: '50% 100%',
+          opacity: 0, y: 36,
           duration: .7, ease: 'power3.out', stagger: .05,
-          scrollTrigger: { trigger: group, start: 'top 88%' }
+          scrollTrigger: { trigger: group, start: 'top 88%', toggleActions: 'restart reverse restart reverse' }
         });
       });
 
@@ -1991,60 +1991,29 @@
       document.querySelectorAll('.workflow-grid').forEach(group => {
         gsap.from(group.querySelectorAll('.wf-step'), {
           opacity: 0, y: 30, duration: .7, ease: 'power3.out', stagger: .1,
-          scrollTrigger: { trigger: group, start: 'top 85%' }
+          scrollTrigger: { trigger: group, start: 'top 85%', toggleActions: 'restart reverse restart reverse' }
         });
       });
 
-      // Sensação 3D no espaço: elementos reagem ao cursor, não só ao scroll.
-      // Só em dispositivos com mouse de verdade (pointer: fine) — em touch
-      // não existe "hover", então a interação não faz sentido lá.
+      // A foto do hero flutua levemente em direção ao cursor — só posição,
+      // sem inclinar/girar. Só em dispositivos com mouse de verdade.
       if (window.matchMedia('(pointer: fine)').matches) {
-
-        // A foto do hero flutua e se inclina em direção ao cursor, como uma
-        // projeção suspensa à frente da parede atrás dela.
         const heroPhoto = document.getElementById('heroPhoto');
         const heroSection = document.getElementById('hero');
         if (heroPhoto && heroSection) {
-          const moveX = gsap.quickTo(heroPhoto, 'x', { duration: .9, ease: 'power3.out' });
-          const moveY = gsap.quickTo(heroPhoto, 'y', { duration: .9, ease: 'power3.out' });
-          const tiltY = gsap.quickTo(heroPhoto, 'rotationY', { duration: .9, ease: 'power3.out' });
-          const tiltX = gsap.quickTo(heroPhoto, 'rotationX', { duration: .9, ease: 'power3.out' });
+          const moveX = gsap.quickTo(heroPhoto, 'x', { duration: 1.1, ease: 'power3.out' });
+          const moveY = gsap.quickTo(heroPhoto, 'y', { duration: 1.1, ease: 'power3.out' });
           heroSection.addEventListener('mousemove', e => {
             const r = heroSection.getBoundingClientRect();
             const px = (e.clientX - r.left) / r.width - .5;
             const py = (e.clientY - r.top) / r.height - .5;
-            moveX(px * 24);
-            moveY(py * 16);
-            tiltY(px * 5);
-            tiltX(-py * 3);
+            moveX(px * 18);
+            moveY(py * 12);
           });
           heroSection.addEventListener('mouseleave', () => {
-            moveX(0); moveY(0); tiltY(0); tiltX(0);
+            moveX(0); moveY(0);
           });
         }
-
-        // Cards do site inteiro: leve inclinação 3D seguindo o cursor —
-        // profundidade que responde à presença de quem navega, não só ao scroll.
-        const tiltSelectors = ['.img-card', '.video-card', '.clip-card', '.tool-col', '.deck-card'];
-        tiltSelectors.forEach(sel => {
-          document.querySelectorAll(sel).forEach(card => {
-            card.style.transformPerspective = 700;
-            const rotX = gsap.quickTo(card, 'rotationX', { duration: .5, ease: 'power3.out' });
-            const rotY = gsap.quickTo(card, 'rotationY', { duration: .5, ease: 'power3.out' });
-            const scale = gsap.quickTo(card, 'scale', { duration: .5, ease: 'power3.out' });
-            card.addEventListener('mousemove', e => {
-              const r = card.getBoundingClientRect();
-              const px = (e.clientX - r.left) / r.width - .5;
-              const py = (e.clientY - r.top) / r.height - .5;
-              rotY(px * 10);
-              rotX(-py * 10);
-              scale(1.015);
-            });
-            card.addEventListener('mouseleave', () => {
-              rotX(0); rotY(0); scale(1);
-            });
-          });
-        });
       }
     }
   </script>
