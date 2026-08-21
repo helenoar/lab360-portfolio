@@ -41,6 +41,19 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Whole site read through a faint holographic raster — ties the hero's
+       projection language to every other section without competing with
+       content. Fixed + pointer-events:none so it never blocks input. */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      pointer-events: none;
+      background: repeating-linear-gradient(to bottom, rgba(6,247,232,.025) 0px, rgba(6,247,232,.025) 1px, transparent 1px, transparent 4px);
+      mix-blend-mode: overlay;
+    }
+
     /* NAV */
     .nav {
       position: fixed;
@@ -85,7 +98,7 @@
       transition: color .2s;
     }
     .nav-link:hover,
-    .nav-link.active { color: var(--cyan); }
+    .nav-link.active { color: var(--cyan); text-shadow: 0 0 10px rgba(6,247,232,.45); }
 
     .nav-right {
       display: flex;
@@ -111,7 +124,7 @@
       padding: 4px 0;
     }
     .lang-btn:hover { color: var(--ink); }
-    .lang-btn.active { color: var(--cyan); border-bottom: 1px solid var(--cyan); }
+    .lang-btn.active { color: var(--cyan); border-bottom: 1px solid var(--cyan); text-shadow: 0 0 10px rgba(6,247,232,.45); }
 
     /* DIVIDER */
     .divider {
@@ -121,7 +134,15 @@
     }
 
     /* HERO */
+    #hero {
+      position: relative;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
     .hero-wrap {
+      position: relative;
+      z-index: 2;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -129,6 +150,92 @@
       padding: 100px 48px 80px;
       max-width: var(--max);
       margin: 0 auto;
+    }
+
+    /* HERO PHOTO — a genuine holographic projection, not a photograph:
+       permanently translucent, permanently scanned, a light beam sweeping
+       through it, brightness flickering like unstable projected light.
+       It also tilts toward the cursor (JS below) as if floating in front
+       of the wall behind it. */
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .hero-photo-base,
+    .hero-photo-tint,
+    .hero-photo-scan,
+    .hero-photo-sweep {
+      position: absolute;
+      inset: -4% -2%;
+    }
+
+    .hero-photo-base {
+      background-image: url('assets/heleno-portrait.jpg');
+      background-size: cover;
+      background-position: 78% 10%;
+      filter: grayscale(1) contrast(1.25) brightness(.68);
+      opacity: .62;
+      animation: holoFlicker 5s infinite;
+    }
+
+    /* Permanent cyan cast — the photo reads as projected light, not ink. */
+    .hero-photo-tint {
+      background: linear-gradient(155deg, rgba(6,247,232,.24), rgba(6,247,232,.05) 55%, rgba(6,247,232,.2));
+      mix-blend-mode: screen;
+    }
+
+    /* Permanent fine raster — a projection always shows its scan-lines. */
+    .hero-photo-scan {
+      background: repeating-linear-gradient(to bottom, rgba(6,247,232,.1) 0px, rgba(6,247,232,.1) 1px, transparent 1px, transparent 3px);
+      mix-blend-mode: overlay;
+      opacity: .6;
+    }
+
+    /* The projector's refresh beam, slowly and continuously travelling
+       through the image — the single strongest "this is a hologram" cue. */
+    .hero-photo-sweep {
+      background: linear-gradient(to bottom, transparent 0%, rgba(6,247,232,.4) 48%, transparent 62%);
+      mix-blend-mode: screen;
+      animation: holoSweep 6s linear infinite;
+    }
+
+    .hero-photo-fade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, var(--bg) 0%, rgba(18,18,18,.35) 28%, rgba(18,18,18,.55) 65%, var(--bg) 100%),
+        linear-gradient(90deg, var(--bg) 0%, rgba(18,18,18,.1) 42%, transparent 72%);
+      z-index: 1;
+    }
+
+    @keyframes holoSweep {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    /* Irregular stops (not a clean sine wave) so the flicker reads as
+       unstable light rather than a mechanical pulse. */
+    @keyframes holoFlicker {
+      0%, 100% { opacity: .62; }
+      4% { opacity: .54; }
+      9% { opacity: .66; }
+      23% { opacity: .58; }
+      31% { opacity: .68; transform: scaleY(1.01); }
+      32% { opacity: .5; transform: scaleY(.99); }
+      33% { opacity: .64; transform: scaleY(1); }
+      54% { opacity: .6; }
+      71% { opacity: .67; }
+      86% { opacity: .56; }
+      93% { opacity: .65; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-photo-base, .hero-photo-sweep { animation: none !important; }
     }
 
     .hero-eyebrow {
@@ -139,6 +246,10 @@
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 32px;
+    }
+
+    .hero-title-mask {
+      overflow: hidden;
     }
 
     .hero-name {
@@ -203,6 +314,10 @@
       margin-bottom: 60px;
     }
 
+    .section-header > div {
+      overflow: hidden;
+    }
+
     .section-num {
       font-family: var(--sans);
       font-size: 48px;
@@ -212,6 +327,7 @@
       margin-top: -8px;
       flex-shrink: 0;
       width: 60px;
+      text-shadow: 0 0 22px rgba(6,247,232,.22);
     }
 
     .section-title {
@@ -457,7 +573,7 @@
     /* VIDEO GRID */
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 3px;
     }
 
@@ -946,6 +1062,9 @@
       .nav { padding: 0 24px; }
       .hero-row { flex-direction: column; align-items: flex-start; }
       .hero-tags { align-items: flex-start; }
+      .hero-photo-base { background-position: 60% 8%; }
+      .hero-photo-fade { background:
+        linear-gradient(180deg, var(--bg) 0%, rgba(18,18,18,.5) 22%, rgba(18,18,18,.7) 60%, var(--bg) 100%); }
       .promo-grid { grid-template-columns: 1fr; }
       .mosaic { grid-template-columns: 1fr; grid-auto-rows: auto; }
       .mosaic-item { grid-column: auto !important; grid-row: auto !important; }
@@ -989,9 +1108,16 @@
   </nav>
 
   <section id="hero">
+    <div class="hero-photo" id="heroPhoto" aria-hidden="true">
+      <div class="hero-photo-base"></div>
+      <div class="hero-photo-tint"></div>
+      <div class="hero-photo-scan"></div>
+      <div class="hero-photo-sweep"></div>
+      <div class="hero-photo-fade"></div>
+    </div>
     <div class="hero-wrap">
       <p class="hero-eyebrow" data-i18n="hero_eyebrow">Design · Marca · Presença Digital</p>
-      <h1 class="hero-name">LAB 360°<br><span data-i18n="hero_name">Heleno Carneiro</span></h1>
+      <div class="hero-title-mask"><h1 class="hero-name">LAB 360°<br><span data-i18n="hero_name">Heleno Carneiro</span></h1></div>
       <div class="hero-row">
         <p class="hero-desc" data-i18n="hero_desc">Produção de conteúdo cinematográfico com IA — desde o prompt engineering até a entrega final. Criação de landing pages, design de marca e identidade visual completa.</p>
         <div class="hero-tags">
@@ -1404,6 +1530,9 @@
     <img class="lightbox-img" src="" alt="">
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
   <script>
     // Dicionário i18n trilíngue
     const i18n = {
@@ -1790,6 +1919,134 @@
     lightbox.addEventListener('click', () => {
       lightbox.classList.remove('active');
     });
+
+    // Motion: profundidade e camadas via GSAP + ScrollTrigger
+    if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Entrada do hero: camadas surgindo em profundidades diferentes.
+      // O nome sobe de dentro de uma máscara (não é fade simples) — leitura
+      // de tipografia cinética, não um "aparecer" estático.
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from('.hero-photo', { opacity: 0, scale: 1.06, duration: 1.4, ease: 'power2.out' }, 0)
+        .from('.hero-eyebrow', { opacity: 0, y: 20, duration: .7, ease: 'power3.out' }, .2)
+        .from('.hero-name', { yPercent: 108, opacity: 0, duration: 1.1 }, .32)
+        .from('.hero-desc, .hero-tags', { opacity: 0, y: 24, duration: .7, ease: 'power3.out', stagger: .08 }, .85);
+
+      // Parallax sutil: a foto se move mais devagar que o texto ao rolar
+      gsap.to('.hero-photo', {
+        yPercent: 16,
+        ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+      gsap.to('.hero-wrap', {
+        yPercent: -6,
+        ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+
+      // Títulos de seção: o número entra discreto, o título sobe de dentro
+      // da própria máscara — mesma linguagem cinética do nome no hero.
+      document.querySelectorAll('.section-header').forEach(header => {
+        const num = header.querySelector('.section-num');
+        const title = header.querySelector('.section-title');
+        gsap.timeline({
+          defaults: { ease: 'expo.out' },
+          scrollTrigger: { trigger: header, start: 'top 82%' }
+        })
+          .from(num, { opacity: 0, y: 22, duration: .6, ease: 'power2.out' }, 0)
+          .from(title, { yPercent: 112, opacity: 0, duration: .9 }, .1);
+      });
+
+      // Subtítulos internos (ex.: "Identidade Visual" dentro de Design)
+      document.querySelectorAll('.subsection-label').forEach(label => {
+        gsap.from(label, {
+          opacity: 0, y: 26, duration: .7, ease: 'power3.out',
+          scrollTrigger: { trigger: label, start: 'top 88%' }
+        });
+      });
+
+      // Grids de cards: cada item entra com leve inclinação 3D, em cascata
+      const cardGroups = ['.video-grid', '.logos-grid', '.promo-grid', '.tools-cols', '.clip-cards', '.decks-scroll'];
+      cardGroups.forEach(sel => {
+        document.querySelectorAll(sel).forEach(group => {
+          gsap.from(group.children, {
+            opacity: 0, y: 46, rotateX: -10, transformPerspective: 800, transformOrigin: '50% 100%',
+            duration: .8, ease: 'power3.out', stagger: .08,
+            scrollTrigger: { trigger: group, start: 'top 85%' }
+          });
+        });
+      });
+
+      // Mosaico de design: mesma lógica, stagger um pouco mais rápido (mais itens por linha)
+      document.querySelectorAll('.mosaic').forEach(group => {
+        gsap.from(group.children, {
+          opacity: 0, y: 36, rotateX: -8, transformPerspective: 800, transformOrigin: '50% 100%',
+          duration: .7, ease: 'power3.out', stagger: .05,
+          scrollTrigger: { trigger: group, start: 'top 88%' }
+        });
+      });
+
+      // Workflow: passos entrando em sequência ao longo da linha do tempo
+      document.querySelectorAll('.workflow-grid').forEach(group => {
+        gsap.from(group.querySelectorAll('.wf-step'), {
+          opacity: 0, y: 30, duration: .7, ease: 'power3.out', stagger: .1,
+          scrollTrigger: { trigger: group, start: 'top 85%' }
+        });
+      });
+
+      // Sensação 3D no espaço: elementos reagem ao cursor, não só ao scroll.
+      // Só em dispositivos com mouse de verdade (pointer: fine) — em touch
+      // não existe "hover", então a interação não faz sentido lá.
+      if (window.matchMedia('(pointer: fine)').matches) {
+
+        // A foto do hero flutua e se inclina em direção ao cursor, como uma
+        // projeção suspensa à frente da parede atrás dela.
+        const heroPhoto = document.getElementById('heroPhoto');
+        const heroSection = document.getElementById('hero');
+        if (heroPhoto && heroSection) {
+          const moveX = gsap.quickTo(heroPhoto, 'x', { duration: .9, ease: 'power3.out' });
+          const moveY = gsap.quickTo(heroPhoto, 'y', { duration: .9, ease: 'power3.out' });
+          const tiltY = gsap.quickTo(heroPhoto, 'rotationY', { duration: .9, ease: 'power3.out' });
+          const tiltX = gsap.quickTo(heroPhoto, 'rotationX', { duration: .9, ease: 'power3.out' });
+          heroSection.addEventListener('mousemove', e => {
+            const r = heroSection.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - .5;
+            const py = (e.clientY - r.top) / r.height - .5;
+            moveX(px * 24);
+            moveY(py * 16);
+            tiltY(px * 5);
+            tiltX(-py * 3);
+          });
+          heroSection.addEventListener('mouseleave', () => {
+            moveX(0); moveY(0); tiltY(0); tiltX(0);
+          });
+        }
+
+        // Cards do site inteiro: leve inclinação 3D seguindo o cursor —
+        // profundidade que responde à presença de quem navega, não só ao scroll.
+        const tiltSelectors = ['.img-card', '.video-card', '.clip-card', '.tool-col', '.deck-card'];
+        tiltSelectors.forEach(sel => {
+          document.querySelectorAll(sel).forEach(card => {
+            card.style.transformPerspective = 700;
+            const rotX = gsap.quickTo(card, 'rotationX', { duration: .5, ease: 'power3.out' });
+            const rotY = gsap.quickTo(card, 'rotationY', { duration: .5, ease: 'power3.out' });
+            const scale = gsap.quickTo(card, 'scale', { duration: .5, ease: 'power3.out' });
+            card.addEventListener('mousemove', e => {
+              const r = card.getBoundingClientRect();
+              const px = (e.clientX - r.left) / r.width - .5;
+              const py = (e.clientY - r.top) / r.height - .5;
+              rotY(px * 10);
+              rotX(-py * 10);
+              scale(1.015);
+            });
+            card.addEventListener('mouseleave', () => {
+              rotX(0); rotY(0); scale(1);
+            });
+          });
+        });
+      }
+    }
   </script>
 
 </body>
