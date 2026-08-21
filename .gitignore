@@ -41,9 +41,12 @@ lerna-debug.log*
 console-*.txt
 .vercel
 
-# DESIGN images are real site content (referenced by index.html), not screenshot cruft
+# DESIGN and PECKDECKS images are real site content (referenced by index.html),
+# not screenshot cruft — same blanket *.png/*.jpg rule above was silently dropping them
 !DESIGN/**
 DESIGN/**/.DS_Store
+!PECKDECKS/**
+PECKDECKS/**/.DS_Store
 
 # Project folders (large media files)
 # AI CREATOR/
