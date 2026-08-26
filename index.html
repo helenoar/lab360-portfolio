@@ -338,6 +338,16 @@
       letter-spacing: -.5px;
     }
 
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
     .section-intro {
       font-size: 16px;
       font-weight: 300;
@@ -621,6 +631,18 @@
       font-size: 10px;
       letter-spacing: .1em;
       color: var(--ink3);
+    }
+
+    /* REELS GRID (vídeos verticais 9:16) */
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .reels-grid .video-card-player {
+      aspect-ratio: 9/16;
+      min-height: 420px;
     }
 
     /* FEATURED VIDEO */
@@ -921,6 +943,9 @@
       .clip-body { grid-template-columns: 1fr; }
       .clip-video-col { min-height: 280px; }
       .video-grid { grid-template-columns: 1fr; }
+      .reels-grid { grid-template-columns: repeat(3, 1fr); gap: 2px; }
+      .reels-grid .video-card-player { min-height: 220px; }
+      .reels-grid .video-card-info { padding: 10px 8px; }
       .workflow-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 0; }
       .workflow-grid::before { display: none; }
       .wf-dot { position: static; margin-bottom: 16px; }
@@ -1089,6 +1114,7 @@
     <a href="#hero" class="nav-brand">LAB 360°</a>
     <div class="nav-middle">
       <a href="#video-editing" class="nav-link" data-i18n="nav_edit">Editing</a>
+      <a href="#reels" class="nav-link" data-i18n="nav_reels">Reels</a>
       <a href="#landing-pages" class="nav-link" data-i18n="nav_lp">Landing Pages</a>
       <a href="#sites" class="nav-link" data-i18n="nav_sites">Sites</a>
       <a href="#design" class="nav-link" data-i18n="nav_design">Design</a>
@@ -1193,10 +1219,59 @@
 
   <hr class="divider">
 
-  <section id="landing-pages">
+  <section id="reels">
     <div class="section">
       <div class="section-header">
         <span class="section-num">02</span>
+        <div>
+          <p class="section-eyebrow" data-i18n="sec_reels_eyebrow">Edição de Reels — Instagram</p>
+          <h2 class="section-title" data-i18n="sec_reels_title">CORPO 360°</h2>
+        </div>
+      </div>
+      <p class="featured-desc" data-i18n="sec_reels_desc">Edição de reels para Instagram — três entregas em vídeo vertical produzidas para a Corpo 360°.</p>
+      <div class="reels-grid">
+        <div class="video-card">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline>
+              <source src="VIDEO%20CREATOR/Corpo360_1aEdicao.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-sub" data-i18n="reels1_sub">1ª EDIÇÃO</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline>
+              <source src="VIDEO%20CREATOR/Corpo360_Showreel.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-sub" data-i18n="reels2_sub">SHOWREEL</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline>
+              <source src="VIDEO%20CREATOR/Corpo360_TU.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-sub" data-i18n="reels3_sub">TEATRO UNIVERSITÁRIO</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="landing-pages">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
         <div>
           <h2 class="section-title" data-i18n="sec3_title">Landing Pages</h2>
         </div>
@@ -1215,7 +1290,7 @@
   <section id="sites">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">03</span>
+        <span class="section-num">04</span>
         <div>
           <h2 class="section-title" data-i18n="sec_sites_title">Sites</h2>
         </div>
@@ -1234,7 +1309,7 @@
   <section id="design">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">04</span>
+        <span class="section-num">05</span>
         <div>
           <h2 class="section-title" data-i18n="sec4_title">Design & Brand Identity</h2>
         </div>
@@ -1327,7 +1402,7 @@
   <section id="decks">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">05</span>
+        <span class="section-num">06</span>
         <div>
           <h2 class="section-title" data-i18n="sec5_title">Pitch Decks & Presentations</h2>
         </div>
@@ -1353,7 +1428,7 @@
   <section id="workflow">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">06</span>
+        <span class="section-num">07</span>
         <div>
           <h2 class="section-title" data-i18n="sec6_title">From Brief to Delivery</h2>
         </div>
@@ -1403,7 +1478,7 @@
   <section id="tools">
     <div class="section">
       <div class="section-header">
-        <span class="section-num">07</span>
+        <span class="section-num">08</span>
         <div>
           <h2 class="section-title" data-i18n="sec7_title">Tools & Capabilities</h2>
         </div>
@@ -1539,6 +1614,7 @@
       pt: {
         // Nav
         nav_edit: 'Edição',
+        nav_reels: 'Reels',
         nav_lp: 'Landing Pages',
         nav_sites: 'Sites',
         nav_design: 'Design',
@@ -1554,6 +1630,12 @@
         tag_strategy: 'Digital Strategy',
         // Sections
         sec2_title: 'Video Editing & Production',
+        sec_reels_eyebrow: 'Edição de Reels — Instagram',
+        sec_reels_title: 'CORPO 360°',
+        sec_reels_desc: 'Edição de reels para Instagram — três entregas em vídeo vertical produzidas para a Corpo 360°.',
+        reels1_sub: '1ª Edição',
+        reels2_sub: 'Showreel',
+        reels3_sub: 'Teatro Universitário',
         sec3_title: 'Landing Pages',
         sec3_desc: 'Landing pages de alta conversão projetadas e codificadas do zero com HTML/CSS — sistema de design editorial dark, layouts responsivos, interações animadas suaves. Construídas para entrega ao cliente usando uma abordagem estruturada e baseada em componentes.',
         sec_sites_title: 'Sites',
@@ -1613,6 +1695,7 @@
         nav_decks: 'Decks',
         nav_wf: 'Workflow',
         nav_tools: 'Tools',
+        nav_reels: 'Reels',
         hero_eyebrow: 'Design · Brand · Digital Presence',
         hero_name: 'Heleno Carneiro',
         hero_desc: 'Cinematic content production with AI — from prompt engineering to final delivery. Landing page creation, brand design, and complete visual identity.',
@@ -1620,6 +1703,12 @@
         tag_design: 'Brand Design',
         tag_strategy: 'Digital Strategy',
         sec2_title: 'Video Editing & Production',
+        sec_reels_eyebrow: 'Instagram Reel Editing',
+        sec_reels_title: 'CORPO 360°',
+        sec_reels_desc: 'Instagram reel editing — three vertical video deliverables produced for Corpo 360°.',
+        reels1_sub: '1st Edit',
+        reels2_sub: 'Showreel',
+        reels3_sub: 'University Theatre',
         sec3_title: 'Landing Pages',
         sec3_desc: 'High-converting landing pages designed and coded from scratch with HTML/CSS — dark editorial design system, responsive layouts, smooth animated interactions. Built for client delivery using a structured, component-based approach.',
         sec_sites_title: 'Sites',
@@ -1671,6 +1760,7 @@
         nav_decks: 'Decks',
         nav_wf: 'Flujo',
         nav_tools: 'Herramientas',
+        nav_reels: 'Reels',
         hero_eyebrow: 'Diseño · Marca · Presencia Digital',
         hero_name: 'Heleno Carneiro',
         hero_desc: 'Producción de contenido cinematográfico con IA — desde ingeniería de prompts hasta entrega final. Creación de landing pages, diseño de marca e identidad visual completa.',
@@ -1678,6 +1768,12 @@
         tag_design: 'Brand Design',
         tag_strategy: 'Digital Strategy',
         sec2_title: 'Video Editing & Production',
+        sec_reels_eyebrow: 'Edición de Reels — Instagram',
+        sec_reels_title: 'CORPO 360°',
+        sec_reels_desc: 'Edición de reels para Instagram — tres entregas en video vertical producidas para Corpo 360°.',
+        reels1_sub: '1ª Edición',
+        reels2_sub: 'Showreel',
+        reels3_sub: 'Teatro Universitario',
         sec3_title: 'Landing Pages',
         sec3_desc: 'Landing pages de alta conversión diseñadas y codificadas desde cero con HTML/CSS — sistema de diseño editorial oscuro, layouts responsivos, interacciones animadas suaves. Construidas para entrega al cliente utilizando un enfoque estructurado y basado en componentes.',
         sec_sites_title: 'Sitios',
@@ -1967,7 +2063,7 @@
       });
 
       // Grids de cards: cada item sobe com fade, em cascata — sem inclinar/girar.
-      const cardGroups = ['.video-grid', '.logos-grid', '.promo-grid', '.tools-cols', '.clip-cards', '.decks-scroll'];
+      const cardGroups = ['.video-grid', '.reels-grid', '.logos-grid', '.promo-grid', '.tools-cols', '.clip-cards', '.decks-scroll'];
       cardGroups.forEach(sel => {
         document.querySelectorAll(sel).forEach(group => {
           gsap.from(group.children, {
