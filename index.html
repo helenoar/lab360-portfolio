@@ -3,7 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LAB 360° — Heleno Carneiro</title>
+  <title>LAB 360° — Heleno Carneiro | Vídeo, Landing Pages e Design de Marca</title>
+  <meta name="description" content="Heleno Carneiro (LAB 360°) — edição de vídeo, reels, landing pages, sites e identidade visual para marcas que precisam entregar rápido e sem perder acabamento.">
+  <meta name="author" content="Heleno Carneiro">
+  <meta name="theme-color" content="#121212">
+  <link rel="canonical" href="https://lab360portfolio.vercel.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LAB 360°">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://lab360portfolio.vercel.app/">
+  <meta property="og:title" content="LAB 360° — Heleno Carneiro">
+  <meta property="og:description" content="Edição de vídeo, reels, landing pages, sites e identidade visual. Do brief à entrega final.">
+  <meta property="og:image" content="https://lab360portfolio.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LAB 360° — portfólio de Heleno Carneiro">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LAB 360° — Heleno Carneiro">
+  <meta name="twitter:description" content="Edição de vídeo, reels, landing pages, sites e identidade visual. Do brief à entrega final.">
+  <meta name="twitter:image" content="https://lab360portfolio.vercel.app/assets/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -580,6 +600,61 @@
       font-weight: 500;
     }
 
+    /* CASE EM DESTAQUE — vídeo na largura inteira, texto em duas colunas */
+    .clip-body--stack { display: block; }
+
+    .clip-body--stack .clip-video-col {
+      min-height: 0;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .clip-body--stack .clip-video-col video {
+      object-fit: cover;
+      height: 100%;
+      max-height: none;
+    }
+
+    .case-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 44px;
+      padding: 30px 32px;
+      border-top: 1px solid var(--bdr);
+    }
+
+    .case-cols > .case-full { grid-column: 1 / -1; }
+
+    .case-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .clip-meta--case { justify-content: space-between; }
+
+    .clip-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink3);
+    }
+
+    .case-text {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--ink2);
+      line-height: 1.75;
+    }
+
+    .case-text + .case-text { margin-top: 10px; }
+
+    @media (max-width: 1000px) {
+      .case-cols { grid-template-columns: 1fr; gap: 26px; padding: 26px 22px; }
+      .clip-meta--case { flex-wrap: wrap; gap: 12px; }
+    }
+
     /* VIDEO GRID */
     .video-grid {
       display: grid;
@@ -861,48 +936,131 @@
       line-height: 1.65;
     }
 
-    /* TOOLS */
-    .tools-cols {
+    /* TOOLS — faixa compacta: a ferramenta é pré-requisito, não argumento */
+    .tool-strip {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--bdr);
+    }
+
+    .tool-strip-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--bdr);
+    }
+
+    .tool-strip-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .tool-strip-items {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink2);
+      line-height: 1.7;
+    }
+
+    /* CONTATO */
+    .contact-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 3px;
     }
 
-    .tool-col {
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       background: var(--surf);
       border: 1px solid var(--bdr);
       border-radius: var(--r);
-      padding: 32px;
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
     }
 
-    .tool-col-label {
+    .contact-card:hover {
+      background: var(--surf2);
+      border-color: var(--bdr2);
+      transform: translateY(-3px);
+    }
+
+    .contact-card--primary {
+      border-color: rgba(6,247,232,.35);
+    }
+
+    .contact-card--primary:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 28px rgba(6,247,232,.10);
+    }
+
+    .contact-label {
       font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: .14em;
+      font-size: 11px;
+      letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 28px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--bdr);
     }
 
-    .tool-items {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    .contact-card--primary .contact-label { color: var(--cyan); }
 
-    .tool-item-name {
-      font-size: 14px;
+    .contact-value {
+      font-size: 16px;
       font-weight: 500;
+      letter-spacing: -.2px;
+      word-break: break-word;
     }
 
-    .tool-item-desc {
+    .contact-hint {
       font-size: 13px;
+      font-weight: 300;
       color: var(--ink2);
-      line-height: 1.55;
-      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .nav-link--cta { color: var(--cyan); }
+
+    /* CTA FLUTUANTE — só no mobile, onde o nav do meio some */
+    .wa-float {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 400;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: var(--cyan);
+      color: #0d0d0d;
+      box-shadow: 0 6px 24px rgba(6,247,232,.28), 0 2px 8px rgba(0,0,0,.5);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+
+    .wa-float svg { width: 27px; height: 27px; }
+
+    /* Some ao chegar na seção de contato — o CTA já está na tela */
+    .wa-float.is-hidden {
+      opacity: 0;
+      transform: scale(.7);
+      pointer-events: none;
+    }
+
+    @media (max-width: 1000px) {
+      .wa-float { display: flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wa-float { transition: none; }
     }
 
     /* FOOTER */
@@ -936,7 +1094,7 @@
 
     /* RESPONSIVE */
     @media (max-width: 1200px) {
-      .tools-cols { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 1000px) {
@@ -949,7 +1107,8 @@
       .workflow-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 0; }
       .workflow-grid::before { display: none; }
       .wf-dot { position: static; margin-bottom: 16px; }
-      .tools-cols { grid-template-columns: 1fr; }
+      .tool-strip-row { grid-template-columns: 1fr; gap: 8px; }
+      .contact-grid { grid-template-columns: 1fr; }
       .logos-grid { grid-template-columns: repeat(2, 1fr); }
       .mosaic { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 130px; }
       .mosaic-item { grid-column: auto !important; grid-row: span 2 !important; }
@@ -1121,6 +1280,7 @@
       <a href="#decks" class="nav-link" data-i18n="nav_decks">Decks</a>
       <a href="#workflow" class="nav-link" data-i18n="nav_wf">Workflow</a>
       <a href="#tools" class="nav-link" data-i18n="nav_tools">Tools</a>
+      <a href="#contato" class="nav-link nav-link--cta" data-i18n="nav_contact">Contato</a>
     </div>
     <div class="nav-right">
       <div class="lang-selector">
@@ -1165,19 +1325,63 @@
           <h2 class="section-title" data-i18n="sec2_title">Video Editing & Production</h2>
         </div>
       </div>
-      <div class="video-grid">
-        <div class="video-card">
-          <div class="video-card-player">
-            <video autoplay muted loop playsinline>
-              <source src="VIDEO%20CREATOR/Propaganda_BebidaFIT.mp4" type="video/mp4">
-            </video>
+      <div class="clip-cards">
+        <div class="clip-card">
+          <div class="clip-meta clip-meta--case">
+            <div>
+              <p class="clip-label" data-i18n="case_fit_label">Bebida FIT — Every Drop</p>
+              <p class="clip-sub" data-i18n="case_fit_sub">Peça conceitual · 42s · marca fictícia</p>
+            </div>
+            <span class="tool-badge" data-i18n="case_fit_badge">Projeto próprio</span>
           </div>
-          <div class="video-card-info">
-            <p class="video-card-title" data-i18n="video1_title">Bebida FIT — Brand Campaign</p>
-            <p class="video-card-sub">DaVinci Resolve</p>
+          <div class="clip-body clip-body--stack">
+            <div class="clip-video-col">
+              <video autoplay muted loop playsinline>
+                <source src="VIDEO%20CREATOR/Propaganda_BebidaFIT.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="case-cols">
+              <div class="case-stack">
+              <div>
+                <p class="decisions-head" data-i18n="case_fit_h1">A premissa</p>
+                <p class="case-text" data-i18n="case_fit_p1">A categoria de bebida fitness vende saúde: verde, natural, leve. Aqui eu inverti — vender o esforço que vem antes do gole, não o benefício que vem depois. Marca fictícia, sem cliente: fiz para testar se um arco de marca inteiro se sustenta em imagem gerada.</p>
+              </div>
+
+              <div>
+                <p class="decisions-head" data-i18n="case_fit_h2">A ideia</p>
+                <p class="case-text" data-i18n="case_fit_p2">O trocadilho apareceu na edição, não no papel: "every drop" serve para a gota de suor e para a gota da bebida. Assim que a frase surgiu, virou a régua — cada plano passou a existir para chegar nela ou para pagá-la.</p>
+                <div class="scene-tags">
+                  <span class="scene-tag" data-i18n="case_fit_t1">Esforço</span>
+                  <span class="scene-tag" data-i18n="case_fit_t2">Esgotamento</span>
+                  <span class="scene-tag" data-i18n="case_fit_t3">Virada</span>
+                  <span class="scene-tag" data-i18n="case_fit_t4">Recompensa</span>
+                </div>
+              </div>
+              </div>
+
+              <div>
+                <p class="decisions-head" data-i18n="case_fit_h3">Decisões e por quê</p>
+                <ul class="decisions-list">
+                  <li><strong data-i18n="case_fit_d1t">O produto só entra nos últimos 11 segundos.</strong> <span data-i18n="case_fit_d1">São 42s: 31 de esforço, 11 de recompensa. Mostrar a bebida antes do esgotamento faria dela ilustração.</span></li>
+                  <li><strong data-i18n="case_fit_d2t">A virada é de cor, não de corte.</strong> <span data-i18n="case_fit_d2">O treino é azul frio e duro; o copo é magenta quente e saturado. A troca de temperatura entrega o alívio antes de qualquer texto explicar.</span></li>
+                  <li><strong data-i18n="case_fit_d3t">O glitch atravessa a peça inteira.</strong> <span data-i18n="case_fit_d3">É ele que costura academia e produto — sem a mesma aberração cromática nos dois blocos, o copo pareceria de outro filme.</span></li>
+                  <li><strong data-i18n="case_fit_d4t">O rosto só depois do esforço.</strong> <span data-i18n="case_fit_d4">Os primeiros planos são partes: pés, barra, mãos. O rosto inteiro só aparece quando já custou alguma coisa.</span></li>
+                </ul>
+              </div>
+
+              <details class="accord case-full">
+                <summary data-i18n="case_fit_h4">O que deu trabalho</summary>
+                <div class="accord-inner">
+                  <p class="case-text" data-i18n="case_fit_p4a">Quatro frentes, todas refeitas mais de uma vez: manter a mesma atleta entre planos, fazer o líquido parecer bebível, acertar o ritmo da virada e segurar o look sem virar sujeira.</p>
+                  <p class="case-text" data-i18n="case_fit_p4b">O que destravou foi parar de tratar tudo como um problema só. Personagem e produto foram para ferramentas diferentes — renderização humana de um lado, consistência de objeto do outro. O quadro estático veio antes da animação. E quando um plano saía errado, eu ajustava a camada que falhou (assunto, câmera, luz ou negative) em vez de reescrever o prompt inteiro.</p>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
+      </div>
 
+      <div class="video-grid">
         <div class="video-card">
           <div class="video-card-player">
             <video autoplay muted loop playsinline>
@@ -1477,106 +1681,61 @@
 
   <section id="tools">
     <div class="section">
+      <p class="row-label" data-i18n="tools_label">Stack de produção</p>
+      <div class="tool-strip">
+        <div class="tool-strip-row">
+          <span class="tool-strip-label" data-i18n="tools_video">Vídeo &amp; Áudio</span>
+          <span class="tool-strip-items">DaVinci Resolve · Filmora · CapCut · Ableton Live · FL Studio</span>
+        </div>
+        <div class="tool-strip-row">
+          <span class="tool-strip-label" data-i18n="tools_ai">IA generativa</span>
+          <span class="tool-strip-items">Kling 3.0 · Runway Gen-4 Turbo · Runway Scene Builder</span>
+        </div>
+        <div class="tool-strip-row">
+          <span class="tool-strip-label" data-i18n="tools_web">Web &amp; Design</span>
+          <span class="tool-strip-items">HTML / CSS · Claude Code · Canva · Google Studio</span>
+        </div>
+        <div class="tool-strip-row">
+          <span class="tool-strip-label" data-i18n="tools_wf">Produção</span>
+          <span class="tool-strip-items">ClickUp · Notion</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="contato">
+    <div class="section">
       <div class="section-header">
         <span class="section-num">08</span>
         <div>
-          <h2 class="section-title" data-i18n="sec7_title">Tools & Capabilities</h2>
+          <p class="section-eyebrow" data-i18n="sec_contact_eyebrow">Contato</p>
+          <h2 class="section-title" data-i18n="sec_contact_title">Vamos falar do seu projeto</h2>
         </div>
       </div>
-      <div class="tools-cols">
-        <div class="tool-col">
-          <p class="tool-col-label" data-i18n="tools_ai">AI Generation</p>
-          <ul class="tool-items">
-            <li>
-              <p class="tool-item-name">Kling 3.0</p>
-              <p class="tool-item-desc" data-i18n="tool_kling">Hero shots de produtos, consistência de objetos, geração de áudio nativa</p>
-            </li>
-            <li>
-              <p class="tool-item-name">Runway Gen-4 Turbo</p>
-              <p class="tool-item-desc" data-i18n="tool_runway">Renderização humana, image-to-video, controle de movimento complexo</p>
-            </li>
-            <li>
-              <p class="tool-item-name">Runway Scene Builder</p>
-              <p class="tool-item-desc" data-i18n="tool_scenes">Controle de frame, efeitos cinemáticos, composição de estilo/assunto/ambiente</p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="tool-col">
-          <p class="tool-col-label" data-i18n="tools_edit">Video Editing</p>
-          <ul class="tool-items">
-            <li>
-              <p class="tool-item-name">DaVinci Resolve</p>
-              <p class="tool-item-desc" data-i18n="tool_davinci">Edição primária, color grading, mixagem de áudio</p>
-            </li>
-            <li>
-              <p class="tool-item-name">Filmora</p>
-              <p class="tool-item-desc" data-i18n="tool_filmora">Formatos de redes sociais, exportações rápidas</p>
-            </li>
-            <li>
-              <p class="tool-item-name">CapCut</p>
-              <p class="tool-item-desc" data-i18n="tool_capcut">Iteração rápida, formatos móveis, conteúdo vertical</p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="tool-col">
-          <p class="tool-col-label" data-i18n="tools_web">Web & Design</p>
-          <ul class="tool-items">
-            <li>
-              <p class="tool-item-name">HTML / CSS</p>
-              <p class="tool-item-desc" data-i18n="tool_html">Landing pages, portfólios interativos, sistemas de design editorial</p>
-            </li>
-            <li>
-              <p class="tool-item-name">Canva</p>
-              <p class="tool-item-desc" data-i18n="tool_canva">Gráficos de redes sociais, decks pitch, assets de marca</p>
-            </li>
-            <li>
-              <p class="tool-item-name">Google Studio</p>
-              <p class="tool-item-desc">Design de anúncios, layouts responsivos, brand asset management</p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="tool-col">
-          <p class="tool-col-label">Produção de Áudio</p>
-          <ul class="tool-items">
-            <li>
-              <p class="tool-item-name">Ableton Live</p>
-              <p class="tool-item-desc">Produção musical, sound design, sincronização com vídeo</p>
-            </li>
-            <li>
-              <p class="tool-item-name">FL Studio</p>
-              <p class="tool-item-desc">Beat making, composição, mixing e mastering</p>
-            </li>
-            <li>
-              <p class="tool-item-name">DaVinci Resolve Audio</p>
-              <p class="tool-item-desc">Pós-produção de áudio, sincronização com vídeo</p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="tool-col">
-          <p class="tool-col-label">Workflow & Produtividade</p>
-          <ul class="tool-items">
-            <li>
-              <p class="tool-item-name">Claude Code</p>
-              <p class="tool-item-desc">Development, debugging, automação de código</p>
-            </li>
-            <li>
-              <p class="tool-item-name">Claude (AI)</p>
-              <p class="tool-item-desc">Copywriting, pesquisa, prompt engineering, ideação</p>
-            </li>
-            <li>
-              <p class="tool-item-name">ClickUp</p>
-              <p class="tool-item-desc">Project management, task tracking, timeline colaborativo</p>
-            </li>
-            <li>
-              <p class="tool-item-name">Notion</p>
-              <p class="tool-item-desc">Documentação, wikis, databases, organização de produção</p>
-            </li>
-          </ul>
-        </div>
+      <p class="section-intro" data-i18n="sec_contact_desc">Me conte o que precisa entregar e para quando. Respondo com um caminho possível, prazo e orçamento — sem compromisso.</p>
+      <div class="contact-grid">
+        <a class="contact-card contact-card--primary" href="https://wa.me/5531996862968?text=Oi%20Heleno!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+          <span class="contact-label">WhatsApp</span>
+          <span class="contact-value">+55 31 99686-2968</span>
+          <span class="contact-hint" data-i18n="contact_wa_hint">Resposta mais rápida</span>
+        </a>
+        <a class="contact-card" href="mailto:helenocarneiro.art@gmail.com?subject=Projeto%20via%20portf%C3%B3lio%20LAB%20360%C2%B0">
+          <span class="contact-label" data-i18n="contact_mail_label">E-mail</span>
+          <span class="contact-value">helenocarneiro.art@gmail.com</span>
+          <span class="contact-hint" data-i18n="contact_mail_hint">Para briefings e propostas</span>
+        </a>
+        <a class="contact-card" href="https://instagram.com/helenoar" target="_blank" rel="noopener">
+          <span class="contact-label">Instagram</span>
+          <span class="contact-value">@helenoar</span>
+          <span class="contact-hint" data-i18n="contact_ig_hint">Trabalhos recentes</span>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/helenocarneiro/" target="_blank" rel="noopener">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">/in/helenocarneiro</span>
+          <span class="contact-hint" data-i18n="contact_li_hint">Trajetória e contratação</span>
+        </a>
       </div>
     </div>
   </section>
@@ -1587,6 +1746,12 @@
       <p class="footer-meta" data-i18n="footer_meta">Portfólio LAB 360° · Heleno Carneiro · Junho 2026</p>
     </div>
   </footer>
+
+  <a class="wa-float" id="waFloat"
+     href="https://wa.me/5531996862968?text=Oi%20Heleno!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20projeto."
+     target="_blank" rel="noopener" aria-label="Falar com Heleno no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22.05l5.13-1.34a10 10 0 0 0 4.92 1.28h.01c5.54 0 10.04-4.5 10.04-10.05C22.1 6.5 17.6 2 12.05 2zm0 18.13h-.01a8.35 8.35 0 0 1-4.25-1.16l-.3-.18-3.16.83.84-3.09-.2-.32a8.33 8.33 0 0 1-1.28-4.46 8.36 8.36 0 0 1 14.28-5.91 8.3 8.3 0 0 1 2.45 5.92c0 4.6-3.75 8.37-8.37 8.37z"/></svg>
+  </a>
 
   <!-- VIDEO LIGHTBOX -->
   <div class="video-lightbox" id="videoLightbox">
@@ -1643,12 +1808,10 @@
         sec4_title: 'Design & Brand Identity',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
-        sec7_title: 'Tools & Capabilities',
         // Clips
         // Accordion
         // Decisions
         // Videos
-        video1_title: 'Bebida FIT — Brand Campaign',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
         video4_title: 'Marca Enlace — Wedding Film',
@@ -1670,19 +1833,46 @@
         wf5_desc: 'Animar a partir do quadro gerado. Separar instruções de câmera das instruções de personagem para output mais limpo e controlado.',
         wf6_title: 'Quality Review',
         wf6_desc: 'Identificar qual camada do prompt falhou — assunto, câmera, iluminação ou negative — e ajustar especificamente. Nunca reescrever o prompt inteiro.',
+        // Case Bebida FIT
+        case_fit_label: 'Bebida FIT — Every Drop',
+        case_fit_sub: 'Peça conceitual · 42s · marca fictícia',
+        case_fit_badge: 'Projeto próprio',
+        case_fit_h1: 'A premissa',
+        case_fit_p1: 'A categoria de bebida fitness vende saúde: verde, natural, leve. Aqui eu inverti — vender o esforço que vem antes do gole, não o benefício que vem depois. Marca fictícia, sem cliente: fiz para testar se um arco de marca inteiro se sustenta em imagem gerada.',
+        case_fit_h2: 'A ideia',
+        case_fit_p2: 'O trocadilho apareceu na edição, não no papel: "every drop" serve para a gota de suor e para a gota da bebida. Assim que a frase surgiu, virou a régua — cada plano passou a existir para chegar nela ou para pagá-la.',
+        case_fit_t1: 'Esforço',
+        case_fit_t2: 'Esgotamento',
+        case_fit_t3: 'Virada',
+        case_fit_t4: 'Recompensa',
+        case_fit_h3: 'Decisões e por quê',
+        case_fit_d1t: 'O produto só entra nos últimos 11 segundos.',
+        case_fit_d1: 'São 42s: 31 de esforço, 11 de recompensa. Mostrar a bebida antes do esgotamento faria dela ilustração.',
+        case_fit_d2t: 'A virada é de cor, não de corte.',
+        case_fit_d2: 'O treino é azul frio e duro; o copo é magenta quente e saturado. A troca de temperatura entrega o alívio antes de qualquer texto explicar.',
+        case_fit_d3t: 'O glitch atravessa a peça inteira.',
+        case_fit_d3: 'É ele que costura academia e produto — sem a mesma aberração cromática nos dois blocos, o copo pareceria de outro filme.',
+        case_fit_d4t: 'O rosto só depois do esforço.',
+        case_fit_d4: 'Os primeiros planos são partes: pés, barra, mãos. O rosto inteiro só aparece quando já custou alguma coisa.',
+        case_fit_h4: 'O que deu trabalho',
+        case_fit_p4a: 'Quatro frentes, todas refeitas mais de uma vez: manter a mesma atleta entre planos, fazer o líquido parecer bebível, acertar o ritmo da virada e segurar o look sem virar sujeira.',
+        case_fit_p4b: 'O que destravou foi parar de tratar tudo como um problema só. Personagem e produto foram para ferramentas diferentes — renderização humana de um lado, consistência de objeto do outro. O quadro estático veio antes da animação. E quando um plano saía errado, eu ajustava a camada que falhou (assunto, câmera, luz ou negative) em vez de reescrever o prompt inteiro.',
         // Tools
-        tools_ai: 'AI Generation',
-        tools_edit: 'Video Editing',
+        tools_label: 'Stack de produção',
+        tools_video: 'Vídeo & Áudio',
+        tools_ai: 'IA generativa',
         tools_web: 'Web & Design',
-        tool_kling: 'Hero shots de produtos, consistência de objetos, geração de áudio nativa',
-        tool_runway: 'Renderização humana, image-to-video, controle de movimento complexo',
-        tool_scenes: 'Controle de frame, efeitos cinemáticos, composição de estilo/assunto/ambiente',
-        tool_davinci: 'Edição primária, color grading, mixagem de áudio',
-        tool_filmora: 'Formatos de redes sociais, exportações rápidas',
-        tool_capcut: 'Iteração rápida, formatos móveis, conteúdo vertical',
-        tool_html: 'Landing pages, portfólios interativos, sistemas de design editorial',
-        tool_canva: 'Gráficos de redes sociais, decks pitch, assets de marca',
-        tool_brand: 'Design de logo, identidade visual, material promocional',
+        tools_wf: 'Produção',
+        // Contato
+        nav_contact: 'Contato',
+        sec_contact_eyebrow: 'Contato',
+        sec_contact_title: 'Vamos falar do seu projeto',
+        sec_contact_desc: 'Me conte o que precisa entregar e para quando. Respondo com um caminho possível, prazo e orçamento — sem compromisso.',
+        contact_wa_hint: 'Resposta mais rápida',
+        contact_mail_label: 'E-mail',
+        contact_mail_hint: 'Para briefings e propostas',
+        contact_ig_hint: 'Trabalhos recentes',
+        contact_li_hint: 'Trajetória e contratação',
         // Footer
         footer_line: 'Disponível para projetos freelance e contratação em tempo integral.',
         footer_meta: 'Portfólio LAB 360° · Heleno Carneiro · Junho 2026'
@@ -1716,8 +1906,6 @@
         sec4_title: 'Design & Brand Identity',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
-        sec7_title: 'Tools & Capabilities',
-        video1_title: 'Bebida FIT — Brand Campaign',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
         video4_title: 'Marca Enlace — Wedding Film',
@@ -1737,18 +1925,43 @@
         wf5_desc: 'Animate from the generated frame. Separate camera instructions from character instructions for cleaner, more controlled output.',
         wf6_title: 'Quality Review',
         wf6_desc: 'Identify which prompt layer failed — subject, camera, lighting, or negative — and adjust specifically. Never rewrite the entire prompt.',
-        tools_ai: 'AI Generation',
-        tools_edit: 'Video Editing',
+        case_fit_label: 'Bebida FIT — Every Drop',
+        case_fit_sub: 'Concept piece · 42s · fictional brand',
+        case_fit_badge: 'Self-initiated',
+        case_fit_h1: 'The premise',
+        case_fit_p1: 'Fitness drinks sell health: green, natural, light. I flipped it — sell the effort that comes before the sip, not the benefit that comes after. Fictional brand, no client: I made it to test whether a full brand arc holds up in generated footage.',
+        case_fit_h2: 'The idea',
+        case_fit_p2: 'The pun showed up in the edit, not on paper: "every drop" works for a drop of sweat and a drop of the drink. Once the line existed, it became the measure — every shot had to either build to it or pay it off.',
+        case_fit_t1: 'Effort',
+        case_fit_t2: 'Exhaustion',
+        case_fit_t3: 'Turn',
+        case_fit_t4: 'Reward',
+        case_fit_h3: 'Decisions and why',
+        case_fit_d1t: 'The product only lands in the final 11 seconds.',
+        case_fit_d1: '42s total: 31 of effort, 11 of reward. Showing the drink before the exhaustion would make it an illustration.',
+        case_fit_d2t: 'The turn is a color change, not a cut.',
+        case_fit_d2: 'The training is cold, hard blue; the glass is warm, saturated magenta. The shift in temperature delivers the relief before any text explains it.',
+        case_fit_d3t: 'The glitch runs through the whole piece.',
+        case_fit_d3: 'It is what stitches the gym to the product — without the same chromatic aberration in both blocks, the glass would look like it came from another film.',
+        case_fit_d4t: 'The face comes only after the effort.',
+        case_fit_d4: 'The early shots are parts: feet, barbell, hands. The full face only arrives once it has cost something.',
+        case_fit_h4: 'What was hard',
+        case_fit_p4a: 'Four fronts, each redone more than once: keeping the same athlete across shots, making the liquid look drinkable, timing the turn, and holding the look without it turning to mud.',
+        case_fit_p4b: 'What unlocked it was refusing to treat it as one problem. Character and product went to different tools — human rendering on one side, object consistency on the other. The still frame came before the animation. And when a shot came out wrong, I adjusted the layer that failed (subject, camera, lighting or negative) instead of rewriting the whole prompt.',
+        tools_label: 'Production stack',
+        tools_video: 'Video & Audio',
+        tools_ai: 'Generative AI',
         tools_web: 'Web & Design',
-        tool_kling: 'Product hero shots, object consistency, native audio generation',
-        tool_runway: 'Human rendering, image-to-video, complex motion control',
-        tool_scenes: 'Frame control, cinematic effects, style/subject/environment layering',
-        tool_davinci: 'Primary editing, color grading, audio mixing',
-        tool_filmora: 'Social media formats, quick exports',
-        tool_capcut: 'Rapid iteration, mobile formats, vertical content',
-        tool_html: 'Landing pages, interactive portfolios, editorial design systems',
-        tool_canva: 'Social media graphics, pitch decks, brand assets',
-        tool_brand: 'Logo design, visual identity, promotional material',
+        tools_wf: 'Production',
+        nav_contact: 'Contact',
+        sec_contact_eyebrow: 'Contact',
+        sec_contact_title: "Let's talk about your project",
+        sec_contact_desc: 'Tell me what you need delivered and by when. I reply with a possible approach, timeline and budget — no strings attached.',
+        contact_wa_hint: 'Fastest reply',
+        contact_mail_label: 'Email',
+        contact_mail_hint: 'For briefs and proposals',
+        contact_ig_hint: 'Recent work',
+        contact_li_hint: 'Background and hiring',
         footer_line: 'Available for freelance and full-time engagements.',
         footer_meta: 'LAB 360° Portfolio · Heleno Carneiro · June 2026'
       },
@@ -1781,8 +1994,6 @@
         sec4_title: 'Diseño e Identidad de Marca',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
-        sec7_title: 'Tools & Capabilities',
-        video1_title: 'Bebida FIT — Brand Campaign',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
         video4_title: 'Marca Enlace — Wedding Film',
@@ -1802,18 +2013,43 @@
         wf5_desc: 'Animar desde el fotograma generado. Separar instrucciones de cámara de instrucciones de personaje para un output más limpio y controlado.',
         wf6_title: 'Quality Review',
         wf6_desc: 'Identificar qué capa del prompt falló — sujeto, cámara, iluminación o negative — y ajustar específicamente. Nunca reescribir el prompt completo.',
-        tools_ai: 'AI Generation',
-        tools_edit: 'Video Editing',
+        case_fit_label: 'Bebida FIT — Every Drop',
+        case_fit_sub: 'Pieza conceptual · 42s · marca ficticia',
+        case_fit_badge: 'Proyecto propio',
+        case_fit_h1: 'La premisa',
+        case_fit_p1: 'La categoría de bebidas fitness vende salud: verde, natural, ligero. Aquí lo invertí — vender el esfuerzo que viene antes del trago, no el beneficio que viene después. Marca ficticia, sin cliente: lo hice para probar si un arco de marca completo se sostiene en imagen generada.',
+        case_fit_h2: 'La idea',
+        case_fit_p2: 'El juego de palabras apareció en la edición, no en el papel: "every drop" sirve para la gota de sudor y para la gota de la bebida. En cuanto surgió la frase, se volvió la regla — cada plano pasó a existir para llegar a ella o para pagarla.',
+        case_fit_t1: 'Esfuerzo',
+        case_fit_t2: 'Agotamiento',
+        case_fit_t3: 'Giro',
+        case_fit_t4: 'Recompensa',
+        case_fit_h3: 'Decisiones y por qué',
+        case_fit_d1t: 'El producto solo entra en los últimos 11 segundos.',
+        case_fit_d1: '42s en total: 31 de esfuerzo, 11 de recompensa. Mostrar la bebida antes del agotamiento la volvería ilustración.',
+        case_fit_d2t: 'El giro es de color, no de corte.',
+        case_fit_d2: 'El entrenamiento es azul frío y duro; el vaso es magenta cálido y saturado. El cambio de temperatura entrega el alivio antes de que ningún texto lo explique.',
+        case_fit_d3t: 'El glitch atraviesa la pieza entera.',
+        case_fit_d3: 'Es lo que cose el gimnasio al producto — sin la misma aberración cromática en ambos bloques, el vaso parecería de otra película.',
+        case_fit_d4t: 'El rostro solo después del esfuerzo.',
+        case_fit_d4: 'Los primeros planos son partes: pies, barra, manos. El rostro completo solo aparece cuando ya costó algo.',
+        case_fit_h4: 'Lo que costó trabajo',
+        case_fit_p4a: 'Cuatro frentes, todos rehechos más de una vez: mantener la misma atleta entre planos, lograr que el líquido pareciera bebible, acertar el ritmo del giro y sostener el look sin que se ensuciara.',
+        case_fit_p4b: 'Lo que lo destrabó fue dejar de tratarlo como un solo problema. Personaje y producto fueron a herramientas distintas — renderización humana de un lado, consistencia de objeto del otro. El cuadro estático vino antes de la animación. Y cuando un plano salía mal, ajustaba la capa que falló (sujeto, cámara, luz o negative) en vez de reescribir el prompt entero.',
+        tools_label: 'Stack de producción',
+        tools_video: 'Video & Audio',
+        tools_ai: 'IA generativa',
         tools_web: 'Web & Design',
-        tool_kling: 'Hero shots de productos, consistencia de objetos, generación de audio nativa',
-        tool_runway: 'Renderización humana, image-to-video, control de movimiento complejo',
-        tool_scenes: 'Control de frames, efectos cinemáticos, composición de estilo/sujeto/ambiente',
-        tool_davinci: 'Edición primaria, color grading, mezcla de audio',
-        tool_filmora: 'Formatos de redes sociales, exportaciones rápidas',
-        tool_capcut: 'Iteración rápida, formatos móviles, contenido vertical',
-        tool_html: 'Landing pages, portafolios interactivos, sistemas de diseño editorial',
-        tool_canva: 'Gráficos de redes sociales, pitch decks, assets de marca',
-        tool_brand: 'Diseño de logo, identidad visual, material promocional',
+        tools_wf: 'Producción',
+        nav_contact: 'Contacto',
+        sec_contact_eyebrow: 'Contacto',
+        sec_contact_title: 'Hablemos de tu proyecto',
+        sec_contact_desc: 'Cuéntame qué necesitas entregar y para cuándo. Respondo con un camino posible, plazo y presupuesto — sin compromiso.',
+        contact_wa_hint: 'Respuesta más rápida',
+        contact_mail_label: 'Correo',
+        contact_mail_hint: 'Para briefings y propuestas',
+        contact_ig_hint: 'Trabajos recientes',
+        contact_li_hint: 'Trayectoria y contratación',
         footer_line: 'Disponible para proyectos freelance y contratación de tiempo completo.',
         footer_meta: 'Portafolio LAB 360° · Heleno Carneiro · Junio 2026'
       }
@@ -2063,7 +2299,7 @@
       });
 
       // Grids de cards: cada item sobe com fade, em cascata — sem inclinar/girar.
-      const cardGroups = ['.video-grid', '.reels-grid', '.logos-grid', '.promo-grid', '.tools-cols', '.clip-cards', '.decks-scroll'];
+      const cardGroups = ['.video-grid', '.reels-grid', '.logos-grid', '.promo-grid', '.contact-grid', '.clip-cards', '.decks-scroll'];
       cardGroups.forEach(sel => {
         document.querySelectorAll(sel).forEach(group => {
           gsap.from(group.children, {
@@ -2090,6 +2326,15 @@
           scrollTrigger: { trigger: group, start: 'top 85%', toggleActions: 'restart reverse restart reverse' }
         });
       });
+
+      // O CTA flutuante some quando a seção de contato entra na tela
+      const waFloat = document.getElementById('waFloat');
+      const secContato = document.getElementById('contato');
+      if (waFloat && secContato && 'IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          waFloat.classList.toggle('is-hidden', entries[0].isIntersecting);
+        }, { threshold: .18 }).observe(secContato);
+      }
 
       // A foto do hero flutua levemente em direção ao cursor — só posição,
       // sem inclinar/girar. Só em dispositivos com mouse de verdade.
