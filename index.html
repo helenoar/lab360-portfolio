@@ -263,12 +263,14 @@
     #hero.desenha .tr {
       stroke-dasharray: var(--len) var(--len);
       stroke-dashoffset: var(--len);
-      animation: desenha 2.2s var(--lento) .3s forwards;
+      animation: desenha 2.6s linear .3s forwards;
     }
+    /* as pontas nascem no cruzamento, no instante em que o traço passa por ele */
+    #hero.desenha .ponta { animation: desenha .35s linear var(--ponta-atraso, 2.2s) forwards; }
     #hero.desenha .mesa-cabeca,
     #hero.desenha .mesa-rotulo {
       opacity: 0;
-      animation: surge .6s ease 2.5s forwards;
+      animation: surge .6s ease 2.9s forwards;
     }
     @keyframes desenha { to { stroke-dashoffset: 0; } }
     @keyframes surge { to { opacity: 1; } }
@@ -998,9 +1000,11 @@
     <img class="mancha hero-mancha" src="assets/marca/mancha-esq.jpg" alt="" aria-hidden="true">
     <!-- Linha-corpo da LAB 360° (postura "a mesa"), em coordenadas de uma tela 1440x900 -->
     <svg class="mesa" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-      <path class="tr" d="M-29 64 L1125 77"/>
-      <path class="tr" d="M204 17 L107 814 L1372 780"/>
-      <path class="tr" d="M1154 549 L1372 780"/>
+      <!-- um traço só, como um corpo: desce a diagonal, corre a base, sobe a vertical e vira o topo até a cabeça -->
+      <path class="tr principal" d="M1154 549 L1372 780 L107 814 L198 66.6 L1125 77"/>
+      <!-- as pontas que passam do cruzamento (assimetria da marca) saem do mesmo ponto quando o traço chega lá -->
+      <path class="tr ponta" d="M198 66.6 L204 17"/>
+      <path class="tr ponta" d="M198 66.6 L-29 64"/>
     </svg>
     <span class="mesa-cabeca" aria-hidden="true"></span>
     <p class="mesa-rotulo rotulo" data-i18n="hero_portfolio">Portfólio</p>
@@ -2032,10 +2036,16 @@
           len += Math.hypot((pts[i] - pts[i - 2]) * kx, (pts[i + 1] - pts[i - 1]) * ky);
         }
         path.style.setProperty('--len', Math.ceil(len + 4) + 'px');
+        // no traço principal, mede quando ele chega ao cruzamento (4º ponto) para soltar as pontas ali
+        if (path.classList.contains('principal')) {
+          let ate = 0;
+          for (let i = 2; i <= 6; i += 2) ate += Math.hypot((pts[i] - pts[i - 2]) * kx, (pts[i + 1] - pts[i - 1]) * ky);
+          hero.style.setProperty('--ponta-atraso', (0.3 + 2.6 * ate / len).toFixed(2) + 's');
+        }
       });
       hero.classList.add('desenha');
       // Depois do desenho, solta o tracejado (a linha continua certa se a janela mudar)
-      setTimeout(() => hero.classList.remove('desenha'), 3400);
+      setTimeout(() => hero.classList.remove('desenha'), 3800);
     }
 
     // Movimento geral (diretriz 9.4): devagar, só opacidade e um deslocamento
