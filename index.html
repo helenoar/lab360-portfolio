@@ -611,9 +611,13 @@
       grid-template-columns: minmax(0, 720px) minmax(0, 1fr);
       align-items: center;
     }
+    /* a vinheta é vertical: aparece inteira em 9:16, sem recorte */
     .motion-media.video-card-player {
-      aspect-ratio: 4 / 5;
-      width: 100%;
+      aspect-ratio: 9 / 16;
+      height: min(80vh, 760px);
+      width: auto;
+      justify-self: center;
+      margin: 72px 0;
     }
     .motion-texto { padding: 80px 9% 80px 8%; }
     .motion-texto .section-header { margin-bottom: 36px; }
