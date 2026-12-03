@@ -73,3 +73,9 @@ assets/15263253_1920_1080_24fps.mp4
 
 # Master .mov da landing page, não servido pelo site (LANDING PAGES/Landingpages-1.mp4 é a cópia web)
 LANDING PAGES/LANDINGPAGE - LAB360STUDIO .mov
+
+# Portfolio (Upwork/Freelancer): material pesado, fora do site e do git
+PORTFOLIO/
+
+# Currículos (dados pessoais): nunca no git nem no deploy
+Curriculos aplicação de vagas/
