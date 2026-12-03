@@ -2036,6 +2036,25 @@
 
     const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // A bola gira no próprio eixo desde o início (render do Blender, loop de 10 s,
+    // fundo transparente). Safari lê HEVC com alfa; os outros, VP9 com alfa.
+    // Com movimento reduzido, fica a bola parada.
+    const bolaImg = document.querySelector('.hero-bola');
+    if (bolaImg && !reduzMovimento) {
+      const ehSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+      const v = document.createElement('video');
+      v.className = 'hero-bola';
+      v.setAttribute('aria-hidden', 'true');
+      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+      v.width = 508; v.height = 508;
+      v.poster = 'assets/marca/bola-gira-poster.png';
+      v.src = ehSafari ? 'assets/marca/bola-gira.mov' : 'assets/marca/bola-gira.webm';
+      v.addEventListener('error', () => v.replaceWith(bolaImg));
+      bolaImg.replaceWith(v);
+      v.play().catch(() => {});
+    }
+
     // Linha da mesa: entra desenhando uma vez, devagar.
     // Cada traço é medido em pixels de tela (o SVG estica e o traço não),
     // para que todos terminem juntos; a cabeça aparece no fim.
