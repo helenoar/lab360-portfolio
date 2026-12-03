@@ -61,12 +61,14 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Grão em todo o site: por cima de tudo, abaixo dos lightboxes */
+    /* Grão: textura da marca só no fundo da página, ATRÁS do conteúdo.
+       Os vídeos e as imagens dos trabalhos ficam limpos (são a entrega, não a identidade).
+       A mancha e a esfera já têm o grão gravado no arquivo. */
     body::after {
       content: '';
       position: fixed;
       inset: 0;
-      z-index: 900;
+      z-index: -1;
       pointer-events: none;
       background: url('assets/marca/grao.png');
       background-size: 256px;
@@ -207,7 +209,7 @@
       height: 100svh;
       min-height: 640px;
       overflow: hidden;
-      background: var(--grafite);
+      background: transparent; /* deixa o grão do fundo aparecer */
       /* largura da bola: ~400px numa tela 1440x900 */
       --bw: clamp(220px, min(27.8vw, 44.4vh), 560px);
     }
