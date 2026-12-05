@@ -79,3 +79,10 @@ PORTFOLIO/
 
 # Currículos (dados pessoais): nunca no git nem no deploy
 Curriculos aplicação de vagas/
+
+# Case Pausa: imagens e vídeos do case são conteúdo do site
+!pausa/**
+pausa/**/.DS_Store
+
+# Sites: pôsteres dos vídeos da seção Sites são conteúdo do site
+!SITES/*.jpg

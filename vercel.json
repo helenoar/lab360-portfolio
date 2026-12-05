@@ -11,5 +11,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/pausa",
+      "destination": "/pausa/",
+      "permanent": true
+    }
   ]
 }
