@@ -608,6 +608,12 @@
     }
     .featured-wrap + .featured-desc { margin-bottom: 0; }
 
+    /* SITES: Casa da Mata larga em cima, os dois sites do Heleno lado a lado (gravações 1600x920) */
+    .sites-grid { margin-top: 0; }
+    .sites-grid .video-card--wide { grid-column: 1 / -1; }
+    .sites-grid .video-card-player { aspect-ratio: 40 / 23; }
+    .sites-desc { margin: 40px 0 0; }
+
     /* ============ MOTION E 3D (seção nova) ============ */
     .motion-grid {
       display: grid;
@@ -1279,12 +1285,44 @@
           <h2 class="section-title" data-i18n="sec_sites_title">Sites</h2>
         </div>
       </div>
-      <div class="featured-wrap">
-        <video autoplay muted loop playsinline>
-          <source src="SITES/casa-da-mata.mp4" type="video/mp4">
-        </video>
+      <div class="video-grid sites-grid">
+        <div class="video-card video-card--wide">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline preload="metadata" poster="SITES/casa-da-mata-2026-poster.jpg">
+              <source src="SITES/casa-da-mata-2026.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-title">Casa da Mata 45</p>
+            <p class="video-card-sub" data-i18n="site1_sub">site de hospedagem · cliente</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline preload="metadata" poster="SITES/heleno-carneiro-artista-poster.jpg">
+              <source src="SITES/heleno-carneiro-artista.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-title">Heleno Carneiro</p>
+            <p class="video-card-sub" data-i18n="site2_sub">site de artista</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline preload="metadata" poster="SITES/corpo360-poster.jpg">
+              <source src="SITES/corpo360.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-title">CORPO 360°</p>
+            <p class="video-card-sub" data-i18n="site3_sub">site do método</p>
+          </div>
+        </div>
       </div>
-      <p class="featured-desc" data-i18n="sec_sites_desc">Casa da Mata — site institucional projetado e codificado do zero, com identidade visual própria e experiência responsiva pensada para apresentar a marca ao cliente final.</p>
+      <p class="featured-desc sites-desc" data-i18n="sec_sites_desc">Três sites desenhados e codificados do zero: um para cliente, dois para as minhas marcas. Cada um com a identidade da marca que apresenta.</p>
     </div>
   </section>
 
@@ -1602,7 +1640,10 @@
         sec3_title: 'Landing Pages',
         sec3_desc: 'Landing pages de alta conversão projetadas e codificadas do zero com HTML/CSS — sistema de design editorial dark, layouts responsivos, interações animadas suaves. Construídas para entrega ao cliente usando uma abordagem estruturada e baseada em componentes.',
         sec_sites_title: 'Sites',
-        sec_sites_desc: 'Casa da Mata — site institucional projetado e codificado do zero, com identidade visual própria e experiência responsiva pensada para apresentar a marca ao cliente final.',
+        sec_sites_desc: 'Três sites desenhados e codificados do zero: um para cliente, dois para as minhas marcas. Cada um com a identidade da marca que apresenta.',
+        site1_sub: 'site de hospedagem · cliente',
+        site2_sub: 'site de artista',
+        site3_sub: 'site do método',
         sec4_title: 'Design & Brand Identity',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
@@ -1710,7 +1751,10 @@
         sec3_title: 'Landing Pages',
         sec3_desc: 'High-converting landing pages designed and coded from scratch with HTML/CSS — dark editorial design system, responsive layouts, smooth animated interactions. Built for client delivery using a structured, component-based approach.',
         sec_sites_title: 'Sites',
-        sec_sites_desc: 'Casa da Mata — institutional site designed and coded from scratch, with its own visual identity and a responsive experience built to present the brand to the end client.',
+        sec_sites_desc: 'Three sites designed and coded from scratch: one for a client, two for my own brands. Each one carries the identity of the brand it presents.',
+        site1_sub: 'hospitality site · client',
+        site2_sub: 'artist site',
+        site3_sub: 'method site',
         sec4_title: 'Design & Brand Identity',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
@@ -1808,7 +1852,10 @@
         sec3_title: 'Landing Pages',
         sec3_desc: 'Landing pages de alta conversión diseñadas y codificadas desde cero con HTML/CSS — sistema de diseño editorial oscuro, layouts responsivos, interacciones animadas suaves. Construidas para entrega al cliente utilizando un enfoque estructurado y basado en componentes.',
         sec_sites_title: 'Sitios',
-        sec_sites_desc: 'Casa da Mata — sitio institucional diseñado y codificado desde cero, con identidad visual propia y una experiencia responsiva pensada para presentar la marca al cliente final.',
+        sec_sites_desc: 'Tres sitios diseñados y programados desde cero: uno para cliente, dos para mis propias marcas. Cada uno con la identidad de la marca que presenta.',
+        site1_sub: 'sitio de hospedaje · cliente',
+        site2_sub: 'sitio de artista',
+        site3_sub: 'sitio del método',
         sec4_title: 'Diseño e Identidad de Marca',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
