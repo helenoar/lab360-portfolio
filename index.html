@@ -632,6 +632,42 @@
     }
     .motion-cap { margin-top: 32px; color: var(--marca); }
 
+    /* Case Pausa: cartão que leva à página do case (o vídeo do trabalho fica limpo, sem grão) */
+    .case-link {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--fio2);
+      max-width: 520px;
+      color: var(--offwhite);
+      text-decoration: none;
+    }
+    .case-link-media {
+      display: block;
+      aspect-ratio: 9 / 16;
+      background: #fff;
+      overflow: hidden;
+    }
+    .case-link-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .case-link-texto { display: flex; flex-direction: column; gap: 10px; }
+    .case-link-eyebrow { color: var(--claro); }
+    .case-link-titulo {
+      font-stretch: 62%;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .3em;
+      font-size: 28px;
+      line-height: 1.05;
+    }
+    .case-link-sub { font-size: 16px; line-height: 1.4; color: var(--claro); }
+    .case-link-cta { color: var(--marca); margin-top: 6px; transition: color .3s; }
+    .case-link:hover .case-link-cta,
+    .case-link:focus-visible .case-link-cta { color: var(--offwhite); }
+    .case-link:focus-visible { outline: 2px solid var(--marca); outline-offset: 6px; }
+
     /* ============ DESIGN ============ */
     .img-card {
       background: rgba(207,205,199,.04);
@@ -1147,6 +1183,20 @@
         </div>
         <p class="motion-desc" data-i18n="sec_motion_desc">Peças de motion e renders em 3D no Blender, com fluxo assistido por IA e a direção de arte minha: luz, materiais, composição e movimento. Entrega em vídeo pronto para publicar e imagens.</p>
         <p class="motion-cap rotulo" data-i18n="motion_cap">Vinheta LAB 360° · 2026</p>
+
+        <a class="case-link" href="pausa/">
+          <span class="case-link-media">
+            <video autoplay muted loop playsinline preload="metadata" poster="pausa/poster-v.jpg" aria-hidden="true">
+              <source src="pausa/pausa-vertical.mp4" type="video/mp4">
+            </video>
+          </span>
+          <span class="case-link-texto">
+            <span class="rotulo case-link-eyebrow" data-i18n="case_pausa_eyebrow">Case</span>
+            <span class="case-link-titulo">Pausa</span>
+            <span class="case-link-sub" data-i18n="case_pausa_sub">Marca, vídeo de lançamento e explicativo em 3 versões · projeto conceitual</span>
+            <span class="rotulo case-link-cta" data-i18n="case_pausa_cta">Ver o case →</span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -1524,6 +1574,9 @@
         sec_motion_title: 'Motion e 3D',
         sec_motion_desc: 'Peças de motion e renders em 3D no Blender, com fluxo assistido por IA e a direção de arte minha: luz, materiais, composição e movimento. Entrega em vídeo pronto para publicar e imagens.',
         motion_cap: 'Vinheta LAB 360° · 2026',
+        case_pausa_eyebrow: 'Case',
+        case_pausa_sub: 'Marca, vídeo de lançamento e explicativo em 3 versões · projeto conceitual',
+        case_pausa_cta: 'Ver o case →',
         nav_reels: 'Reels',
         nav_lp: 'Landing Pages',
         nav_sites: 'Sites',
@@ -1631,6 +1684,9 @@
         sec_motion_title: 'Motion & 3D',
         sec_motion_desc: 'Motion pieces and 3D renders in Blender, produced in an AI-assisted workflow where I lead the art direction: light, materials, composition and movement. Delivered as ready-to-publish video and stills.',
         motion_cap: 'LAB 360° ident · 2026',
+        case_pausa_eyebrow: 'Case study',
+        case_pausa_sub: 'Brand mark, launch film and a 15 s explainer in 3 versions · concept project',
+        case_pausa_cta: 'View case study →',
         nav_lp: 'Landing Pages',
         nav_sites: 'Sites',
         nav_design: 'Design',
@@ -1726,6 +1782,9 @@
         sec_motion_title: 'Motion y 3D',
         sec_motion_desc: 'Piezas de motion y renders en 3D en Blender, con un flujo asistido por IA y la dirección de arte a mi cargo: luz, materiales, composición y movimiento. Entrega en video listo para publicar e imágenes.',
         motion_cap: 'Viñeta LAB 360° · 2026',
+        case_pausa_eyebrow: 'Caso',
+        case_pausa_sub: 'Marca, video de lanzamiento y explicativo en 3 versiones · proyecto conceptual',
+        case_pausa_cta: 'Ver el caso →',
         nav_lp: 'Landing Pages',
         nav_sites: 'Sitios',
         nav_design: 'Diseño',

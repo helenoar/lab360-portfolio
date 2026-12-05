@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pausa · Case study · LAB 360°</title>
+<meta name="description" content="Pausa, a concept project by LAB 360°: brand mark, a 20 s launch film and a 15 s explainer in three versions for a fictional Mac app that asks for two minutes of movement every hour.">
+<meta name="author" content="Heleno Carneiro">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://lab360portfolio.vercel.app/pausa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LAB 360°">
+<meta property="og:url" content="https://lab360portfolio.vercel.app/pausa/">
+<meta property="og:title" content="Pausa · Case study · LAB 360°">
+<meta property="og:description" content="Brand mark, launch film and a 15 s explainer in three versions. Concept project, not a real client.">
+<meta property="og:image" content="https://lab360portfolio.vercel.app/pausa/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pausa, a comma-shaped brand mark in electric blue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pausa · Case study · LAB 360°">
+<meta name="twitter:description" content="Brand mark, launch film and a 15 s explainer in three versions. Concept project, not a real client.">
+<meta name="twitter:image" content="https://lab360portfolio.vercel.app/pausa/thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=Inter+Tight:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* One visual world: the Pausa brand itself. White paper, ink, one electric blue.
+   Layout: a punctuation-led editorial column; the comma is the only loud thing. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0A0A0A;
+  --blue: #2340FF;
+  --grey: #6B6B6B;
+  --rule: #E4E4E4;
+  --wash: #F4F4F4;
+  --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font-family: var(--display); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img, video { max-width: 100%; display: block; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+html:not([data-lang="en"]) [lang="en"],
+html:not([data-lang="pt"]) [lang="pt"],
+html:not([data-lang="es"]) [lang="es"] { display: none; }
+
+/* Faixa de volta ao site da LAB 360°: identidade HelenoAr (grafite, Archivo estreita, grão só aqui) */
+.lab-strip { position: relative; background: #1C1C1C; color: #F2F0EC; }
+.lab-strip::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url("../assets/marca/grao.png"); background-size: 256px; mix-blend-mode: overlay; }
+.lab-strip .wrap { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; }
+.lab-strip a, .lab-strip span { font-family: "Archivo", system-ui, sans-serif; font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; line-height: 1.3; color: #F2F0EC; text-decoration: none; }
+.lab-strip a { padding: 12px 0; border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
+.lab-strip a:hover { color: #719CDC; }
+.lab-strip a:focus-visible { outline: 2px solid #719CDC; outline-offset: 3px; }
+.lab-strip span { color: #CFCDC7; }
+@media (max-width: 560px) { .lab-strip span { display: none; } }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--grey); }
+
+/* top bar */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.lang { display: flex; gap: 4px; }
+.lang button { font: 500 12px/1 var(--mono); letter-spacing: 0.04em; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--grey); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(24px, 5vw, 72px); align-items: end; padding: clamp(40px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); }
+.wordmark { display: flex; align-items: flex-end; gap: 0.04em; font-weight: 900; font-size: clamp(96px, 16vw, 230px); line-height: 0.8; letter-spacing: -0.065em; margin: 0; }
+.wordmark svg { width: 0.27em; height: auto; margin-bottom: -0.13em; flex: none; }
+.tagline { font-weight: 800; font-size: clamp(28px, 3.4vw, 46px); line-height: 1; letter-spacing: -0.035em; margin: 36px 0 0; text-wrap: balance; }
+.meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--ink); }
+.meta div { display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.35; }
+.phone { position: relative; justify-self: end; width: 100%; max-width: 340px; }
+.phone video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--wash); }
+.sound { position: absolute; right: 10px; bottom: 10px; font: 500 12px/1 var(--mono); padding: 9px 11px; background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
+.sound[aria-pressed="true"] { background: var(--blue); }
+
+/* sections */
+section { padding: clamp(56px, 8vw, 112px) 0; border-top: 1px solid var(--rule); }
+.sec-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline; }
+.sec-head h2 { margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.body { max-width: 62ch; }
+.body p { margin: 0 0 1em; }
+.indent { margin-left: calc(220px + 24px); }
+
+/* the idea: full stop vs comma */
+.marks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 48px; border: 1px solid var(--ink); }
+.mark { padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.mark + .mark { border-left: 1px solid var(--ink); }
+.mark .sent { font-weight: 800; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -0.035em; }
+.mark .sent b { font-weight: 900; }
+.mark.stop .sent b { color: var(--ink); }
+.mark.comma .sent b { color: var(--blue); }
+.mark p { margin: 0; color: var(--grey); font-size: 16px; }
+
+/* construction */
+.build { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 48px; align-items: start; }
+.panel { background: var(--wash); padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.panel svg.cons { width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+.panel p { margin: 0; font-size: 15px; line-height: 1.45; }
+.routes { display: flex; flex-direction: column; gap: 16px; }
+.route { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; }
+.route .ico { width: 72px; height: 72px; background: var(--paper); display: flex; align-items: center; justify-content: center; position: relative; }
+.route .ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; height: 2px; background: var(--ink); transform: rotate(-35deg); }
+.route p { font-size: 15px; }
+.inuse { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+.appicon { width: 84px; height: 84px; border-radius: 20px; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+.menubar { height: 30px; padding: 0 12px; background: #EDEDED; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+.motion-row { display: flex; gap: 18px; align-items: flex-end; }
+
+/* interface + film frames */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+figure { margin: 0; min-width: 0; }
+figcaption { margin-top: 10px; }
+.shots img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--wash); }
+
+.wide { margin-top: 48px; }
+.wide video { width: 100%; aspect-ratio: 16 / 9; background: var(--wash); }
+
+.strip-wrap { margin-top: 40px; }
+.strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+.strip figure { flex: 0 0 clamp(150px, 18vw, 200px); scroll-snap-align: start; }
+.strip img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+.strip-nav { display: flex; gap: 8px; margin-top: 12px; }
+.strip-nav button { font: 500 12px/1 var(--mono); padding: 9px 12px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; }
+
+/* beat map */
+.beatmap { margin-top: 48px; overflow-x: auto; }
+.beatmap svg { min-width: 760px; width: 100%; height: auto; display: block; }
+.beatmap text { font-family: var(--mono); font-size: 11px; fill: var(--grey); }
+.beatmap .scene { font-family: var(--display); font-weight: 700; font-size: 13px; fill: var(--ink); }
+
+/* deliverables */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
+.cols ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.cols li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+
+/* versions table */
+.vtable { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 15px; }
+.vtable th, .vtable td { text-align: left; padding: 12px 10px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.vtable th { font: 500 12px/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--grey); }
+.vtable td.n { font-family: var(--mono); }
+.vtable td.k { font-family: var(--mono); color: var(--blue); font-weight: 500; }
+.vbar { display: flex; gap: 3px; height: 14px; min-width: 180px; }
+.vbar i { display: block; background: #CFCFCF; }
+.vbar i.k { background: var(--blue); }
+.tablewrap { overflow-x: auto; }
+footer { padding: 40px 0 56px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 820px) {
+  .hero, .build, .cols { grid-template-columns: minmax(0, 1fr); }
+  .phone { justify-self: start; }
+  .sec-head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .indent { margin-left: 0; }
+  .meta { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .marks { grid-template-columns: minmax(0, 1fr); }
+  .mark + .mark { border-left: 0; border-top: 1px solid var(--ink); }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .strip { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <symbol id="comma" viewBox="0 0 120 230"><circle cx="60" cy="60" r="52"></circle><path d="M112 60 C112 130 88 185 30 222 L16 204 C58 176 76 140 78 98 Z"></path></symbol>
+  </defs>
+</svg>
+
+<nav class="lab-strip" aria-label="LAB 360°">
+  <div class="wrap">
+    <a href="/#motion">← LAB 360°</a>
+    <span><span lang="en">Portfolio · Motion</span><span lang="pt">Portfólio · Motion</span><span lang="es">Portafolio · Motion</span></span>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="bar">
+    <span class="label"><span lang="en">Case study · concept project</span><span lang="pt">Case · projeto conceitual</span><span lang="es">Caso · proyecto conceptual</span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true">EN</button>
+      <button type="button" id="btn-pt" aria-pressed="false">PT</button>
+      <button type="button" id="btn-es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <h1 class="wordmark" aria-label="pausa,">pausa<svg viewBox="0 0 120 230" aria-hidden="true" fill="#2340FF"><use href="#comma"></use></svg></h1>
+      <p class="tagline">Your day needs a comma</p>
+      <div class="meta">
+        <div><span class="label"><span lang="en">Client</span><span lang="pt">Cliente</span><span lang="es">Cliente</span></span><span lang="en">Pausa, a fictional Mac app</span><span lang="pt">Pausa, app fictício para Mac</span><span lang="es">Pausa, app ficticia para Mac</span></div>
+        <div><span class="label"><span lang="en">Scope</span><span lang="pt">Escopo</span><span lang="es">Alcance</span></span><span lang="en">Brand mark, interface, 20 s launch film, 15 s explainer in 3 versions, sound</span><span lang="pt">Marca, interface, vídeo de lançamento de 20 s, explicativo de 15 s em 3 versões, som</span><span lang="es">Marca, interfaz, video de lanzamiento de 20 s, explicativo de 15 s en 3 versiones, sonido</span></div>
+        <div><span class="label"><span lang="en">Studio</span><span lang="pt">Estúdio</span><span lang="es">Estudio</span></span><span>LAB 360° · 2026</span></div>
+      </div>
+    </div>
+    <div class="phone">
+      <video id="hero-video" src="pausa-vertical.mp4" poster="poster-v.jpg" autoplay muted loop playsinline aria-label="Pausa launch film, vertical"></video>
+      <button type="button" class="sound" id="sound" aria-pressed="false"><span lang="en">Sound on</span><span lang="pt">Ligar som</span><span lang="es">Activar sonido</span></button>
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">01 · <span lang="en">Brief</span><span lang="pt">Briefing</span><span lang="es">Brief</span></span>
+      <h2><span lang="en">Two minutes an hour, sold in twenty seconds.</span><span lang="pt">Dois minutos por hora, vendidos em vinte segundos.</span><span lang="es">Dos minutos por hora, vendidos en veinte segundos.</span></h2>
+    </div>
+    <div class="body indent" style="margin-top: 28px">
+      <p lang="en">Pausa is a Mac app for people who work sitting down. Once an hour it asks for two minutes of movement. The launch film had to sell that in 20 seconds, with no voice-over, in vertical and horizontal.</p>
+      <p lang="pt">O Pausa é um app para Mac, para quem trabalha sentado. A cada hora, ele pede dois minutos de movimento. O vídeo de lançamento precisava vender isso em 20 segundos, sem narração, na vertical e na horizontal.</p><p lang="es">Pausa es una app para Mac, para quien trabaja sentado. Cada hora, pide dos minutos de movimiento. El video de lanzamiento tenía que venderlo en 20 segundos, sin voz en off, en vertical y en horizontal.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">02 · <span lang="en">Idea</span><span lang="pt">Ideia</span><span lang="es">Idea</span></span>
+      <h2><span lang="en">In writing, a pause has a sign.</span><span lang="pt">Na escrita, a pausa tem sinal.</span><span lang="es">En la escritura, la pausa tiene signo.</span></h2>
+    </div>
+    <div class="marks">
+      <div class="mark stop">
+        <span class="label"><span lang="en">Full stop</span><span lang="pt">Ponto final</span><span lang="es">Punto final</span></span>
+        <div class="sent"><span lang="en">You work<b>.</b></span><span lang="pt">Você trabalha<b>.</b></span><span lang="es">Trabajas<b>.</b></span></div>
+        <p lang="en">Ends the sentence. Says "stop everything".</p>
+        <p lang="pt">Encerra a frase. Diz "pare tudo".</p><p lang="es">Cierra la frase. Dice "para todo".</p>
+      </div>
+      <div class="mark comma">
+        <span class="label"><span lang="en">Comma</span><span lang="pt">Vírgula</span><span lang="es">Coma</span></span>
+        <div class="sent"><span lang="en">You work<b>,</b> you breathe<b>,</b> you go on.</span><span lang="pt">Você trabalha<b>,</b> respira<b>,</b> continua.</span><span lang="es">Trabajas<b>,</b> respiras<b>,</b> sigues.</span></div>
+        <p lang="en">Lets the sentence breathe. That is what the app asks for.</p>
+        <p lang="pt">Deixa a frase respirar. É o que o app pede.</p><p lang="es">Deja respirar la frase. Es lo que pide la app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">03 · <span lang="en">Mark</span><span lang="pt">Marca</span><span lang="es">Marca</span></span>
+      <h2><span lang="en">A comma with a body.</span><span lang="pt">Uma vírgula com corpo.</span><span lang="es">Una coma con cuerpo.</span></h2>
+    </div>
+    <div class="build">
+      <div class="panel">
+        <span class="label"><span lang="en">Construction</span><span lang="pt">Construção</span><span lang="es">Construcción</span></span>
+        <svg class="cons" viewBox="-40 -20 240 264" role="img" aria-label="Comma built from a circle and a tangent arc">
+          <line x1="-40" y1="60" x2="200" y2="60" stroke="#C8C8C8" stroke-width="1"></line>
+          <line x1="60" y1="-20" x2="60" y2="244" stroke="#C8C8C8" stroke-width="1"></line>
+          <use href="#comma" fill="#0A0A0A"></use>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#2340FF" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+          <circle cx="-62" cy="60" r="174" fill="none" stroke="#2340FF" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+          <circle cx="60" cy="60" r="3.5" fill="#2340FF"></circle>
+          <circle cx="112" cy="60" r="3.5" fill="#2340FF"></circle>
+        </svg>
+        <p lang="en">A circle for the head and an arc leaving it at a tangent for the spine. Drawn by hand, not taken from the typeface.</p>
+        <p lang="pt">Um círculo para a cabeça e um arco que sai tangente a ele para a coluna. Desenhada à mão, e não tirada da fonte.</p><p lang="es">Un círculo para la cabeza y un arco que sale tangente a él para la columna. Dibujada a mano, no tomada de la tipografía.</p>
+        <span class="label" style="margin-top: 8px"><span lang="en">In use and in motion</span><span lang="pt">Em uso e em movimento</span><span lang="es">En uso y en movimiento</span></span>
+        <div class="inuse">
+          <div class="appicon"><svg width="26" height="50" viewBox="0 0 120 230" fill="#2340FF" aria-hidden="true"><use href="#comma"></use></svg></div>
+          <div class="menubar"><svg width="7" height="14" viewBox="0 0 120 230" fill="#0A0A0A" aria-hidden="true"><use href="#comma"></use></svg>12:04</div>
+          <div class="motion-row" aria-label="The comma compresses, stretches and settles">
+            <svg width="26" height="40" viewBox="0 0 120 190" fill="#0A0A0A" aria-hidden="true"><circle cx="60" cy="96" r="52"></circle><path d="M112 96 C112 140 96 168 54 184 L46 168 C70 156 78 140 80 124 Z"></path></svg>
+            <svg width="26" height="80" viewBox="0 0 120 360" fill="#2340FF" aria-hidden="true"><circle cx="60" cy="60" r="52"></circle><path d="M112 60 C112 170 100 270 62 352 L44 344 C72 266 78 180 78 98 Z"></path></svg>
+            <svg width="26" height="50" viewBox="0 0 120 230" fill="#0A0A0A" aria-hidden="true"><use href="#comma"></use></svg>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="label"><span lang="en">Routes left behind</span><span lang="pt">Caminhos descartados</span><span lang="es">Caminos descartados</span></span>
+        <div class="routes">
+          <div class="route">
+            <div class="ico"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><rect x="2" y="0" width="9" height="36" fill="#9A9A9A"></rect><rect x="19" y="0" width="9" height="36" fill="#9A9A9A"></rect></svg></div>
+            <p lang="en"><b>The pause symbol.</b> Every music player has one. It says nothing about the body.</p>
+            <p lang="pt"><b>O sinal de pausa.</b> Todo player de música tem. Não fala de corpo.</p><p lang="es"><b>El signo de pausa.</b> Lo tiene cualquier reproductor de música. No habla del cuerpo.</p>
+          </div>
+          <div class="route">
+            <div class="ico"><svg width="26" height="34" viewBox="0 0 24 32" aria-hidden="true"><path d="M2 2 L2 26 L8 20 L12 30 L16 28 L12 19 L20 19 Z" fill="#9A9A9A"></path></svg></div>
+            <p lang="en"><b>The cursor.</b> Great as the film's character, too generic as a logo.</p>
+            <p lang="pt"><b>O cursor.</b> Ótimo como personagem do vídeo, genérico como logo.</p><p lang="es"><b>El cursor.</b> Ideal como personaje del video, genérico como logo.</p>
+          </div>
+          <div class="route">
+            <div class="ico"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#9A9A9A"></circle></svg></div>
+            <p lang="en"><b>The full stop.</b> It says "stop everything", the opposite of what the app wants.</p>
+            <p lang="pt"><b>O ponto final.</b> Diz "pare tudo", o oposto do que o app quer.</p><p lang="es"><b>El punto final.</b> Dice "para todo", lo opuesto a lo que quiere la app.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">04 · <span lang="en">Film</span><span lang="pt">Vídeo</span><span lang="es">Video</span></span>
+      <h2><span lang="en">The cursor is the body.</span><span lang="pt">O cursor é o corpo.</span><span lang="es">El cursor es el cuerpo.</span></h2>
+    </div>
+    <div class="body indent" style="margin-top: 28px">
+      <p lang="en">It sits for six hours, gets buried under the day, hesitates over a notification, then stretches: reach, twist, shake. At the end it turns into the comma.</p>
+      <p lang="pt">Ele passa seis horas sentado, é soterrado pelo dia, hesita diante de uma notificação e então se espreguiça: estica, torce, sacode. No fim, vira a vírgula.</p><p lang="es">Pasa seis horas sentado, queda enterrado bajo el día, duda ante una notificación y entonces se despereza: se estira, gira, se sacude. Al final, se convierte en la coma.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/v-01-gancho.jpg" alt="You've been sitting for 6 hours." loading="lazy"><figcaption class="label"><span lang="en">Hook</span><span lang="pt">Gancho</span><span lang="es">Gancho</span></figcaption></figure>
+      <figure><img src="img/v-04-pilha.jpg" alt="Work windows piling up" loading="lazy"><figcaption class="label"><span lang="en">The weight of the day</span><span lang="pt">O peso do dia</span><span lang="es">El peso del día</span></figcaption></figure>
+      <figure><img src="img/v-05-notificacao.jpg" alt="Notification: Stand up. 2 minutes." loading="lazy"><figcaption class="label"><span lang="en">The nudge</span><span lang="pt">O aviso</span><span lang="es">El aviso</span></figcaption></figure>
+    </div>
+    <div class="wide">
+      <video src="pausa-16x9.mp4" poster="poster-h.jpg" controls playsinline preload="metadata" aria-label="Pausa launch film, 16:9"></video>
+      <p class="label" style="margin-top: 10px">16:9 · 1920 × 1080 · 20 s</p>
+    </div>
+    <div class="strip-wrap">
+      <span class="label"><span lang="en">Key frames, 9:16</span><span lang="pt">Quadros-chave, 9:16</span><span lang="es">Fotogramas clave, 9:16</span></span>
+      <div class="strip" id="strip" tabindex="0" style="margin-top: 14px" aria-label="Key frames">
+        <figure><img src="img/v-01-gancho.jpg" alt="Hook" loading="lazy"></figure>
+        <figure><img src="img/v-02-foto-na-frase.jpg" alt="Photo dragged into the sentence" loading="lazy"></figure>
+        <figure><img src="img/v-03-nuca.jpg" alt="Neck full frame" loading="lazy"></figure>
+        <figure><img src="img/v-04-pilha.jpg" alt="Pile of windows" loading="lazy"></figure>
+        <figure><img src="img/v-05-notificacao.jpg" alt="Notification" loading="lazy"></figure>
+        <figure><img src="img/v-06-reach.jpg" alt="Reach" loading="lazy"></figure>
+        <figure><img src="img/v-07-twist.jpg" alt="Twist" loading="lazy"></figure>
+        <figure><img src="img/v-08-pastas.jpg" alt="Photos spilling out of folders" loading="lazy"></figure>
+        <figure><img src="img/v-09-cronometro.jpg" alt="Timer 01:42" loading="lazy"></figure>
+        <figure><img src="img/v-10-marca.jpg" alt="End card" loading="lazy"></figure>
+      </div>
+      <div class="strip-nav">
+        <button type="button" id="prev" aria-controls="strip"><span lang="en">Previous</span><span lang="pt">Anterior</span><span lang="es">Anterior</span></button>
+        <button type="button" id="next" aria-controls="strip"><span lang="en">Next</span><span lang="pt">Próximo</span><span lang="es">Siguiente</span></button>
+      </div>
+    </div>
+    <div class="body indent" style="margin-top: 48px">
+      <p lang="en">Photography was art-directed as one studio series: hard flash, flat paper backdrops in four colours, close crops on the body, no faces. It was generated with AI and graded as a single set.</p>
+      <p lang="pt">As fotos foram dirigidas como uma única série de estúdio: flash duro, fundo de papel liso em quatro cores, closes do corpo, sem rosto. Foram geradas com IA e tratadas como um conjunto.</p><p lang="es">Las fotos se dirigieron como una sola serie de estudio: flash duro, fondos de papel liso en cuatro colores, primeros planos del cuerpo, sin rostros. Se generaron con IA y se trataron como un conjunto.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">05 · <span lang="en">Sound</span><span lang="pt">Som</span><span lang="es">Sonido</span></span>
+      <h2><span lang="en">Cut on the beat. Then silence.</span><span lang="pt">Corte na batida. Depois, silêncio.</span><span lang="es">Corte en el beat. Después, silencio.</span></h2>
+    </div>
+    <div class="body indent" style="margin-top: 28px">
+      <p lang="en">The film is edited to a 120 BPM track. Every scene change lands on a beat, and every click, card and photo sits on the grid. When the logo appears the music stops: the brand is the pause, so the sound pauses too.</p>
+      <p lang="pt">A montagem segue uma trilha a 120 BPM. Cada corte cai numa batida, e cada clique, cartão e foto cai na grade da música. Quando a marca aparece, a música para: a marca é a pausa, então o som também pausa.</p><p lang="es">El montaje sigue una pista a 120 BPM. Cada corte cae en un beat, y cada clic, tarjeta y foto cae en la rejilla de la música. Cuando aparece la marca, la música se detiene: la marca es la pausa, así que el sonido también hace una pausa.</p>
+    </div>
+    <div class="beatmap" role="img" aria-label="Twenty-second timeline at 120 BPM with eight scenes starting on beats; the music stops at 16 seconds">
+      <svg viewBox="0 0 1000 170" id="beatsvg"></svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">06 · <span lang="en">Versions</span><span lang="pt">Versões</span><span lang="es">Versiones</span></span>
+      <h2><span lang="en">One table. Three cuts.</span><span lang="pt">Uma tabela. Três cortes.</span><span lang="es">Una tabla. Tres cortes.</span></h2>
+    </div>
+    <div class="body indent" style="margin-top: 28px">
+      <p lang="en">A second job for the same client: a 15-second explainer on why to stand up every hour. The first cut gave the stretch three seconds. The client note asked for more time on it, still in 15 seconds, plus a vertical cut for social.</p>
+      <p lang="pt">Um segundo trabalho para o mesmo cliente: um explicativo de 15 segundos sobre por que levantar a cada hora. O primeiro corte dava três segundos ao espreguiçar. O pedido do cliente: mais tempo nele, ainda em 15 segundos, e um corte vertical para as redes.</p><p lang="es">Un segundo trabajo para el mismo cliente: un explicativo de 15 segundos sobre por qué levantarse cada hora. El primer corte le daba tres segundos al estiramiento. El pedido del cliente: más tiempo para él, todavía en 15 segundos, y un corte vertical para redes.</p>
+    </div>
+    <div class="wide">
+      <video src="versoes.mp4" poster="poster-versoes.jpg" controls playsinline preload="metadata" aria-label="The three versions of the explainer playing side by side"></video>
+      <p class="label" style="margin-top: 10px"><span lang="en">v1, v2 and v3 playing together · sound from v2 · 15 s</span><span lang="pt">v1, v2 e v3 rodando juntas · som da v2 · 15 s</span><span lang="es">v1, v2 y v3 a la vez · sonido de la v2 · 15 s</span></p>
+    </div>
+    <div class="tablewrap">
+      <table class="vtable">
+        <thead><tr><th><span lang="en">Cut</span><span lang="pt">Corte</span><span lang="es">Corte</span></th><th><span lang="en">Clock</span><span lang="pt">Relógio</span><span lang="es">Reloj</span></th><th><span lang="en">Body</span><span lang="pt">Corpo</span><span lang="es">Cuerpo</span></th><th><span lang="en">Stretch</span><span lang="pt">Espreguiçar</span><span lang="es">Estiramiento</span></th><th><span lang="en">Rule</span><span lang="pt">Regra</span><span lang="es">Regla</span></th><th><span lang="en">Mark</span><span lang="pt">Marca</span><span lang="es">Marca</span></th><th><span lang="en">Format</span><span lang="pt">Formato</span><span lang="es">Formato</span></th><th><span lang="en">Seconds per scene</span><span lang="pt">Segundos por cena</span><span lang="es">Segundos por escena</span></th></tr></thead>
+        <tbody><tr><td><span lang="en">v1 · first cut</span><span lang="pt">v1 · primeiro corte</span><span lang="es">v1 · primer corte</span></td><td class="n">2</td><td class="n">3</td><td class="k">3</td><td class="n">4</td><td class="n">3</td><td class="n">16:9</td><td><div class="vbar" aria-hidden="true"><i style="flex:2"></i><i style="flex:3"></i><i class="k" style="flex:3"></i><i style="flex:4"></i><i style="flex:3"></i></div></td></tr><tr><td><span lang="en">v2 · revised</span><span lang="pt">v2 · revisada</span><span lang="es">v2 · revisada</span></td><td class="n">1.5</td><td class="n">2.5</td><td class="k">6</td><td class="n">2.5</td><td class="n">2.5</td><td class="n">16:9</td><td><div class="vbar" aria-hidden="true"><i style="flex:1.5"></i><i style="flex:2.5"></i><i class="k" style="flex:6"></i><i style="flex:2.5"></i><i style="flex:2.5"></i></div></td></tr><tr><td><span lang="en">v3 · vertical</span><span lang="pt">v3 · vertical</span><span lang="es">v3 · vertical</span></td><td class="n">1.5</td><td class="n">2.5</td><td class="k">6</td><td class="n">2.5</td><td class="n">2.5</td><td class="n">9:16</td><td><div class="vbar" aria-hidden="true"><i style="flex:1.5"></i><i style="flex:2.5"></i><i class="k" style="flex:6"></i><i style="flex:2.5"></i><i style="flex:2.5"></i></div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="body indent" style="margin-top: 40px">
+      <p lang="en">The scene lengths live in one file. Change the numbers and picture and sound rebuild on the beat. The revision took a few minutes. Nothing was re-edited by hand.</p>
+      <p lang="pt">O tempo de cada cena fica num arquivo só. Muda os números, e imagem e som se refazem na batida. A revisão levou poucos minutos. Nada foi remontado à mão.</p><p lang="es">La duración de cada escena vive en un solo archivo. Cambias los números, e imagen y sonido se rehacen sobre el beat. La revisión llevó pocos minutos. Nada se volvió a montar a mano.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">07 · <span lang="en">Delivered</span><span lang="pt">Entregas</span><span lang="es">Entregas</span></span>
+      <h2><span lang="en">What the client gets.</span><span lang="pt">O que o cliente recebe.</span><span lang="es">Lo que recibe el cliente.</span></h2>
+    </div>
+    <div class="cols indent">
+      <div>
+        <span class="label"><span lang="en">Deliverables</span><span lang="pt">Entregas</span><span lang="es">Entregas</span></span>
+        <ul lang="en"><li>Symbol and wordmark</li><li>3 interface screens</li><li>20 s launch film, 9:16 and 16:9</li><li>15 s explainer: v1, revised v2, vertical v3</li><li>Original music and sound design, rebuilt for each cut</li></ul>
+        <ul lang="pt"><li>Símbolo e logotipo</li><li>3 telas de interface</li><li>Vídeo de lançamento de 20 s, 9:16 e 16:9</li><li>Explicativo de 15 s: v1, v2 revisada, v3 vertical</li><li>Trilha e efeitos sonoros originais, refeitos para cada corte</li></ul><ul lang="es"><li>Símbolo y logotipo</li><li>3 pantallas de interfaz</li><li>Video de lanzamiento de 20 s, 9:16 y 16:9</li><li>Explicativo de 15 s: v1, v2 revisada, v3 vertical</li><li>Música y efectos de sonido originales, rehechos para cada corte</li></ul>
+      </div>
+      <div>
+        <span class="label"><span lang="en">Tools</span><span lang="pt">Ferramentas</span><span lang="es">Herramientas</span></span>
+        <ul lang="en"><li>HyperFrames: motion in HTML and GSAP</li><li>Gemini for the photography</li><li>Music and sound synthesised in code</li><li>A versions table that rebuilds every cut</li></ul>
+        <ul lang="pt"><li>HyperFrames: motion em HTML e GSAP</li><li>Gemini para as fotos</li><li>Trilha e som sintetizados em código</li><li>Uma tabela de versões que refaz cada corte</li></ul><ul lang="es"><li>HyperFrames: motion en HTML y GSAP</li><li>Gemini para las fotos</li><li>Música y sonido sintetizados en código</li><li>Una tabla de versiones que rehace cada corte</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span class="label">LAB 360° · <span lang="en">concept project, not a real client</span><span lang="pt">projeto conceitual, não é cliente real</span><span lang="es">proyecto conceptual, no es un cliente real</span></span>
+    <span class="label">Pausa · 2026 · <a href="/#motion" style="color: inherit">← LAB 360°</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Idioma: #en/#pt/#es no endereço > idioma salvo pelo site da LAB 360° (localStorage "lang") > idioma do navegador > inglês.
+  var root = document.documentElement, LANGS = ["en", "pt", "es"];
+  function store(l) { try { localStorage.setItem("lang", l); } catch (e) {} }
+  function stored() { try { return localStorage.getItem("lang"); } catch (e) { return null; } }
+  function fromHash() { var h = location.hash.slice(1); return LANGS.indexOf(h) > -1 ? h : null; }
+  function fromBrowser() { var n = (navigator.language || "").slice(0, 2).toLowerCase(); return LANGS.indexOf(n) > -1 ? n : null; }
+  function setLang(l) {
+    root.setAttribute("data-lang", l);
+    root.setAttribute("lang", l === "pt" ? "pt-BR" : l);
+    LANGS.forEach(function (k) { document.getElementById("btn-" + k).setAttribute("aria-pressed", String(l === k)); });
+  }
+  LANGS.forEach(function (k) {
+    document.getElementById("btn-" + k).addEventListener("click", function () { setLang(k); store(k); history.replaceState(null, "", "#" + k); });
+  });
+  var first = fromHash() || (LANGS.indexOf(stored()) > -1 ? stored() : null) || fromBrowser() || "en";
+  setLang(first);
+  if (fromHash()) store(first);
+  window.addEventListener("hashchange", function () { var h = fromHash(); if (h) { setLang(h); store(h); } });
+
+  var v = document.getElementById("hero-video"), s = document.getElementById("sound");
+  s.addEventListener("click", function () {
+    var on = v.muted;
+    v.muted = !on;
+    if (on) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    s.setAttribute("aria-pressed", String(on));
+  });
+
+  var strip = document.getElementById("strip");
+  function step(dir) {
+    var item = strip.querySelector("figure");
+    var w = item ? item.getBoundingClientRect().width + 12 : 200;
+    strip.scrollBy({ left: dir * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  document.getElementById("prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("next").addEventListener("click", function () { step(1); });
+  strip.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+
+  // Beat map: 20 s, 120 BPM (40 beats), scenes start on beats, music stops at 16 s.
+  var svg = document.getElementById("beatsvg"), NS = "http://www.w3.org/2000/svg";
+  var X0 = 40, X1 = 980, W = X1 - X0, T = 20;
+  function x(t) { return X0 + (t / T) * W; }
+  function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; }
+  var scenes = [[0, 2, "1"], [2, 4, "2"], [4, 6, "3"], [6, 7.5, "4"], [7.5, 10.5, "5"], [10.5, 13, "6"], [13, 16, "7"], [16, 20, "8"]];
+  scenes.forEach(function (s, i) {
+    el("rect", { x: x(s[0]) + 1, y: 36, width: x(s[1]) - x(s[0]) - 2, height: 40, fill: s[0] >= 16 ? "#FFFFFF" : (i % 2 ? "#EDEDED" : "#F6F6F6"), stroke: s[0] >= 16 ? "#2340FF" : "none", "stroke-width": 1.5 });
+    el("text", { x: x(s[0]) + 8, y: 61, class: "scene" }, s[2]);
+  });
+  for (var b = 0; b <= 40; b++) {
+    var t = b * 0.5, on = t < 16;
+    el("line", { x1: x(t), x2: x(t), y1: 88, y2: b % 4 === 0 ? 112 : 102, stroke: on ? "#0A0A0A" : "#D0D0D0", "stroke-width": b % 4 === 0 ? 1.5 : 1 });
+  }
+  scenes.forEach(function (s) { el("circle", { cx: x(s[0]), cy: 88, r: 4, fill: "#2340FF" }); });
+  for (var sec = 0; sec <= 20; sec += 4) el("text", { x: x(sec), y: 132, "text-anchor": "middle" }, sec + " s");
+  el("text", { x: X0, y: 22, lang: "en" }, "120 BPM · 1 tick = 1 beat · ● = cut");
+  el("text", { x: X0, y: 22, lang: "pt" }, "120 BPM · 1 traço = 1 batida · ● = corte");
+  el("text", { x: X0, y: 22, lang: "es" }, "120 BPM · 1 marca = 1 beat · ● = corte");
+  el("text", { x: x(16) + 8, y: 158, style: "fill: #2340FF", lang: "en" }, "music stops · pausa,");
+  el("text", { x: x(16) + 8, y: 158, style: "fill: #2340FF", lang: "pt" }, "a música para · pausa,");
+  el("text", { x: x(16) + 8, y: 158, style: "fill: #2340FF", lang: "es" }, "la música se detiene · pausa,");
+})();
+</script>
+</body>
+</html>
