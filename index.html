@@ -542,6 +542,17 @@
       margin-top: 56px;
     }
 
+    /* Anúncios: horizontal e vertical lado a lado, com a mesma altura (16/9 e 9/16) */
+    .ads-grid {
+      counter-reset: card;
+      display: grid;
+      grid-template-columns: minmax(0, 256fr) minmax(0, 81fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .ads-grid + .video-grid { counter-reset: card 2; }
+    .ads-grid .ad-v .video-card-player { aspect-ratio: 9/16; }
+
     .video-card { background: none; }
 
     .video-card-player {
@@ -856,6 +867,8 @@
       .case-cols { border-left: none; border-top: 1px solid var(--fio); padding: 28px 22px; }
       .clip-meta--case { flex-wrap: wrap; gap: 12px; }
       .video-grid { grid-template-columns: 1fr; }
+      .ads-grid { grid-template-columns: 1fr; gap: 40px; }
+      .ads-grid .ad-v { max-width: 340px; }
       .reels-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .reels-grid .video-card-info { grid-template-columns: 1fr; }
       .reels-grid .video-card-info::before { grid-row: auto; }
@@ -1126,6 +1139,32 @@
                 </div>
               </details>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ads-grid">
+        <div class="video-card ad-h">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/posters/barrys-dinner-group.jpg">
+              <source src="VIDEO%20CREATOR/Anuncio_BarrysDinnerGroup.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-title">Barry's Dinner Group</p>
+            <p class="video-card-sub" data-i18n="ad_barrys_sub">Vídeo promocional · 45 s</p>
+          </div>
+        </div>
+
+        <div class="video-card ad-v">
+          <div class="video-card-player">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/posters/h2-hats.jpg">
+              <source src="VIDEO%20CREATOR/Anuncio_H2Hats.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-info">
+            <p class="video-card-title">H2 Hats</p>
+            <p class="video-card-sub" data-i18n="ad_h2_sub">Anúncio vertical · 16 s</p>
           </div>
         </div>
       </div>
@@ -1651,6 +1690,8 @@
         // Accordion
         // Decisions
         // Videos
+        ad_barrys_sub: 'Vídeo promocional · 45 s',
+        ad_h2_sub: 'Anúncio vertical · 16 s',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
         video4_title: 'Marca Enlace — Wedding Film',
@@ -1758,6 +1799,8 @@
         sec4_title: 'Design & Brand Identity',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
+        ad_barrys_sub: 'Promo video · 45 s',
+        ad_h2_sub: 'Vertical ad · 16 s',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
         video4_title: 'Marca Enlace — Wedding Film',
@@ -1859,6 +1902,8 @@
         sec4_title: 'Diseño e Identidad de Marca',
         sec5_title: 'Pitch Decks & Presentations',
         sec6_title: 'From Brief to Delivery',
+        ad_barrys_sub: 'Video promocional · 45 s',
+        ad_h2_sub: 'Anuncio vertical · 16 s',
         video2_title: 'Cabana na Mata — Destination Ad',
         video3_title: 'Nova Coleção — Fashion Launch',
         video4_title: 'Marca Enlace — Wedding Film',
@@ -2213,7 +2258,7 @@
         gsap.from(el, { ...entra, scrollTrigger: umaVez(el, 'top 90%') });
       });
 
-      const grupos = ['.video-grid', '.reels-grid', '.contact-grid', '.clip-cards', '.decks-scroll', '.mosaic', '.tool-strip'];
+      const grupos = ['.ads-grid', '.video-grid', '.reels-grid', '.contact-grid', '.clip-cards', '.decks-scroll', '.mosaic', '.tool-strip'];
       grupos.forEach(sel => {
         document.querySelectorAll(sel).forEach(group => {
           gsap.from(group.children, { ...entra, stagger: .1, scrollTrigger: umaVez(group, 'top 88%') });

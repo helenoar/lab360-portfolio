@@ -86,3 +86,6 @@ pausa/**/.DS_Store
 
 # Sites: pôsteres dos vídeos da seção Sites são conteúdo do site
 !SITES/*.jpg
+
+# Tarefas do Lab 360 OS: só no Mac
+TAREFAS.md
